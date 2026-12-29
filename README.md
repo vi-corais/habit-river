@@ -24,7 +24,7 @@
 Habit River replaces your Android home screen. The day's habits are the first thing you see, and each one you log moves the boat forward.
 
 - **Three ways to log:** yes or no, a count, or a checklist.
-- **Habits to build or to quit:** daily, weekly, monthly or yearly.
+- **Habits to build or to quit:** daily, weekly, monthly or yearly, or a few times a week.
 - **History you can fix:** tap a past day to correct it, or pause a habit while you are away.
 - **Tasks:** one-off to-dos have their own list, with due dates and subtasks.
 - **Apps:** four stay pinned, and the rest are a swipe away, with search and hidden apps.
