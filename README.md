@@ -44,6 +44,7 @@ This repository holds the website, not the app's source code.
 | `brand/` | Logo and icon |
 | `_runtime/` | Scripts that run the landing page |
 | `.nojekyll` | Makes GitHub Pages serve `_runtime/` |
+| `googlefe56685c091b8332.html` | Google Search Console verification, keep it here |
 
 To run it locally, start a web server in this folder and open <http://localhost:8000>:
 
