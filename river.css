@@ -1,0 +1,56 @@
+/* Cores do app (Kit.kt). data-accent e data-dark ficam sempre no mesmo elemento. */
+@property --main{syntax:'<color>';inherits:true;initial-value:#7ACF70}
+@property --light{syntax:'<color>';inherits:true;initial-value:#A9E0A1}
+@property --sky{syntax:'<color>';inherits:true;initial-value:#7ACF70}
+@property --hill{syntax:'<color>';inherits:true;initial-value:#A9E0A1}
+@property --icon{syntax:'<color>';inherits:true;initial-value:#7ACF70}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#262E2D}
+@property --cream{syntax:'<color>';inherits:true;initial-value:#FAF3E7}
+@property --paper{syntax:'<color>';inherits:true;initial-value:#ECEDED}
+@property --ground{syntax:'<color>';inherits:true;initial-value:#DEDFDF}
+@property --edge{syntax:'<color>';inherits:true;initial-value:#262E2D}
+@property --bar{syntax:'<color>';inherits:true;initial-value:#262E2D}
+@property --blue{syntax:'<color>';inherits:true;initial-value:#3B5B8C}
+@property --lblue{syntax:'<color>';inherits:true;initial-value:#DCE3EC}
+@property --mute{syntax:'<color>';inherits:true;initial-value:#565E5C}
+@property --shade{syntax:'<color>';inherits:true;initial-value:#7F8785}
+@property --line{syntax:'<color>';inherits:true;initial-value:#C3C8C6}
+@property --faint{syntax:'<color>';inherits:true;initial-value:#8B9290}
+
+[data-accent]{--night:#262E2D;--snow:#ECEDED;--sail:#FAF3E7;--wave:#9AA09E;--onblue:#FFFFFF;
+--ink:#262E2D;--cream:#FAF3E7;--paper:#ECEDED;--ground:#DEDFDF;--edge:#262E2D;--bar:#262E2D;--blue:#3B5B8C;--lblue:#DCE3EC;--mute:#565E5C;--shade:#7F8785;--line:#C3C8C6;--faint:#8B9290;
+--main:#7ACF70;--light:#A9E0A1;--sky:var(--main);--hill:var(--light);--icon:var(--main);color:var(--ink)}
+[data-accent=teal]{--main:#35D0C2;--light:#84E3D7}
+[data-accent=blue]{--main:#63C1FF;--light:#9ED6FF}
+[data-accent=lilac]{--main:#C4A3FE;--light:#D7C3FF}
+[data-accent=pink]{--main:#FF8BC5;--light:#FFB5D7}
+[data-accent=coral]{--main:#FE958D;--light:#FEBBB5}
+[data-accent=orange]{--main:#FF9B45;--light:#FEC091}
+[data-accent=yellow]{--main:#F8D251;--light:#FBE49C}
+[data-accent][data-dark=yes]{--onblue:#262E2D;
+--ink:#E8ECEA;--cream:#323C3A;--paper:#232B2A;--ground:#161C1B;--edge:#6F7A77;--bar:#0E1312;--blue:#A3C0EC;--lblue:#2B374A;--mute:#AEB7B4;--shade:#0A0E0D;--line:#424C4A;--faint:#76807D;
+--sky:color-mix(in oklab,var(--main) 28%,#262E2D);--hill:color-mix(in oklab,var(--main) 50%,#262E2D);--icon:color-mix(in oklab,var(--main) 55%,#262E2D)}
+/* A cor e o tema mudam na página inteira de uma vez, como uma troca de luz. */
+.tint{transition:--main .45s,--light .45s,--sky .45s,--hill .45s,--icon .45s,--ink .45s,--cream .45s,--paper .45s,--ground .45s,--edge .45s,--bar .45s,--blue .45s,--lblue .45s,--mute .45s,--shade .45s,--line .45s,--faint .45s}
+
+.river{font-family:Nunito,'Trebuchet MS',sans-serif;font-weight:700;font-size:18px;line-height:1.5}
+.river button,.river input{font-family:inherit;color:inherit;letter-spacing:inherit}
+.river button{cursor:pointer}
+.river a{color:inherit}
+.river a:focus-visible,.river button:focus-visible,.river input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.river h1,.river h2,.river h3{margin:0;text-wrap:balance}
+.river p{margin:0;text-wrap:pretty}
+.slab{transition:transform .15s,box-shadow .15s}
+.slab:active{transform:translateY(4px);box-shadow:0 0 0 var(--shade)!important}
+
+@keyframes bob{from{transform:translateY(-3px) rotate(-1.6deg)}to{transform:translateY(4px) rotate(1.8deg)}}
+@keyframes float{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
+@keyframes drop{from{transform:translateY(-150px)}to{transform:none}}
+.bob{animation:bob 2.8s ease-in-out infinite alternate;transform-origin:50% 90%}
+.float{animation:float 3.6s ease-in-out infinite alternate}
+.drift{animation:drift 4.5s ease-in-out infinite alternate}
+.pop{animation:pop .36s cubic-bezier(.3,1.8,.5,1)}
+.drop{animation:drop .34s cubic-bezier(.2,0,0,1)}
+@media (prefers-reduced-motion:reduce){.bob,.float,.drift,.pop,.drop{animation:none}.tint,.slab,.slide{transition:none!important}}

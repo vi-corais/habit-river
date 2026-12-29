@@ -26,11 +26,12 @@ Habit River replaces your Android home screen. The day's habits are the first th
 - **Three ways to log:** yes or no, a count, or a checklist.
 - **Habits to build or to quit:** daily, weekly, monthly or yearly, or a few times a week.
 - **History you can fix:** tap a past day to correct it, or pause a habit while you are away.
+- **Reminders:** an optional notification at the time of each habit you have not logged yet.
 - **Tasks:** one-off to-dos have their own list, with due dates and subtasks.
 - **Apps:** four stay pinned, and the rest are a swipe away, with search and hidden apps.
 - **Your data stays with you:** it is stored on your phone, with an optional backup to your own Google Drive.
 
-For Android 10 or newer. The app is in development and has no public download yet. The app and the website are in Brazilian Portuguese for now, and more languages are planned.
+For Android 10 or newer. The app is in development and has no public download yet. The app and the landing page are in Portuguese, English and Spanish. The privacy policy is in Portuguese for now.
 
 ## About this repository
 
@@ -39,8 +40,11 @@ This repository holds the website, not the app's source code.
 | Path | Contents |
 |---|---|
 | `index.html` | Landing page |
+| `Phone.dc.html` | Interactive phone shown in the landing page |
+| `river.css`, `river.js` | Colors, texts and logging rules shared by the page and the phone |
+| `sounds.js` | Notification sounds (CC0 recordings) |
 | `privacidade/` | Privacy policy |
-| `assets/` | Screenshots |
+| `assets/` | Screenshots for this README |
 | `brand/` | Logo and icon |
 | `_runtime/` | Scripts that run the landing page |
 | `.nojekyll` | Makes GitHub Pages serve `_runtime/` |

@@ -11,6 +11,9 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="./river.css">
+<script src="./river.js"></script>
+<script src="./sounds.js"></script>
 </head>
 <body>
 <x-dc>
@@ -18,235 +21,408 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&amp;display=swap">
 <style>
 html{scroll-behavior:smooth}
-body{margin:0;background:#DEDFDF}
-a{color:#262E2D}a:hover{color:#262E2D}
-button{font-family:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #3B5B8C;outline-offset:3px}
-h1,h2,h3{text-wrap:balance}
-p{text-wrap:pretty}
-section{scroll-margin-top:0}
-.slab{transition:transform .15s,box-shadow .15s}
-.slab:active{transform:translateY(5px);box-shadow:0 0 0 #7F8785!important}
-.stop i{transition:background .16s,border-color .16s}
-.stop:hover b,.stop[aria-current] b{color:#7ACF70}
-.stop:focus-visible{outline-color:#FAF3E7;outline-offset:-3px}
-@keyframes bob{from{transform:translateY(-3px) rotate(-1.6deg)}to{transform:translateY(4px) rotate(1.8deg)}}
-@keyframes float{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
-@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
-@keyframes next{0%,35%{opacity:0}60%,85%{opacity:1}100%{opacity:0}}
-@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
-.bob{animation:bob 2.8s ease-in-out infinite alternate;transform-origin:50% 90%}
-.float{animation:float 3.6s ease-in-out infinite alternate}
-.next{animation:next 2.8s ease-in-out infinite}
-.drift{animation:drift 4.5s ease-in-out infinite alternate}
-@media (max-width:1080px){.stop b,.brand{display:none!important}.stops{flex:1!important}}
-@media (max-width:900px){.first{order:-1}.herotext{padding-top:128px!important}.herophone{padding-top:16px!important}}
-@media (max-width:600px){.step{margin-top:0!important}.hills{scale:.62}.sun{scale:.7}.demosun{opacity:0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bob,.float,.drift,.pop,.next{animation:none!important}.boat,.slide,.slab,.panel{transition:none!important}}
+body{margin:0;background:#262E2D}
+.a-page{container-type:inline-size}
+.a-page section{scroll-margin-top:34px}
+.a-page #inicio{scroll-margin-top:0}
+.a-page #apps{scroll-margin-top:62px}
+.a-stop:hover b,.a-stop[aria-current] b{color:var(--main)}
+.a-stop:focus-visible{outline-color:var(--sail)!important;outline-offset:-3px!important}
+.a-sun{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.a-sun:hover{transform:translateY(-10px)}
+@keyframes pull{0%,55%{transform:translateY(5px)}75%{transform:translateY(-7px)}100%{transform:translateY(5px)}}
+.pull{animation:pull 2s ease-in-out infinite}
+.b-page button[aria-hidden]{outline:none;-webkit-tap-highlight-color:transparent}
+.b-pass>*{pointer-events:auto}
+.b-pass.b-pass>p,.b-pass>span{pointer-events:none}
+.b-boat svg,.b-hills svg{transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
+.b-boat:hover svg{scale:1.06}
+.b-hills{transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
+.b-star{animation:twinkle 3.2s ease-in-out infinite alternate}
+.b-star svg{transition:scale .2s}.b-star:hover svg{scale:1.7}
+.b-shades{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.b-float{animation:sway 3.4s ease-in-out infinite alternate;transform-origin:48px 100px}
+.b-glass svg{transition:scale .25s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 85%}.b-glass:hover svg{scale:1.08}
+.b-shine{animation:twinkle 1.8s ease-in-out infinite alternate}
+.b-tip{opacity:0;pointer-events:none;transform:translate(-50%,6px) scale(.9);transition:opacity .14s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.b-tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#262E2D}
+.b-find:hover .b-tip,.b-find:focus .b-tip{opacity:1;transform:translate(-50%,0)}
+.b-find:hover{z-index:2}
+@keyframes sway{from{transform:translateY(-3px) rotate(-7deg)}to{transform:translateY(5px) rotate(6deg)}}
+.b-swim{animation:swim 30s linear infinite}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+@keyframes swim{from{left:-10%}to{left:106%}}
+@container (max-width:900px){.b-bottle{left:100px!important;bottom:4px!important;scale:.86;transform-origin:50% 100%}.b-bottle .pop{left:-84px!important;margin-left:0!important}}
+@keyframes ringA{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.3);opacity:0}}@keyframes ringB{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.3);opacity:0}}
+@keyframes dropsA{0%{transform:translateY(40px) scale(.3);opacity:1}45%{transform:none;opacity:1}100%{transform:translateY(46px) scale(1.05);opacity:0}}@keyframes dropsB{0%{transform:translateY(40px) scale(.3);opacity:1}45%{transform:none;opacity:1}100%{transform:translateY(46px) scale(1.05);opacity:0}}
+@keyframes fishA{0%{transform:translate(-64px,14px) rotate(-62deg);opacity:0}8%{opacity:1}50%{transform:translate(0,-128px) rotate(0)}92%{opacity:1}100%{transform:translate(64px,14px) rotate(62deg);opacity:0}}@keyframes fishB{0%{transform:translate(-64px,14px) rotate(-62deg);opacity:0}8%{opacity:1}50%{transform:translate(0,-128px) rotate(0)}92%{opacity:1}100%{transform:translate(64px,14px) rotate(62deg);opacity:0}}
+@keyframes gullA{0%{transform:translate(0,30px) scale(.4);opacity:0}10%{opacity:1}30%{transform:translate(110px,-90px) scale(.8,.55)}45%{transform:translate(190px,-130px) scale(.85,1)}60%{transform:translate(290px,-190px) scale(.9,.55)}75%{transform:translate(400px,-240px) scale(.9,1);opacity:1}100%{transform:translate(620px,-380px) scale(.8,.6);opacity:0}}@keyframes gullB{0%{transform:translate(0,30px) scale(.4);opacity:0}10%{opacity:1}30%{transform:translate(110px,-90px) scale(.8,.55)}45%{transform:translate(190px,-130px) scale(.85,1)}60%{transform:translate(290px,-190px) scale(.9,.55)}75%{transform:translate(400px,-240px) scale(.9,1);opacity:1}100%{transform:translate(620px,-380px) scale(.8,.6);opacity:0}}
+@keyframes starA{0%{transform:rotate(152deg) scaleX(.1);opacity:1;translate:0 0}40%{opacity:1}100%{transform:rotate(152deg) scaleX(1);opacity:0;translate:-300px 160px}}@keyframes starB{0%{transform:rotate(152deg) scaleX(.1);opacity:1;translate:0 0}40%{opacity:1}100%{transform:rotate(152deg) scaleX(1);opacity:0;translate:-300px 160px}}
+@keyframes bubblesA{0%{transform:translateY(20px) scale(.5);opacity:1}100%{transform:translateY(-120px) scale(1.1);opacity:0}}@keyframes bubblesB{0%{transform:translateY(20px) scale(.5);opacity:1}100%{transform:translateY(-120px) scale(1.1);opacity:0}}
+.fxA .fx-ring{animation:ringA .9s ease-out both;animation-delay:var(--wait,0s)}
+.fxA .fx-drops{animation:dropsA .7s ease-out both;animation-delay:var(--wait,0s)}
+.fxA .fx-fish{animation:fishA 1.05s cubic-bezier(.35,.1,.65,.9) both;animation-delay:var(--wait,0s)}
+.fxA .fx-gull{animation:gullA 2.4s linear both;animation-delay:var(--wait,0s)}
+.fxA .fx-star{animation:starA 1.1s ease-in both;animation-delay:var(--wait,0s)}
+.fxA .fx-bubbles{animation:bubblesA 1.7s ease-out both;animation-delay:var(--wait,0s)}
+.fxB .fx-ring{animation:ringB .9s ease-out both;animation-delay:var(--wait,0s)}
+.fxB .fx-drops{animation:dropsB .7s ease-out both;animation-delay:var(--wait,0s)}
+.fxB .fx-fish{animation:fishB 1.05s cubic-bezier(.35,.1,.65,.9) both;animation-delay:var(--wait,0s)}
+.fxB .fx-gull{animation:gullB 2.4s linear both;animation-delay:var(--wait,0s)}
+.fxB .fx-star{animation:starB 1.1s ease-in both;animation-delay:var(--wait,0s)}
+.fxB .fx-bubbles{animation:bubblesB 1.7s ease-out both;animation-delay:var(--wait,0s)}
+@media (prefers-reduced-motion:reduce){.b-star,.b-swim,.b-float,.b-shine{animation:none}.b-tip{transition:none}[class^=fx] svg{display:none}}
+@container (max-width:1100px){.a-stop b,.a-brand{display:none!important}}
+@container (max-width:900px){.a-first{order:-1}.a-herotext{padding-top:128px!important}.a-herophone{padding-top:0!important}.a-sun{pointer-events:none}}
+@container (max-width:600px){.a-hills{scale:.62}.a-demosun{opacity:0}.a-look{flex-direction:column;align-items:stretch!important;width:100%}.a-swatches{grid-template-columns:repeat(4,1fr)!important}.a-wide{padding-left:20px!important;padding-right:20px!important}}
+@container (max-width:600px){.b-pills{gap:5px!important}.b-pills button{flex:1 1 auto!important;padding:0!important;font-size:13px!important}.b-bottle{bottom:80px!important}.b-foot{padding-top:114px!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.a-sun{transition:none}.pull{animation:none}}
 </style>
 </helmet>
-<div ref="{{root}}" style="position: relative; overflow-x: clip; background: #DEDFDF; color: #262E2D; font-family: Nunito, 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.5">
+<div class="river tint a-page b-page" ref="{{root}}" lang="{{lang}}" data-accent="{{accent}}" data-dark="{{dark}}" style="position: relative; overflow-x: clip; background: var(--ground)">
 
-<nav aria-label="Seções da página" style="position: sticky; z-index: 20; top: 38px; height: 62px; margin: 0 auto -62px; width: calc(100% - 32px); max-width: 1160px; box-sizing: border-box; padding: 0 9px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1.5px solid #7F8785; border-radius: 22px; background: #262E2D; color: #FAF3E7">
-<a class="brand" href="#inicio" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 20px; font-weight: 900; letter-spacing: -.3px; color: #FAF3E7; text-decoration: none; white-space: nowrap">Habit River</a>
-<div class="stops" data-stops="" style="position: relative; flex: 0 1 720px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr))">
-<div data-navboat="" aria-hidden="true" style="position: absolute; z-index: 1; left: 0; top: -41px; width: 40px; height: 40px; margin-left: -20px; pointer-events: none"><svg class="bob" width="40" height="40" viewBox="0 0 62 62" style="display: block" fill="#FAF3E7" stroke="#262E2D" stroke-width="3" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></div>
-<sc-for list="{{stops}}" as="s" hint-placeholder-count="8">
-<a class="stop" data-stop="{{s.id}}" href="{{s.href}}" aria-label="{{s.label}}" style="min-width: 0; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 14px; color: #FAF3E7; text-decoration: none"><i style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #9AA09E; border-radius: 50%"></i><b style="font-size: 13px; line-height: 16px; font-weight: 800; white-space: nowrap">{{s.label}}</b></a>
-</sc-for>
+<nav aria-label="{{x.nav}}" style="position: sticky; z-index: 20; top: 38px; height: 62px; margin: 0 auto -62px; width: calc(100% - 32px); max-width: 1190px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1.5px solid #7F8785; border-radius: 22px; background: var(--bar); color: var(--sail)">
+<a class="a-brand" href="#inicio" style="flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 8px 0 12px; font-size: 20px; font-weight: 900; letter-spacing: -.3px; text-decoration: none; white-space: nowrap">Habit River</a>
+<div style="position: relative; flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr))">
+<div data-navboat="" style="position: absolute; z-index: 1; left: 0; top: -41px; width: 40px; height: 40px; margin-left: -20px"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{hop}}" style="display: block; width: 40px; height: 40px; padding: 0; border: 0; background: none"><svg class="bob" width="40" height="40" viewBox="0 0 62 62" style="display: block" fill="var(--sail)" stroke="var(--night)" stroke-width="3" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="9"><a class="a-stop" data-stop="{{s.id}}" href="{{s.href}}" aria-label="{{s.label}}" style="min-width: 0; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 14px; color: var(--sail); text-decoration: none"><i style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--wave); border-radius: 50%"></i><b style="font-size: 13px; line-height: 16px; font-weight: 800; white-space: nowrap">{{s.label}}</b></a></sc-for>
+</div>
+<div data-lang="" onKeyDown="{{langKey}}" style="position: relative; flex: none">
+<button onClick="{{flipLang}}" aria-label="{{langAria}}" aria-expanded="{{langOpen}}" style="height: 46px; padding: 0 10px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 15px; background: {{langBg}}; color: var(--sail)"><svg aria-hidden="true" width="30" height="21" viewBox="0 0 30 21" style="flex: none; display: block; border-radius: 5px; box-shadow: 0 0 0 1.5px rgba(250,243,231,.55)"><path d="{{flag.d0}}" fill="{{flag.c0}}"></path><path d="{{flag.d1}}" fill="{{flag.c1}}"></path><path d="{{flag.d2}}" fill="{{flag.c2}}"></path><path d="{{flag.d3}}" fill="{{flag.c3}}"></path></svg><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{langArrow}}"></path></svg></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{x.langs}}" style="position: absolute; right: -2px; top: 60px; width: 214px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 4px; border: 1.5px solid var(--edge); border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 var(--shade)"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" lang="{{l.id}}" style="height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 15px; background: {{l.bg}}; color: {{l.ink}}; font-size: 16px; font-weight: 800; text-align: left"><svg aria-hidden="true" width="30" height="21" viewBox="0 0 30 21" style="flex: none; display: block; border-radius: 5px; box-shadow: 0 0 0 1.5px #262E2D"><path d="{{l.flag.d0}}" fill="{{l.flag.c0}}"></path><path d="{{l.flag.d1}}" fill="{{l.flag.c1}}"></path><path d="{{l.flag.d2}}" fill="{{l.flag.c2}}"></path><path d="{{l.flag.d3}}" fill="{{l.flag.c3}}"></path></svg><span style="flex: 1">{{l.label}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{l.tick}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></sc-for></div></sc-if>
 </div>
 </nav>
 
-<section id="inicio" data-sec="" style="position: relative; overflow: hidden; overflow: clip; border-bottom: 2px solid #262E2D; border-radius: 0 0 40px 40px; background: #7ACF70">
-<div aria-hidden="true" style="position: absolute; inset: 0">
-<div class="sun" style="position: absolute; left: 73%; bottom: -30px; width: 440px; height: 440px; margin-left: -220px; box-sizing: border-box; border: 2px solid #262E2D; border-radius: 50%; background: #FAF3E7"></div>
-<svg class="hills" width="420" height="104" viewBox="0 0 420 104" style="position: absolute; left: 0; bottom: 178px; transform-origin: 0 100%"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="#A9E0A1" stroke="#262E2D" stroke-width="2" stroke-linejoin="round"></path></svg>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; background: #262E2D"></div>
-<svg class="drift" width="1280" height="110" viewBox="0 0 1280 110" style="position: absolute; left: 50%; margin-left: -640px; bottom: 40px" fill="none" stroke-linecap="round"><path d="M820 14h230M862 30h146" stroke="#FAF3E7" stroke-width="3"></path><path d="M60 24q7-6 14 0t14 0 14 0M420 62q7-6 14 0t14 0M640 26q7-6 14 0t14 0 14 0M1130 66q7-6 14 0t14 0M240 88q7-6 14 0t14 0" stroke="#9AA09E" stroke-width="2.5"></path></svg>
-<div data-heroboat="" style="position: absolute; left: 38%; bottom: 146px; width: 150px; height: 150px; margin-left: -75px"><svg class="bob" width="150" height="150" viewBox="0 0 62 62" style="display: block" fill="#FAF3E7" stroke="#262E2D" stroke-width="1" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></div>
+<section id="inicio" data-sec="" data-scene="hero" style="position: relative; overflow: hidden; overflow: clip; background: var(--sky)">
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills" onClick="{{gulls}}" style="position: absolute; left: 0; bottom: 178px; transform-origin: 0 100%; width: 420px; height: 104px; padding: 0; border: 0; background: none"><svg aria-hidden="true" width="420" height="104" viewBox="0 0 420 104" style="display: block"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<button class="a-sun" onClick="{{flipTheme}}" aria-label="{{x.themeAria}}" style="position: absolute; left: 61%; bottom: -8px; width: 400px; height: 400px; margin-left: -200px; padding: 0; border: 2px solid var(--night); border-radius: 50%; background: var(--sail); color: var(--night)"><svg aria-hidden="true" width="396" height="396" viewBox="0 0 396 396" style="position: absolute; inset: 0; opacity: {{moon}}" fill="#E3DCCD"><circle cx="236" cy="178" r="20"></circle><circle cx="176" cy="60" r="16"></circle><circle cx="288" cy="120" r="34"></circle></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{splash}}" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 181px; background: var(--bar); width: 100%; padding: 0; border: 0"></button>
+<svg class="drift" aria-hidden="true" width="1280" height="110" viewBox="0 0 1280 110" style="position: absolute; left: 50%; margin-left: -640px; bottom: 40px; pointer-events: none" fill="none" stroke-linecap="round"><path d="M620 14h230M662 30h146" stroke="var(--sail)" stroke-width="3"></path><path d="M60 24q7-6 14 0t14 0 14 0M420 62q7-6 14 0t14 0M560 66q7-6 14 0t14 0 14 0M1130 66q7-6 14 0t14 0M240 88q7-6 14 0t14 0" stroke="var(--wave)" stroke-width="2.5"></path></svg>
+<div data-heroboat="" style="position: absolute; left: 30%; bottom: 146px; width: 130px; height: 130px; margin-left: -65px; pointer-events: auto"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{trick}}" style="display: block; width: 130px; height: 130px; padding: 0; border: 0; background: none"><svg class="bob" width="130" height="130" viewBox="0 0 62 62" style="display: block" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<sc-for list="{{stars}}" as="k" hint-placeholder-count="0"><button type="button" tabindex="-1" aria-hidden="true" class="b-star" onClick="{{k.pick}}" style="position: absolute; left: {{k.x}}; top: {{k.y}}; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; display: grid; place-items: center; border: 0; background: none; animation-delay: {{k.delay}}"><svg width="{{k.size}}" height="{{k.size}}" viewBox="0 0 24 24" fill="var(--sail)"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"></path></svg></button></sc-for>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.hero}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<div class="a-wide" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 0 24px 60px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 48px">
+<div class="a-herotext" style="flex: 1 1 480px; min-width: 0; max-width: 640px; padding-top: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h1 style="font-size: clamp(42px, 5.9vw, 76px); line-height: 1; font-weight: 900; letter-spacing: -.03em">{{x.h1}}</h1>
+<p style="max-width: 480px; font-size: 20px; line-height: 1.45; font-weight: 800">{{x.lead}}</p>
+<a class="slab" href="#experimente" style="pointer-events: auto; display: flex; align-items: center; min-height: 58px; padding: 0 26px; border: 2px solid var(--edge); border-radius: 20px; background: var(--cream); box-shadow: 0 5px 0 var(--edge); font-size: 18px; font-weight: 900; text-decoration: none">{{x.cta}}</a>
+<div class="a-look" style="pointer-events: auto; margin-top: 8px; box-sizing: border-box; padding: 10px 12px 13px; display: flex; align-items: center; gap: 14px; border: 2px solid var(--edge); border-radius: 24px; background: var(--paper); box-shadow: 0 5px 0 var(--shade)">
+<div class="a-swatches" role="group" aria-label="{{x.colors}}" style="display: grid; grid-template-columns: repeat(8, 44px); gap: 8px"><sc-for list="{{accents}}" as="c" hint-placeholder-count="8"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.label}}" title="{{c.label}}" style="height: 44px; padding: 0; display: grid; place-items: center; border: {{c.line}} solid var(--edge); border-radius: 15px; background: {{c.hex}}; box-shadow: 0 3px 0 var(--shade)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{c.tick}}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></sc-for></div>
+<div role="group" aria-label="{{x.theme}}" style="flex: none; padding: 3px; display: flex; gap: 2px; border-radius: 18px; background: var(--bar)"><sc-for list="{{themes}}" as="k" hint-placeholder-count="2"><button onClick="{{k.pick}}" aria-pressed="{{k.on}}" aria-label="{{k.label}}" title="{{k.label}}" style="flex: 1; min-width: 46px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 15px; background: {{k.bg}}; color: {{k.fg}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg></button></sc-for></div>
 </div>
-<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 0 24px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 48px">
-<div class="herotext" style="flex: 1 1 480px; min-width: 0; max-width: 620px; padding-top: 172px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
-<h1 style="margin: 0; font-size: clamp(44px, 6.2vw, 80px); line-height: 1; font-weight: 900; letter-spacing: -.03em">Cada registro leva o barco adiante</h1>
-<p style="margin: 0; max-width: 480px; font-size: 20px; line-height: 1.45; font-weight: 800">Habit River coloca os hábitos do dia na tela inicial do seu Android. Você olha, toca e segue.</p>
-<a class="slab" href="#experimente" style="display: flex; align-items: center; min-height: 58px; padding: 0 28px; border: 2px solid #262E2D; border-radius: 20px; background: #FAF3E7; box-shadow: 0 5px 0 #262E2D; font-size: 18px; font-weight: 900; text-decoration: none">Marcar um hábito agora</a>
 </div>
-<div class="herophone" style="flex: 0 1 326px; margin: 0 auto; padding-top: 128px"><div class="float" style="box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 42px; background: #FAF3E7; box-shadow: 0 7px 0 #7F8785"><img src="./assets/home.png" alt="Tela inicial do Habit River: hora, barco no meio do trajeto, 3 de 9 hábitos registrados e a lista do dia" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 32px"></div></div>
+<div class="a-herophone" style="pointer-events: auto; flex: 0 1 326px; margin: 0 auto; padding-top: 122px"><div class="float" style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><dc-import name="Phone" hint-size="326px,686px" lang="{{lang}}" accent="{{accent}}" theme="{{theme}}" inherit="{{yes}}" on-accent="{{setAccent}}" on-theme="{{setTheme}}" on-lang="{{setLang}}" label="{{x.phoneHome}}"></dc-import></div></div>
 </div>
 </section>
 
-<section id="experimente" data-sec="" style="max-width: 1160px; margin: 0 auto; padding: 120px 24px 110px; display: flex; flex-direction: column; gap: 40px">
-<div data-drift="-70" style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">Marque um hábito e veja o barco andar</h2>
-<p style="margin: 0; color: #565E5C">Um toque na caixa registra. Um toque no nome abre as outras opções. Falha e pulado também contam como registro, então o barco nunca fica parado por um dia ruim.</p>
+<section id="apps" data-sec="" data-scene="deep" style="position: relative; overflow: hidden; overflow: clip; border-radius: 0 0 40px 40px; background: var(--bar); color: var(--sail)">
+<svg class="drift" aria-hidden="true" width="1280" height="640" viewBox="0 0 1280 640" style="position: absolute; left: 50%; top: 50%; margin: -320px 0 0 -640px" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round"><path d="M70 70q7-6 14 0t14 0 14 0M430 40q7-6 14 0t14 0M640 120q7-6 14 0t14 0 14 0M1180 90q7-6 14 0t14 0M150 560q7-6 14 0t14 0M520 590q7-6 14 0t14 0 14 0M700 560q7-6 14 0t14 0M1160 540q7-6 14 0t14 0 14 0"></path></svg>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{bubble}}" style="position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none"></button>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.deep}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<sc-for list="{{school}}" as="k" hint-placeholder-count="3"><div class="b-swim" style="position: absolute; left: {{k.x}}; top: {{k.y}}; animation-duration: {{k.time}}; animation-delay: {{k.delay}}"><button type="button" tabindex="-1" aria-hidden="true" class="b-fish" onClick="{{dart}}" style="display: block; padding: 8px; border: 0; background: none"><svg width="{{k.w}}" height="{{k.h}}" viewBox="0 0 48 28" style="display: block; overflow: visible" fill="var(--icon)" stroke="var(--wave)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--sail)" stroke="var(--sail)"></circle></svg></button></div></sc-for>
+<div class="a-wide b-pass" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 60px 24px 84px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div data-drift="-120" style="flex: 0 1 372px; margin: 0 auto; display: flex; align-items: center; gap: 22px"><div data-drawer=""><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" view="{{drawer}}" swipe="{{yes}}" on-view="{{setDrawer}}" label="{{x.phoneApps}}"></dc-import></div><button class="a-pull" onClick="{{flipDrawer}}" aria-label="{{drawerAria}}" style="flex: none; width: 54px; height: 108px; padding: 0; display: grid; place-items: center; border: 2px solid var(--wave); border-radius: 27px; background: none; color: var(--main)"><svg class="{{pullName}}" aria-hidden="true" width="30" height="46" viewBox="0 0 24 37" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{pullIcon}}"></path></svg></button></div>
+<div style="flex: 1 1 440px; min-width: 0; max-width: 620px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="font-size: clamp(34px, 4.6vw, 58px); line-height: 1.04; font-weight: 900; letter-spacing: -.025em">{{x.appsH}}</h2>
+<p style="max-width: 520px">{{x.appsP}}</p>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 20px 12px"><sc-for list="{{tools}}" as="k" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 16px; line-height: 1.25; font-weight: 800"><span style="width: 76px; height: 71px; box-sizing: border-box; display: grid; place-items: center; border: 1.5px solid var(--edge); border-radius: 25px; background: var(--cream); color: var(--ink); box-shadow: 0 4px 0 var(--shade)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.a}}" fill="var(--icon)"></path><path d="{{k.b}}"></path></svg></span>{{k.label}}</div></sc-for></div>
+</div>
+</div>
+</section>
+
+<section id="experimente" data-sec="" class="a-wide" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 84px; display: flex; flex-direction: column; gap: 34px">
+<div data-drift="-70" style="display: flex; flex-direction: column; gap: 14px; max-width: 700px">
+<h2 style="font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.tryH}}</h2>
+<p style="color: var(--mute)">{{x.tryP}}</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 22px">
-<div style="position: relative; height: 300px; box-sizing: border-box; overflow: hidden; border: 2px solid #262E2D; border-radius: 32px; background: #7ACF70; box-shadow: 0 5px 0 #7F8785">
-<div class="demosun" aria-hidden="true" style="position: absolute; right: 12%; top: 118px; width: 168px; height: 168px; box-sizing: border-box; border: 2px solid #262E2D; border-radius: 50%; background: #FAF3E7"></div>
-<svg class="hills" aria-hidden="true" width="300" height="72" viewBox="0 0 300 72" style="position: absolute; left: 0; top: 132px; transform-origin: 0 100%"><path d="M-2 72L74 26l62 46zM98 72l86-64 100 64z" fill="#A9E0A1" stroke="#262E2D" stroke-width="2" stroke-linejoin="round"></path></svg>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 202px; bottom: 0; background: #262E2D"></div>
-<div aria-live="polite" style="position: absolute; left: 26px; top: 24px; font-size: clamp(27px, 3.6vw, 44px); line-height: 1.15; font-weight: 900; letter-spacing: -.02em">{{status}}</div>
-<div class="boat" aria-hidden="true" style="position: absolute; top: 122px; left: {{boat}}; width: 100px; height: 100px; transition: left .6s ease"><svg class="bob" width="100" height="100" viewBox="0 0 62 62" style="display: block" fill="#FAF3E7" stroke="#262E2D" stroke-width="1.3" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></div>
-<div style="position: absolute; left: 26px; right: 18px; bottom: 12px; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span aria-hidden="true" style="display: flex; gap: 8px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><span style="width: 16px; height: 16px; box-sizing: border-box; border: 2px solid {{d.line}}; border-radius: 50%; background: {{d.bg}}; transition: background .16s"></span></sc-for></span>
-<button onClick="{{reset}}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: none; color: #FAF3E7; white-space: nowrap; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px">Recomeçar o dia</button>
+<div data-scene="demo" style="position: relative; height: 260px; box-sizing: border-box; overflow: hidden; border: 2px solid var(--edge); border-radius: 32px; background: var(--sky); box-shadow: 0 5px 0 var(--shade)">
+<button type="button" tabindex="-1" aria-hidden="true" class="a-demosun b-sun" onClick="{{cool}}" style="position: absolute; right: 12%; top: 78px; width: 168px; height: 168px; box-sizing: border-box; border: 2px solid var(--night); border-radius: 50%; background: var(--sail); padding: 0"><svg width="164" height="164" viewBox="0 0 164 164" style="display: block" fill="none" stroke="var(--night)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><g style="opacity: {{awake}}"><g class="b-shades" style="transform: translateY({{shadesY}}); opacity: {{shades}}"><path d="M40 34h84M46 34h32v6a16 16 0 0 1-32 0zM86 34h32v6a16 16 0 0 1-32 0z" fill="var(--night)"></path><path d="M54 40l5-3M94 40l5-3" stroke="var(--sail)" stroke-width="3"></path></g><path d="M66 66q16 12 32 0" style="opacity: {{shades}}"></path></g><g style="opacity: {{asleep}}"><path d="M50 44q10 8 20 0M94 44q10 8 20 0M76 66q6 4 12 0"></path><path d="M112 12h10l-10 10h10" stroke-width="3"></path></g></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills" onClick="{{gulls}}" style="position: absolute; left: 0; top: 92px; transform-origin: 0 100%; width: 300px; height: 72px; padding: 0; border: 0; background: none"><svg aria-hidden="true" width="300" height="72" viewBox="0 0 300 72" style="display: block"><path d="M-2 72L74 26l62 46zM98 72l86-64 100 64z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{splash}}" style="position: absolute; left: 0; right: 0; top: 162px; bottom: 0; background: var(--bar); width: 100%; padding: 0; border: 0"></button>
+<div aria-live="polite" style="position: absolute; left: 26px; top: 22px; font-size: clamp(27px, 3.6vw, 42px); line-height: 1.15; font-weight: 900; letter-spacing: -.02em">{{status}}</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.demo}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<div class="slide" style="position: absolute; top: 82px; left: {{boat}}; width: 100px; height: 100px; transition: left .6s ease"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{trick}}" style="display: block; width: 100px; height: 100px; padding: 0; border: 0; background: none"><svg class="bob" width="100" height="100" viewBox="0 0 62 62" style="display: block" fill="var(--sail)" stroke="var(--night)" stroke-width="1.3" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<div style="position: absolute; left: 26px; right: 18px; bottom: 12px; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span aria-hidden="true" style="display: flex; gap: 8px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><i style="width: 16px; height: 16px; box-sizing: border-box; border: 2px solid {{d.line}}; border-radius: 50%; background: {{d.bg}}"></i></sc-for></span><button onClick="{{reset}}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: none; color: var(--sail); white-space: nowrap; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px">{{x.again}}</button></div>
 </div>
-</div>
-<div style="box-sizing: border-box; padding: 12px; border: 1.5px solid #262E2D; border-radius: 28px; background: #ECEDED; box-shadow: 0 5px 0 #7F8785; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); align-items: start; gap: 4px 16px">
+<div style="box-sizing: border-box; padding: 12px; border: 1.5px solid var(--edge); border-radius: 28px; background: var(--paper); box-shadow: 0 5px 0 var(--shade); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); align-items: start; gap: 4px 16px">
 <sc-for list="{{habits}}" as="h" hint-placeholder-count="6">
-<div class="slide" style="min-width: 0; box-sizing: border-box; border: 1.5px solid {{h.frame}}; border-radius: 20px; background: {{h.fill}}; transition: background .16s, border-color .16s">
+<div class="slide" style="min-width: 0; box-sizing: border-box; border: 1.5px solid {{h.frame}}; border-radius: 20px; background: {{h.fill}}">
 <div style="display: flex; align-items: center; padding-left: 7px">
-<button onClick="{{h.toggle}}" aria-expanded="{{h.isOpen}}" style="flex: 1; min-width: 0; min-height: 66px; display: flex; align-items: center; gap: 13px; border: 0; padding: 0; background: none; text-align: left">
-<span style="flex: none; width: 64px; height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid {{h.chipLine}}; border-radius: 11px; background: {{h.chipBg}}; color: {{h.chipFg}}; font-size: 17px; font-weight: 900">{{h.t}}</span>
-<span style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; line-height: 24px; font-weight: 800">{{h.n}}</span><span style="font-size: 14px; line-height: 18px; color: {{h.subFg}}">{{h.sub}}</span></span>
-</button>
-<button onClick="{{h.check}}" aria-label="{{h.aria}}" style="flex: none; width: 54px; height: 66px; display: grid; place-items: center; border: 0; padding: 0; background: none"><span class="pop" style="width: 36px; height: 36px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #262E2D; border-radius: {{h.round}}; background: {{h.boxBg}}; animation: {{h.pop}}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{h.boxFg}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{h.icon}}"></path></svg></span></button>
+<button onClick="{{h.toggle}}" aria-expanded="{{h.isOpen}}" style="flex: 1; min-width: 0; min-height: 66px; display: flex; align-items: center; gap: 13px; border: 0; padding: 0; background: none; text-align: left"><span style="flex: none; width: 64px; height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid {{h.chipLine}}; border-radius: 11px; background: {{h.chipBg}}; color: {{h.chipFg}}; font-size: 17px; font-weight: 900">{{h.chip}}</span><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; line-height: 24px; font-weight: 800">{{h.name}}</span><span style="font-size: 14px; line-height: 18px; color: {{h.subFg}}">{{h.sub}}</span></span></button>
+<button onClick="{{h.check}}" aria-label="{{h.aria}}" style="flex: none; width: 54px; height: 66px; display: grid; place-items: center; border: 0; padding: 0; background: none"><span class="{{h.popName}}" style="width: 36px; height: 36px; box-sizing: border-box; display: grid; place-items: center; border: {{h.boxLine}}; border-radius: {{h.round}}; background: {{h.boxBg}}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{h.boxFg}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{h.icon}}"></path></svg></span></button>
 </div>
-<div class="panel" style="display: grid; grid-template-rows: {{h.rows}}; visibility: {{h.vis}}; transition: grid-template-rows .2s cubic-bezier(.2,0,0,1), visibility .2s"><div style="min-height: 0; overflow: hidden"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 1px 9px 10px">
-<sc-for list="{{h.options}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="height: 48px; padding: 0; border: 1.5px solid #262E2D; border-radius: 15px; background: {{o.bg}}; color: {{o.fg}}; font-size: 16px; font-weight: 800">{{o.label}}</button></sc-for>
-</div></div></div>
+<div class="slide" style="display: grid; grid-template-rows: {{h.rows}}; visibility: {{h.vis}}; transition: grid-template-rows .2s cubic-bezier(.2,0,0,1), visibility .2s"><div style="min-height: 0; overflow: hidden"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 1px 9px 10px"><sc-for list="{{h.btns}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="height: 48px; padding: 0; border: 1.5px solid var(--edge); border-radius: 15px; background: {{o.bg}}; color: {{o.fg}}; font-size: 16px; font-weight: 800">{{o.label}}</button></sc-for></div></div></div>
 </div>
 </sc-for>
 </div>
 </div>
 </section>
 
-<section id="registro" data-sec="" style="position: relative; overflow: hidden; overflow: clip; border: solid #262E2D; border-width: 2px 0; border-radius: 40px; background: #262E2D; color: #FAF3E7">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 560px; overflow: hidden; background: #7ACF70">
-<div class="sun" style="position: absolute; left: 50%; top: 270px; width: 560px; height: 560px; margin-left: -280px; box-sizing: border-box; border: 2px solid #262E2D; border-radius: 50%; background: #FAF3E7"></div>
-<svg class="hills" width="420" height="104" viewBox="0 0 420 104" style="position: absolute; left: 0; bottom: -2px; transform-origin: 0 100%"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="#A9E0A1" stroke="#262E2D" stroke-width="2" stroke-linejoin="round"></path></svg>
-<svg class="hills" width="420" height="104" viewBox="0 0 420 104" style="position: absolute; right: 0; bottom: -2px; transform-origin: 100% 100%"><path d="M422 104L324 40l-80 64zM294 104L170 10 28 104z" fill="#A9E0A1" stroke="#262E2D" stroke-width="2" stroke-linejoin="round"></path></svg>
+<section id="registro" data-sec="" style="position: relative; overflow: hidden; overflow: clip; border: solid var(--edge); border-width: 2px 0; border-radius: 40px; background: var(--bar); color: var(--sail)">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 520px; overflow: hidden; background: var(--sky)">
+<div style="position: absolute; left: 50%; top: 250px; width: 540px; height: 540px; margin-left: -270px; box-sizing: border-box; border: 2px solid var(--night); border-radius: 50%; background: var(--sail)"></div>
+<svg class="a-hills" width="420" height="104" viewBox="0 0 420 104" style="position: absolute; left: 0; bottom: -2px; transform-origin: 0 100%"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg>
+<svg class="a-hills" width="420" height="104" viewBox="0 0 420 104" style="position: absolute; right: 0; bottom: -2px; transform-origin: 100% 100%"><path d="M422 104L324 40l-80 64zM294 104L170 10 28 104z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg>
 </div>
-<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 24px 90px; display: flex; flex-direction: column; gap: 56px">
-<h2 data-drift="-70" style="margin: 0; max-width: 760px; color: #262E2D; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">Cada hábito se registra do jeito que ele é</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 64px 48px">
-<div data-drift="-150" style="display: flex; flex-direction: column; align-items: center; gap: 34px"><div class="float" style="width: 100%; max-width: 300px; box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 40px; background: #FAF3E7"><img src="./assets/habit-yes-no.png" alt="Hábito Meditar aberto na tela inicial, com as opções Feito, Falhei, Pular e Desmarcar" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 30px"></div><div style="width: 100%; max-width: 300px"><h3 style="margin: 0 0 6px; font-size: 26px; line-height: 1.2; font-weight: 900">Sim ou não</h3><p style="margin: 0">Meditou? Toque na caixa. O caso mais comum não abre outra tela.</p></div></div>
-<div data-drift="-220" style="display: flex; flex-direction: column; align-items: center; gap: 34px"><div class="float" style="width: 100%; max-width: 300px; box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 40px; background: #FAF3E7; animation-delay: -1.3s"><img src="./assets/habit-count.png" alt="Hábito Ler aberto, com botões de menos e mais e o número 8 de 20 páginas" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 30px"></div><div style="width: 100%; max-width: 300px"><h3 style="margin: 0 0 6px; font-size: 26px; line-height: 1.2; font-weight: 900">Contagem</h3><p style="margin: 0">8 de 20 páginas, por enquanto. Ao chegar na meta, o hábito se marca sozinho.</p></div></div>
-<div data-drift="-290" style="display: flex; flex-direction: column; align-items: center; gap: 34px"><div class="float" style="width: 100%; max-width: 300px; box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 40px; background: #FAF3E7; animation-delay: -2.4s"><img src="./assets/habit-items.png" alt="Hábito Academia aberto, com os itens Aquecer, Supino, Remada e Alongar" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 30px"></div><div style="width: 100%; max-width: 300px"><h3 style="margin: 0 0 6px; font-size: 26px; line-height: 1.2; font-weight: 900">Itens</h3><p style="margin: 0">Aquecer, supino, remada, alongar. O último item marcado conclui o hábito.</p></div></div>
+<div class="a-wide" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 74px 24px 48px; display: flex; flex-direction: column; gap: 48px">
+<h2 data-drift="-70" style="max-width: 760px; color: var(--ink); font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.logH}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 56px 40px">
+<div data-drift="-150" style="display: flex; flex-direction: column; align-items: center; gap: 28px"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" cast="{{castYes}}" recs="{{recsYes}}" open="meditar" now="{{nowYes}}" label="{{x.l1h}}"></dc-import><div style="width: 100%; max-width: 290px"><h3 style="margin-bottom: 4px; font-size: 26px; line-height: 1.2; font-weight: 900">{{x.l1h}}</h3><p>{{x.l1p}}</p></div></div>
+<div data-drift="-220" style="display: flex; flex-direction: column; align-items: center; gap: 28px"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" tab="{{one}}" open="ler" label="{{x.l2h}}"></dc-import><div style="width: 100%; max-width: 290px"><h3 style="margin-bottom: 4px; font-size: 26px; line-height: 1.2; font-weight: 900">{{x.l2h}}</h3><p>{{x.l2p}}</p></div></div>
+<div data-drift="-290" style="display: flex; flex-direction: column; align-items: center; gap: 28px"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" cast="{{castItems}}" recs="{{recsItems}}" open="academia" now="{{nowItems}}" label="{{x.l3h}}"></dc-import><div style="width: 100%; max-width: 290px"><h3 style="margin-bottom: 4px; font-size: 26px; line-height: 1.2; font-weight: 900">{{x.l3h}}</h3><p>{{x.l3p}}</p></div></div>
 </div>
 </div>
 </section>
 
-<section id="rotina" data-sec="" style="max-width: 1160px; margin: 0 auto; padding: 130px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px">
-<div data-drift="-160" style="flex: 0 1 326px; margin: 0 auto"><div style="box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 42px; background: #FAF3E7; box-shadow: 0 7px 0 #7F8785"><img src="./assets/new-habit.png" alt="Tela Novo hábito, com nome, categoria, tipo, registro, frequência e lista" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 32px"></div></div>
-<div style="flex: 1 1 480px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 32px">
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">Para começar, para largar, para todo dia ou uma vez por mês</h2>
-<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="position: relative; height: 54px; box-sizing: border-box; padding: 4px; border-radius: 20px; background: #262E2D">
-<div style="position: relative; height: 46px; display: grid; grid-template-columns: {{c.cols}}">
-<span class="slide" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{c.left}}; width: {{c.width}}; border-radius: 16px; background: #7ACF70; transition: left .2s cubic-bezier(.2,0,0,1)"></span>
-<sc-for list="{{c.items}}" as="i" hint-placeholder-count="2"><button onClick="{{i.pick}}" aria-pressed="{{i.on}}" style="position: relative; min-width: 0; padding: 0; border: 0; border-radius: 16px; background: none; color: {{i.fg}}; font-size: 16px; font-weight: 900; white-space: nowrap; transition: color .16s">{{i.label}}</button></sc-for>
+<section id="rotina" data-sec="" class="a-wide" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 84px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div data-drift="-160" style="flex: 0 1 296px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" view="form" form="{{form}}" still="{{yes}}" label="{{x.phoneForm}}"></dc-import></div></div>
+<div style="flex: 1 1 480px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 26px">
+<h2 style="font-size: clamp(32px, 4vw, 48px); line-height: 1.08; font-weight: 900; letter-spacing: -.02em">{{x.planH}}</h2>
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; height: 54px; box-sizing: border-box; padding: 4px; border-radius: 20px; background: var(--bar)"><div style="position: relative; height: 46px; display: grid; grid-template-columns: {{c.cols}}"><span class="slide" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{c.left}}; width: {{c.width}}; border-radius: 16px; background: var(--main); transition: left .2s cubic-bezier(.2,0,0,1)"></span><sc-for list="{{c.items}}" as="i" hint-placeholder-count="2"><button onClick="{{i.pick}}" aria-pressed="{{i.on}}" style="position: relative; min-width: 0; padding: 0; border: 0; border-radius: 16px; background: none; color: {{i.fg}}; font-size: 16px; font-weight: 900; white-space: nowrap">{{i.label}}</button></sc-for></div></div>
+<sc-if value="{{c.text}}" hint-placeholder-val="{{ true }}"><p aria-live="polite" style="padding: 0 6px; color: var(--mute); font-size: 17px">{{c.text}}</p></sc-if>
+</div></sc-for>
+<sc-if value="{{repeats}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; overflow: hidden; border: 2px solid var(--edge); border-radius: 30px; background: var(--paper); box-shadow: 0 5px 0 var(--shade)">
+<div style="padding: 16px 20px 4px; background: var(--sky)"><div style="font-size: 15px; line-height: 20px; font-weight: 800">{{repeatTop}}</div><div aria-live="polite" style="font-size: 27px; line-height: 36px; font-weight: 900; letter-spacing: -.015em">{{repeatText}}</div></div>
+<sc-if value="{{isWeek}}" hint-placeholder-val="{{ true }}"><div style="padding: 0 14px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: linear-gradient(var(--sky) 0 56px, var(--bar) 56px)"><sc-for list="{{week}}" as="d" hint-placeholder-count="7"><button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.full}}" style="position: relative; min-width: 0; height: 108px; padding: 0; border: 0; border-radius: 14px; background: none; color: {{d.fg}}"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 62 62" style="position: absolute; left: 50%; top: 17px; margin-left: -22px; opacity: {{d.show}}" fill="var(--sail)" stroke="var(--night)" stroke-width="2.8" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg><svg aria-hidden="true" width="24" height="12" viewBox="0 0 24 12" style="position: absolute; left: 50%; top: 61px; margin-left: -12px; opacity: {{d.hide}}" fill="none" stroke="var(--wave)" stroke-width="2" stroke-linecap="round"><path d="M2 6q5-4 10 0t10 0"></path></svg><span style="position: absolute; left: 0; right: 0; bottom: 14px; font-size: 15px; line-height: 20px; font-weight: 800">{{d.label}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{isAny}}" hint-placeholder-val="{{ false }}"><div style="position: relative; height: 108px; background: linear-gradient(var(--sky) 0 56px, var(--bar) 56px)">
+<svg aria-hidden="true" width="100%" height="108" viewBox="0 0 412 108" style="position: absolute; left: 0; top: 0" fill="none" stroke="var(--wave)" stroke-width="2" stroke-linecap="round"><path d="M34 88q5-4 10 0t10 0M96 74q5-4 10 0t10 0M296 74q5-4 10 0t10 0M356 88q5-4 10 0t10 0"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: center"><sc-for list="{{fleet}}" as="d" hint-placeholder-count="3"><svg width="34" height="34" viewBox="0 0 62 62" fill="var(--sail)" stroke="var(--night)" stroke-width="2.8" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></sc-for></div>
+<span style="position: absolute; left: 0; right: 0; bottom: 14px; color: var(--main); font-size: 15px; line-height: 20px; font-weight: 800; text-align: center">{{anyText}}</span>
+<button onClick="{{minus}}" aria-label="{{x.minus}}" style="position: absolute; left: 18px; top: 0; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; opacity: {{minusOn}}; border: 1.5px solid var(--edge); border-radius: 17px; background: var(--cream); box-shadow: 0 3px 0 var(--edge)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+<button onClick="{{plus}}" aria-label="{{x.plus}}" style="position: absolute; right: 18px; top: 0; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; opacity: {{plusOn}}; border: 1.5px solid var(--edge); border-radius: 17px; background: var(--cream); box-shadow: 0 3px 0 var(--edge)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div></sc-if>
+<sc-if value="{{isCells}}" hint-placeholder-val="{{ false }}"><div style="height: 46px; overflow: hidden; background: var(--sky)"><svg aria-hidden="true" width="412" height="46" viewBox="0 0 412 46" style="display: block; margin-left: auto" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M150 47l35-23 32 23z" fill="var(--hill)"></path><g transform="translate(330 1) scale(.78)" fill="var(--sail)" stroke-width="2.8"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></g></svg></div><div style="padding: 10px 14px; display: grid; grid-template-columns: {{cellCols}}; gap: 4px; background: var(--bar)"><sc-for list="{{cells}}" as="d" hint-placeholder-count="12"><button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.full}}" style="min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 14px; background: {{d.bg}}; color: {{d.fg}}; font-size: 15px; font-weight: 800">{{d.label}}</button></sc-for></div></sc-if>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 3px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; border-radius: 19px; background: var(--bar)"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 44px; padding: 0; border: 0; border-radius: 16px; background: {{m.bg}}; color: {{m.fg}}; font-size: 15px; font-weight: 800">{{m.label}}</button></sc-for></div>
+<sc-if value="{{hasPills}}" hint-placeholder-val="{{ true }}"><div class="b-pills" style="display: flex; gap: 8px"><sc-for list="{{pills}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="flex: {{m.grow}} 1 0; min-width: 0; height: 44px; padding: 0 4px; border: 1.5px solid var(--edge); border-radius: 22px; background: {{m.bg}}; color: {{m.fg}}; font-size: 14px; font-weight: 800; white-space: nowrap">{{m.label}}</button></sc-for></div></sc-if>
 </div>
 </div>
-<p aria-live="polite" style="margin: 0; min-height: 54px; padding: 0 6px; color: #565E5C">{{c.text}}</p>
+</sc-if>
 </div>
-</sc-for>
 </div>
 </section>
 
-<section id="historico" data-sec="" style="position: relative; overflow: hidden; overflow: clip; border: solid #262E2D; border-width: 2px 0; border-radius: 40px; background: #DCE3EC">
-<div style="max-width: 1160px; margin: 0 auto; padding: 120px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px">
-<div data-drift="-70" style="flex: 1 1 480px; min-width: 0; max-width: 600px; display: flex; flex-direction: column; gap: 30px">
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">Um dia perdido não afunda o barco</h2>
-<p style="margin: 0">O histórico mostra o mês inteiro, sem vermelho e sem alarme. Esqueceu de marcar ontem? Toque no dia e corrija.</p>
-<div style="display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 44px; height: 44px; box-sizing: border-box; display: grid; place-items: center; border: 2px solid #262E2D; border-radius: 13px; background: #7ACF70"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#262E2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span><strong style="font-weight: 900">Feito.</strong> Com a data e a hora em que você marcou.</span></div>
-<div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 44px; height: 44px; box-sizing: border-box; display: grid; place-items: center; border-radius: 13px; background: #262E2D"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ECEDED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"></path></svg></span><span><strong style="font-weight: 900">Falha.</strong> Se leu 8 de 20 páginas, as 8 ficam guardadas.</span></div>
-<div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 44px; height: 44px; box-sizing: border-box; display: grid; place-items: center; border-radius: 13px; background: #262E2D"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ECEDED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"></path></svg></span><span><strong style="font-weight: 900">Pulado.</strong> Para quando houve um motivo.</span></div>
-<div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 44px; height: 44px; box-sizing: border-box; border: 2px dashed #262E2D; border-radius: 13px"></span><span><strong style="font-weight: 900">Pausa.</strong> Viajou? O intervalo não conta nas estatísticas.</span></div>
+<section id="avisos" data-sec="" style="margin-bottom: 17px; position: relative; overflow: hidden; overflow: clip; border: solid var(--edge); border-width: 2px 0; border-radius: 40px; background: var(--sky)">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: var(--bar)"></div>
+<svg aria-hidden="true" width="294" height="73" viewBox="0 0 420 104" style="position: absolute; left: 50%; bottom: 102px; margin-left: -20px; transform-origin: 0 100%"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg>
+<div class="a-wide" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 76px 24px 70px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div style="flex: 1 1 440px; min-width: 0; max-width: 560px; display: flex; flex-direction: column; gap: 22px">
+<h2 data-drift="-70" style="font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.bellH}}</h2>
+<p style="max-width: 500px">{{x.bellP}}</p>
+<div style="max-width: 480px; min-height: 84px"><sc-for list="{{notices}}" as="n" hint-placeholder-count="1"><div class="drop" aria-live="polite" style="min-height: 84px; box-sizing: border-box; padding: 10px 20px; display: flex; align-items: center; gap: 16px; border-radius: 26px; background: {{n.bg}}; color: {{n.fg}}; font-family: Roboto, system-ui, sans-serif; font-weight: 400"><span style="flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #5F6368"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 62 62" fill="#FFFFFF"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></span><span><span style="display: block; font-size: 13px; line-height: 18px; color: {{n.soft}}">{{n.top}}</span><span style="display: block; font-size: 17px; line-height: 23px; font-weight: 500">{{n.name}}</span><span style="display: block; font-size: 15px; line-height: 20px; color: {{n.soft}}">{{n.time}}</span></span></div></sc-for></div>
 </div>
-<div id="backup"><h3 style="margin: 0 0 4px; font-size: 22px; line-height: 1.25; font-weight: 900">Trocou de celular?</h3><p style="margin: 0">Se quiser, entre com sua conta Google e o Habit River guarda uma cópia dos seus dados no seu Google Drive. Ele usa a conta só para isso e não vê seus outros arquivos. <a href="./privacidade/" style="color: inherit">Veja como cuidamos dos dados</a>.</p></div>
+<div style="flex: 1 1 340px; max-width: 440px; margin: 0 auto; box-sizing: border-box; padding: 14px; border: 1.5px solid var(--edge); border-radius: 28px; background: var(--paper); box-shadow: 0 5px 0 var(--shade)">
+<h3 style="padding: 0 16px; border-radius: 19px; background: var(--bar); color: var(--snow); font-size: 16px; line-height: 40px; font-weight: 800">{{x.soundT}}</h3>
+<div style="padding-top: 10px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{sounds}}" as="s" hint-placeholder-count="4"><button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="height: 58px; padding: 0 14px; display: flex; align-items: center; gap: 14px; border: 1.5px solid {{s.line}}; border-radius: 18px; background: {{s.bg}}; color: {{s.fg}}; font-size: 18px; font-weight: 800; text-align: left"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.a}}" fill="{{s.icon}}"></path><path d="{{s.b}}"></path></svg><span style="flex: 1">{{s.label}}</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{s.tick}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></sc-for></div>
+<p style="padding: 12px 8px 4px; color: var(--mute); font-size: 16px; line-height: 1.4">{{x.ownSound}}</p>
 </div>
-<div data-drift="-220" style="flex: 0 1 326px; margin: 0 auto"><div class="float" style="box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 42px; background: #FAF3E7; box-shadow: 0 7px 0 #7F8785"><img src="./assets/history.png" alt="Histórico do hábito Estudar inglês em dezembro de 2026, com o resultado de cada dia" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 32px"></div></div>
-</div>
-</section>
-
-<section id="tarefas" data-sec="" style="max-width: 1160px; margin: 0 auto; padding: 130px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px">
-<div style="flex: 1 1 540px; min-width: 0; max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 40px 32px">
-<div data-drift="-120" style="width: 100%; max-width: 290px; margin: 0 auto"><div style="box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 40px; background: #FAF3E7; box-shadow: 0 7px 0 #7F8785"><img src="./assets/tasks.png" alt="Aba Tarefas da tela inicial, com uma tarefa vencida aberta e as opções Feita, Reagendar e Apagar" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 30px"></div></div>
-<div class="step" data-drift="-220" style="width: 100%; max-width: 290px; margin: 64px auto 0"><div style="box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 40px; background: #FAF3E7; box-shadow: 0 7px 0 #7F8785"><img src="./assets/subtasks.png" alt="Tarefa Renovar a carteirinha aberta, com 1 de 3 subtarefas marcada" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 30px"></div></div>
-</div>
-<div class="first" style="flex: 1 1 380px; min-width: 0; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px">
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">O que é de uma vez só fica na aba ao lado</h2>
-<p style="margin: 0">Devolver um livro, renovar a carteirinha: tarefas têm lista própria, e o barco continua contando só os hábitos do dia.</p>
-<div><h3 style="margin: 0 0 4px; font-size: 22px; line-height: 1.25; font-weight: 900">Cabe em partes</h3><p style="margin: 0; color: #565E5C">Divida em subtarefas. Ao marcar a última, a tarefa se conclui sozinha.</p></div>
-<div><h3 style="margin: 0 0 4px; font-size: 22px; line-height: 1.25; font-weight: 900">Passou do prazo?</h3><p style="margin: 0; color: #565E5C">Conclua, reagende ou apague ali mesmo.</p></div>
 </div>
 </section>
 
-<section id="apps" data-sec="" style="position: relative; overflow: hidden; overflow: clip; margin-bottom: 17px; border-radius: 40px; background: #262E2D; color: #FAF3E7">
-<svg class="drift" aria-hidden="true" width="1280" height="640" viewBox="0 0 1280 640" style="position: absolute; left: 50%; top: 50%; margin: -320px 0 0 -640px" fill="none" stroke="#9AA09E" stroke-width="2.5" stroke-linecap="round"><path d="M70 70q7-6 14 0t14 0 14 0M430 40q7-6 14 0t14 0M640 120q7-6 14 0t14 0 14 0M1180 90q7-6 14 0t14 0M150 560q7-6 14 0t14 0M520 590q7-6 14 0t14 0 14 0M700 480q7-6 14 0t14 0M1160 540q7-6 14 0t14 0 14 0"></path></svg>
-<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 110px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px">
-<div style="flex: 1 1 440px; min-width: 0; max-width: 540px; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">Os apps esperam um deslize</h2>
-<p style="margin: 0; max-width: 460px">Quatro ficam fixos na tela inicial. Os outros aparecem ao deslizar para cima, com busca, área de ocultos e ícones no mesmo traço.</p>
+<section id="historico" data-sec="" style="position: relative; overflow: hidden; overflow: clip; border: solid var(--edge); border-width: 2px 0; border-radius: 40px; background: var(--lblue)">
+<div class="a-wide" style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div data-drift="-70" style="flex: 1 1 480px; min-width: 0; max-width: 620px; display: flex; flex-direction: column; gap: 26px">
+<h2 style="font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.histH}}</h2>
+<p>{{x.histP}}</p>
+<div style="display: flex; flex-direction: column; gap: 14px"><sc-for list="{{marks}}" as="m" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 42px; height: 42px; box-sizing: border-box; overflow: hidden; display: grid; place-items: center; border: {{m.line}}; border-radius: 13px; background: {{m.bg}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{m.fg}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.icon}}"></path></svg></span><span><strong style="font-weight: 900">{{m.name}}</strong> {{m.text}}</span></div></sc-for></div>
+<div><h3 style="margin-bottom: 4px; font-size: 22px; line-height: 1.25; font-weight: 900">{{x.bakH}}</h3><p style="font-size: 17px">{{x.bakP}} <a href="./privacidade/">{{x.bakA}}</a>.</p></div>
 </div>
-<div style="flex: 0 1 310px; margin: 0 auto"><div data-rise="240"><div style="box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 40px; background: #FAF3E7"><img src="./assets/apps.png" alt="Lista de apps com busca, botão de adicionar e ícones no estilo do Habit River" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 30px"></div></div></div>
+<div data-drift="-220" style="flex: 0 1 296px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" view="history" label="{{x.phoneHist}}"></dc-import></div></div>
 </div>
 </section>
 
-<section id="chegada" data-sec="" style="position: relative; overflow: hidden; overflow: clip; border-top: 2px solid #262E2D; border-radius: 40px 40px 0 0; background: #7ACF70">
-<div aria-hidden="true" style="position: absolute; inset: 0">
-<svg class="hills" width="420" height="104" viewBox="0 0 420 104" style="position: absolute; left: 0; bottom: 198px; transform-origin: 0 100%"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="#A9E0A1" stroke="#262E2D" stroke-width="2" stroke-linejoin="round"></path></svg>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: #262E2D"></div>
-<div data-endboat="" style="position: absolute; left: 45%; bottom: 166px; width: 150px; height: 150px; margin-left: -75px"><svg class="bob" width="150" height="150" viewBox="0 0 62 62" style="display: block" fill="#FAF3E7" stroke="#262E2D" stroke-width="1" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></div>
-<div style="position: absolute; left: 56%; right: 0; bottom: 206px; height: 18px; border: 2px solid #262E2D; border-right: 0; box-sizing: border-box; background: #FAF3E7"></div>
-<div style="position: absolute; left: 58%; right: 0; bottom: 148px; height: 58px; background: repeating-linear-gradient(90deg, #FAF3E7 0 10px, transparent 10px 78px)"></div>
+<section id="tarefas" data-sec="" class="a-wide" style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div data-drift="-160" style="flex: 0 1 296px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" tab="{{two}}" open="t2" label="{{x.phoneTask}}"></dc-import></div></div>
+<div class="a-first" style="flex: 1 1 440px; min-width: 0; max-width: 580px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.taskH}}</h2>
+<p>{{x.taskP}}</p>
+<div><h3 style="margin-bottom: 4px; font-size: 22px; line-height: 1.25; font-weight: 900">{{x.subH}}</h3><p style="color: var(--mute)">{{x.subP}}</p></div>
+<div><h3 style="margin-bottom: 4px; font-size: 22px; line-height: 1.25; font-weight: 900">{{x.dueH}}</h3><p style="color: var(--mute)">{{x.dueP}}</p></div>
 </div>
-<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 110px 24px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
-<div style="flex: 1 1 480px; min-width: 0; max-width: 600px; padding: 40px 0 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
-<h2 style="margin: 0; font-size: clamp(40px, 5.6vw, 72px); line-height: 1; font-weight: 900; letter-spacing: -.03em">Amanhã cedo, o barco sai de novo</h2>
-<p style="margin: 0; max-width: 440px; font-size: 20px; line-height: 1.45; font-weight: 800">Crie o primeiro hábito e deixe a tela inicial lembrar do resto.</p>
-<p class="soon" style="margin: 6px 0 4px; display: flex; align-items: center; gap: 18px; min-height: 64px; padding: 0 26px; border-radius: 20px; background: #262E2D; color: #FAF3E7; font-size: 26px; line-height: 1; font-weight: 900; letter-spacing: -.01em; rotate: -2deg">Em breve<span aria-hidden="true" style="display: flex; gap: 7px"><i style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #7ACF70; border-radius: 50%; background: #7ACF70"></i><i style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #7ACF70; border-radius: 50%; background: #7ACF70"></i><i style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #7ACF70; border-radius: 50%; background: #7ACF70"></i><i style="position: relative; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid #9AA09E; border-radius: 50%"><i class="next" style="position: absolute; inset: -2px; border-radius: 50%; background: #7ACF70; opacity: 0"></i></i></span></p>
+</section>
+
+<section id="chegada" data-sec="" data-scene="end" style="position: relative; overflow: hidden; overflow: clip; border-top: 2px solid var(--edge); border-radius: 40px 40px 0 0; background: var(--sky)">
+<div style="position: absolute; inset: 0">
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills" onClick="{{gulls}}" style="position: absolute; left: 0; bottom: 198px; transform-origin: 0 100%; width: 420px; height: 104px; padding: 0; border: 0; background: none"><svg width="420" height="104" viewBox="0 0 420 104" style="display: block"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{splash}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: var(--bar); width: 100%; padding: 0; border: 0"></button>
+<div data-endboat="" style="position: absolute; left: 45%; bottom: 166px; width: 150px; height: 150px; margin-left: -75px; pointer-events: auto"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{trick}}" style="display: block; width: 150px; height: 150px; padding: 0; border: 0; background: none"><svg class="bob" width="150" height="150" viewBox="0 0 62 62" style="display: block" fill="var(--sail)" stroke="var(--night)" stroke-width="1" stroke-linejoin="round"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<div style="position: absolute; left: 56%; right: 0; bottom: 206px; height: 18px; border: 2px solid var(--night); border-right: 0; box-sizing: border-box; background: var(--sail)"></div>
+<div style="position: absolute; left: 58%; right: 0; bottom: 148px; height: 58px; background: repeating-linear-gradient(90deg, var(--sail) 0 10px, transparent 10px 78px)"></div>
+<sc-for list="{{stars}}" as="k" hint-placeholder-count="0"><button type="button" tabindex="-1" aria-hidden="true" class="b-star" onClick="{{k.pick}}" style="position: absolute; left: {{k.x}}; top: {{k.y}}; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; display: grid; place-items: center; border: 0; background: none; animation-delay: {{k.delay}}"><svg width="{{k.size}}" height="{{k.size}}" viewBox="0 0 24 24" fill="var(--sail)"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"></path></svg></button></sc-for>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.end}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
 </div>
-<div style="flex: 0 1 310px; margin: 0 auto"><div class="float" style="box-sizing: border-box; padding: 8px; border: 2px solid #262E2D; border-radius: 42px; background: #FAF3E7; box-shadow: 0 7px 0 #7F8785"><img src="./assets/day-complete.png" alt="Dia concluído: barco no fim do trajeto e a mensagem Tudo registrado hoje" width="412" height="892" style="display: block; width: 100%; height: auto; border-radius: 32px"></div></div>
+<div class="a-wide b-pass" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 64px 24px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
+<div style="flex: 1 1 480px; min-width: 0; max-width: 620px; padding: 20px 0 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 style="font-size: clamp(40px, 5.4vw, 68px); line-height: 1; font-weight: 900; letter-spacing: -.03em">{{x.endH}}</h2>
+<p style="max-width: 460px; font-size: 20px; line-height: 1.45; font-weight: 800">{{x.endP}}</p>
+<p style="margin: 6px 0 0; display: flex; align-items: center; gap: 18px; min-height: 64px; padding: 0 26px; border-radius: 20px; background: var(--bar); color: var(--sail); font-size: 26px; line-height: 1; font-weight: 900; rotate: -2deg">{{x.soon}}<span aria-hidden="true" style="display: flex; gap: 7px"><i style="width: 14px; height: 14px; border-radius: 50%; background: var(--main)"></i><i style="width: 14px; height: 14px; border-radius: 50%; background: var(--main)"></i><i style="width: 14px; height: 14px; border-radius: 50%; background: var(--main)"></i><i style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--wave); border-radius: 50%"></i></span></p>
+<p style="font-size: 16px; font-weight: 800">{{x.needs}}</p>
 </div>
-<footer style="position: relative; max-width: 1160px; margin: 0 auto; padding: 44px 24px 34px; color: #FAF3E7; font-size: 16px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px"><span>Habit River</span><a href="./privacidade/" style="display: flex; align-items: center; min-height: 44px; color: #FAF3E7">Política de privacidade</a></footer>
+<div style="flex: 0 1 290px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" recs="{{recsAll}}" now="{{nowAll}}" still="{{yes}}" label="{{x.phoneEnd}}"></dc-import></div></div>
+</div>
+<div class="b-bottle" style="position: absolute; z-index: 3; left: 25%; bottom: 78px">
+<sc-if value="{{letter}}" hint-placeholder-val="{{ false }}"><div class="pop" role="status" style="position: absolute; left: 50%; bottom: 126px; width: 296px; margin-left: -148px; box-sizing: border-box; padding: 18px; border: 2px solid var(--night); border-radius: 26px; background: var(--sail); color: var(--night); box-shadow: 0 5px 0 var(--night)"><strong style="display: block; font-size: 20px; line-height: 1.2; font-weight: 900">{{letterH}}</strong><p style="margin-top: 4px; font-size: 16px; line-height: 1.35">{{letterP}}</p><div style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{finds}}" as="k" hint-placeholder-count="8"><button type="button" class="b-find" aria-label="{{k.name}}" style="position: relative; width: 100%; padding: 0; color: var(--night); cursor: default; height: 52px; box-sizing: border-box; display: grid; place-items: center; border: 2px {{k.line}} var(--night); border-radius: 17px; background: {{k.bg}}; font-size: 22px; font-weight: 900"><sc-if value="{{k.on}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--night)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.a}}" fill="var(--sail)"></path><path d="{{k.b}}"></path></svg></sc-if><sc-if value="{{k.off}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 900">?</b></sc-if><span class="b-tip" aria-hidden="true" style="position: absolute; z-index: 2; left: 50%; bottom: 58px; padding: 7px 12px; border-radius: 12px; background: var(--night); color: var(--sail); font-size: 14px; line-height: 18px; font-weight: 800; white-space: nowrap">{{k.name}}</span></button></sc-for></div></div></sc-if>
+<button type="button" class="b-glass" onClick="{{open}}" aria-label="{{bottleAria}}" aria-expanded="{{letter}}" style="position: relative; display: block; width: 96px; height: 118px; padding: 0; border: 0; background: none"><svg aria-hidden="true" width="96" height="118" viewBox="0 0 96 118" style="display: block; overflow: visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="b-float"><g transform="rotate(16 48 64)"><path d="M41 12h14v12H41z" fill="#E0A766" stroke="var(--night)" stroke-width="2.5"></path><path d="M45 16v4M50 15v5" stroke="var(--night)" stroke-width="1.6"></path>
+<path d="M40 24h16v14c0 8 14 10 14 26v38a9 9 0 0 1-9 9H35a9 9 0 0 1-9-9V64c0-16 14-18 14-26z" fill="var(--light)" stroke="var(--night)" stroke-width="2.5"></path><path d="M37 22h22v6H37z" fill="var(--sail)" stroke="var(--night)" stroke-width="2.5"></path>
+<path d="M36 60h20q5 0 5 5t-5 5v26H38q-5 0-5-5t5-5V70" fill="var(--sail)"></path><path d="M38 62h19v32H38z" fill="var(--sail)" stroke="var(--night)" stroke-width="2.2"></path><path d="M36 58h23a4 4 0 0 1 0 8H36a4 4 0 0 1 0-8zM36 90h23a4 4 0 0 1 0 8H36a4 4 0 0 1 0-8z" fill="var(--sail)" stroke="var(--night)" stroke-width="2.2"></path>
+<path d="M47.5 86s-7-4.2-7-8.3a3.7 3.7 0 0 1 7-1.7 3.7 3.7 0 0 1 7 1.7c0 4.1-7 8.3-7 8.3z" fill="#E5484D" stroke="var(--night)" stroke-width="1.8"></path><path d="M31 66v26M34 54q3-6 7-9" stroke="#FFFFFF" stroke-width="3"></path></g></g>
+<path d="M4 96q11-7 22 0t22 0 22 0 22 0v22H4z" fill="var(--bar)"></path><path d="M4 96q11-7 22 0t22 0 22 0 22 0" stroke="var(--sail)" stroke-width="2.5"></path><path d="M20 107q6-4 12 0t12 0M56 109q6-4 12 0t12 0" stroke="var(--wave)" stroke-width="2.2"></path>
+<g class="b-shine" fill="var(--sail)"><path d="M84 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"></path><path d="M14 44l1.5 4.5L20 50l-4.5 1.5L14 56l-1.5-4.5L8 50l4.5-1.5z"></path></g></svg></button>
+</div>
+<footer class="a-wide b-pass b-foot" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 32px 24px 28px; color: var(--sail); font-size: 16px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px"><span>Habit River</span><a href="./privacidade/" style="display: flex; align-items: center; min-height: 44px">{{x.privacy}}</a></footer>
 </section>
 </div>
 </x-dc>
-<noscript><h1>Habit River</h1><p>Habit River coloca os hábitos do dia na tela inicial do seu Android.</p><p>O backup é opcional: com sua conta Google, o app guarda uma cópia dos seus dados no seu Google Drive e não vê seus outros arquivos.</p><p><a href="./privacidade/">Política de privacidade</a></p></noscript>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":7680}}'>
-const INK = '#262E2D', PAPER = '#ECEDED', GREEN = '#7ACF70', BLUE = '#3B5B8C';
-const ICON = { ok: 'M5 12.5l4.5 4.5L19 7.5', fail: 'M7 7l10 10M17 7L7 17', skip: 'M5 6l6 6-6 6M12 6l6 6-6 6' };
-const HABITS = [
-  { id: 'meditar', t: '07:00', n: 'Meditar', m: 'Diário' },
-  { id: 'agua', t: '07:30', n: 'Beber água ao acordar', m: 'Diário' },
-  { id: 'creatina', t: '12:30', n: 'Tomar creatina', late: 'Atrasado 1h50' },
-  { id: 'ingles', t: '13:30', n: 'Estudar inglês', late: 'Atrasado 50min' },
-  { id: 'familia', t: '19:00', n: 'Ligar para a família', m: 'Diário' },
-  { id: 'celular', t: '22:30', n: 'Celular na cama', m: 'Largar, diário', quit: true }
-];
-const START = { meditar: { s: 'ok', at: '07:12' }, agua: { s: 'ok', at: '07:34' } };
-const STOPS = [['inicio', 'Início'], ['experimente', 'Experimente'], ['registro', 'Registro'], ['rotina', 'Rotina'], ['historico', 'Histórico'], ['tarefas', 'Tarefas'], ['apps', 'Apps'], ['chegada', 'Chegada']];
-const PERIOD = (when) => 'Basta cumprir uma vez ' + when + '. Fica na lista até ser cumprido, sem entrar no total do dia.';
-const CHOICES = [
-  [['Fazer', 'Ler, meditar, estudar: sucesso é ter feito.'], ['Largar', 'Celular na cama, por exemplo: sucesso é não ter feito.']],
-  [['Diária', 'Entra no total do dia e move o barco.'], ['Semanal', PERIOD('na semana')], ['Mensal', PERIOD('no mês')], ['Anual', PERIOD('no ano')]],
-  [['Com horário', 'Segue o relógio. Passou da hora, aparece como atrasado e ainda dá para registrar.'], ['Sem horário', 'Segue a ordem de prioridade que você escolheu. Nunca atrasa.']]
-];
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["pt","en","es"],"default":"pt","section":"Página"},"accent":{"editor":"enum","options":["green","teal","blue","lilac","pink","coral","orange","yellow"],"default":"green","section":"Página"},"theme":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Página"},"$preview":{"width":1280,"height":8000}}'>
+const R = window.RIVER;
+const X = {
+  pt: {
+    prizes: ["Noite e dia", "Manobra radical", "Peixe à vista", "Voo das gaivotas", "Sol estiloso", "Cardume em fuga", "Faça um pedido", "Mensagem na garrafa", "Ainda escondida"],
+    bottle: ["Abrir a garrafa", "Você achou a garrafa!", "{0} de {1} surpresas encontradas. As outras estão pelo rio.", "Rio sem segredos", "Você encontrou todas as {1} surpresas, comandante."],
+    nav: 'Seções da página', langs: 'Idioma', themeAria: 'Trocar entre tema claro e escuro',
+    stops: 'Início|Apps|Teste|Registro|Rotina|Avisos|Histórico|Tarefas|Chegada',
+    h1: 'Cada registro leva o barco adiante', lead: 'Habit River coloca os hábitos do dia na tela inicial do seu Android. Você olha, toca e segue.', cta: 'Marcar um hábito agora',
+    tryH: 'Marque um hábito e veja o barco andar', tryP: 'Um toque na caixa registra. Um toque no nome abre as outras opções. Falha e pulado também contam como registro, então o barco nunca fica parado por um dia ruim.', again: 'Recomeçar o dia',
+    logH: 'Cada hábito se registra do jeito que ele é', l1h: 'Sim ou não', l1p: 'Meditou? Toque na caixa. O caso mais comum não abre outra tela.', l2h: 'Contagem', l2p: '8 de 20 páginas, por enquanto. Toque no + até a meta: o hábito se marca sozinho.', l3h: 'Itens', l3p: 'Aquecer, supino, remada, alongar. O último item marcado conclui o hábito.',
+    planH: 'Para começar, para largar, no ritmo que você tiver', build: 'Ler, meditar, estudar: sucesso é ter feito.', quit: 'Celular na cama, por exemplo: sucesso é não ter feito.',
+    timed: 'Segue o relógio. Passou da hora, aparece como atrasado e ainda dá para registrar.', free: 'Segue a ordem de prioridade que você escolheu. Nunca atrasa.', to: ' a ', and: ' e ', habit: 'Correr', phone: 'Celular na cama',
+    bellH: 'Na hora certa, o rio chama', bellP: 'Ligue as notificações e o app avisa no horário de cada hábito que ainda não tem registro. Registrou antes? O aviso não vem.', soundT: 'Toque para ouvir', ownSound: 'Prefere outro? Use um som do seu celular, de até 3 segundos.',
+    histH: 'Um dia perdido não afunda o barco', histP: 'O histórico mostra o mês inteiro, sem vermelho e sem alarme. Esqueceu de marcar? Toque em um dia do calendário e corrija.',
+    marks: [['Feito.', 'Com a data e a hora em que você marcou.'], ['Falha.', 'Se leu 8 de 20 páginas, as 8 ficam guardadas.'], ['Pulado.', 'Para quando houve um motivo. Não conta contra você.'], ['Pausa.', 'Viajou? O intervalo não conta nas estatísticas.']],
+    taskH: 'O que é de uma vez só fica na aba ao lado', taskP: 'Devolver um livro, renovar a carteirinha: tarefas têm lista própria, e o barco continua contando só os hábitos do dia.', subH: 'Cabe em partes', subP: 'Divida em subtarefas. Ao marcar a última, a tarefa se conclui sozinha.', dueH: 'Passou do prazo?', dueP: 'Conclua, reagende ou apague ali mesmo.',
+    appsH: 'Os apps esperam um deslize', appsP: 'O Habit River é a tela inicial do seu celular. Quatro apps ficam fixos embaixo, e os outros sobem com um deslize.', tools: ['Busca', 'Apps ocultos', 'Links de sites', 'Ícones à escolha'], bakH: 'Trocou de celular?', bakP: 'Se quiser, entre com sua conta Google e o Habit River guarda uma cópia dos seus dados no seu Google Drive. Ele usa a conta só para isso e não vê seus outros arquivos.', bakA: 'Veja como cuidamos dos dados',
+    endH: 'Amanhã cedo, o barco sai de novo', endP: 'Crie o primeiro hábito e deixe a tela inicial lembrar do resto.', soon: 'Em breve', needs: 'Para Android 10 ou mais novo, em português, inglês e espanhol.', privacy: 'Política de privacidade',
+    phoneHome: 'Tela inicial do Habit River, para experimentar', phoneForm: 'Tela Novo hábito com as opções escolhidas ao lado', phoneHist: 'Histórico de dezembro de 2026, para experimentar', phoneTask: 'Aba Tarefas, para experimentar', phoneApps: 'Lista de apps com busca e ícones no estilo do Habit River', phoneEnd: 'Dia concluído: barco no fim do trajeto e a mensagem Tudo registrado hoje',
+    colors: 'Cor do app', theme: 'Tema', open: 'Abrir a lista de apps', shut: 'Fechar a lista de apps', minus: 'Menos uma vez', plus: 'Mais uma vez', repeat: 'Repete em', n1: '1 vez {0}', nN: '{0} vezes {1}', per: ['', 'por semana', 'por mês', 'por ano'], anyDay: 'em qualquer dia', anyMonth: 'em qualquer mês', monthsFixed: 'Meses fixos', monthsAny: 'Qualquer mês', sets: ['Segunda a sexta', 'Fim de semana', 'Todos'], qty: '{0} vezes', day1: 'Dia {0}', dayN: 'Dias {0}', but: 'Todos, menos {0}', months: 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'
+  },
+  en: {
+    prizes: ["Night and day", "Stunt sailor", "Fish ahoy", "Gulls take off", "Cool sun", "Fishy getaway", "Make a wish", "Message in a bottle", "Still hidden"],
+    bottle: ["Open the bottle", "You found the bottle!", "{0} of {1} surprises found. The rest are along the river.", "No secrets left", "You found all {1} surprises, captain."],
+    nav: 'Page sections', langs: 'Language', themeAria: 'Switch between light and dark theme',
+    stops: 'Start|Apps|Try it|Tracking|Routine|Alerts|History|Tasks|Arrival',
+    h1: 'Every log moves the boat forward', lead: 'Habit River puts today’s habits on your Android home screen. You look, tap and get on with it.', cta: 'Log a habit now',
+    tryH: 'Log a habit and watch the boat move', tryP: 'Tap the box to log. Tap the name for the other options. Failed and skipped count as logged too, so a bad day never leaves the boat stuck.', again: 'Start the day over',
+    logH: 'Each habit is logged the way it works', l1h: 'Yes or no', l1p: 'Did you meditate? Tap the box. The most common case never opens another screen.', l2h: 'Count', l2p: '8 of 20 pages so far. Tap + until you hit the goal, and the habit checks itself.', l3h: 'Items', l3p: 'Warm up, bench press, rowing, stretch. Checking the last item completes the habit.',
+    planH: 'To build or to quit, at whatever pace you have', build: 'Read, meditate, study: success is doing it.', quit: 'Phone in bed, for example: success is not doing it.',
+    timed: 'Follows the clock. Past its time it shows as late, and you can still log it.', free: 'Follows the priority you set. Never late.', to: ' to ', and: ' and ', habit: 'Run', phone: 'Phone in bed',
+    bellH: 'When it’s time, the river calls', bellP: 'Turn on notifications and the app reminds you at the time of each habit you haven’t logged. Logged it early? No reminder.', soundT: 'Tap to listen', ownSound: 'Prefer another? Use a sound from your phone, up to 3 seconds long.',
+    histH: 'One lost day won’t sink the boat', histP: 'History shows the whole month, with no red and no alarms. Forgot to log? Tap a day on the calendar and fix it.',
+    marks: [['Done.', 'With the date and time you logged it.'], ['Failed.', 'If you read 8 of 20 pages, the 8 are kept.'], ['Skipped.', 'For when there was a reason. It doesn’t count against you.'], ['Pause.', 'Away on a trip? Those days stay out of your stats.']],
+    taskH: 'One-off things live in the next tab', taskP: 'Return a book, renew a card: tasks have their own list, and the boat keeps counting only the day’s habits.', subH: 'Break it into parts', subP: 'Split a task into subtasks. Check the last one and the task completes itself.', dueH: 'Past due?', dueP: 'Complete it, reschedule it or delete it right there.',
+    appsH: 'Your apps are one swipe away', appsP: 'Habit River is your phone’s home screen. Four apps stay pinned at the bottom, and a swipe brings up the rest.', tools: ['Search', 'Hidden apps', 'Website links', 'Icons you pick'], bakH: 'New phone?', bakP: 'If you like, sign in with your Google account and Habit River keeps a copy of your data in your own Google Drive. It uses the account only for that and can’t see your other files.', bakA: 'See how we handle your data',
+    endH: 'Tomorrow, the boat sets out again', endP: 'Create your first habit and let the home screen remember the rest.', soon: 'Coming soon', needs: 'For Android 10 or newer, in English, Portuguese and Spanish.', privacy: 'Privacy policy',
+    phoneHome: 'Habit River home screen, try it', phoneForm: 'New habit screen with the options chosen beside it', phoneHist: 'History for December 2026, try it', phoneTask: 'Tasks tab, try it', phoneApps: 'App list with search and icons in the Habit River style', phoneEnd: 'Day complete: the boat at the end of its course and the message All logged today',
+    colors: 'App color', theme: 'Theme', open: 'Open the app list', shut: 'Close the app list', minus: 'One time less', plus: 'One time more', repeat: 'Repeats on', n1: '1 time {0}', nN: '{0} times {1}', per: ['', 'a week', 'a month', 'a year'], anyDay: 'on any day', anyMonth: 'in any month', monthsFixed: 'Set months', monthsAny: 'Any month', sets: ['Weekdays', 'Weekend', 'All'], qty: '{0} times', day1: 'Day {0}', dayN: 'Days {0}', but: 'All but {0}', months: 'January February March April May June July August September October November December'
+  },
+  es: {
+    prizes: ["Noche y día", "Maniobra radical", "Pez a la vista", "Vuelo de gaviotas", "Sol con estilo", "Cardumen en fuga", "Pide un deseo", "Mensaje en la botella", "Aún escondida"],
+    bottle: ["Abrir la botella", "¡Encontraste la botella!", "{0} de {1} sorpresas encontradas. Las otras están por el río.", "Un río sin secretos", "Encontraste las {1} sorpresas, capitán."],
+    nav: 'Secciones de la página', langs: 'Idioma', themeAria: 'Cambiar entre tema claro y oscuro',
+    stops: 'Inicio|Apps|Prueba|Registro|Rutina|Avisos|Historial|Tareas|Llegada',
+    h1: 'Cada registro lleva el barco adelante', lead: 'Habit River pone los hábitos del día en la pantalla de inicio de tu Android. Miras, tocas y sigues.', cta: 'Marcar un hábito ahora',
+    tryH: 'Marca un hábito y mira avanzar el barco', tryP: 'Un toque en la casilla registra. Un toque en el nombre abre las demás opciones. Fallo y omitido también cuentan como registro, así que un mal día nunca deja el barco parado.', again: 'Empezar el día de nuevo',
+    logH: 'Cada hábito se registra a su manera', l1h: 'Sí o no', l1p: '¿Meditaste? Toca la casilla. El caso más común no abre otra pantalla.', l2h: 'Conteo', l2p: '8 de 20 páginas, por ahora. Toca + hasta la meta: el hábito se marca solo.', l3h: 'Ítems', l3p: 'Calentar, press banca, remo, estirar. El último ítem marcado completa el hábito.',
+    planH: 'Para empezar o para dejar, al ritmo que tengas', build: 'Leer, meditar, estudiar: el éxito es haberlo hecho.', quit: 'El móvil en la cama, por ejemplo: el éxito es no haberlo hecho.',
+    timed: 'Sigue el reloj. Si pasa la hora, aparece con retraso y aún se puede registrar.', free: 'Sigue la prioridad que elegiste. Nunca se retrasa.', to: ' a ', and: ' y ', habit: 'Correr', phone: 'Móvil en la cama',
+    bellH: 'A la hora justa, el río llama', bellP: 'Activa las notificaciones y la app avisa a la hora de cada hábito que aún no tiene registro. ¿Lo registraste antes? El aviso no llega.', soundT: 'Toca para escuchar', ownSound: '¿Prefieres otro? Usa un sonido de tu teléfono, de hasta 3 segundos.',
+    histH: 'Un día perdido no hunde el barco', histP: 'El historial muestra el mes entero, sin rojo y sin alarmas. ¿Olvidaste marcar? Toca un día del calendario y corrígelo.',
+    marks: [['Hecho.', 'Con la fecha y la hora en que lo marcaste.'], ['Fallo.', 'Si leíste 8 de 20 páginas, las 8 quedan guardadas.'], ['Omitido.', 'Para cuando hubo un motivo. No cuenta en tu contra.'], ['Pausa.', '¿De viaje? Ese intervalo no cuenta en las estadísticas.']],
+    taskH: 'Lo que se hace una sola vez va en la pestaña de al lado', taskP: 'Devolver un libro, renovar el carné: las tareas tienen su propia lista, y el barco sigue contando solo los hábitos del día.', subH: 'Cabe en partes', subP: 'Divide en subtareas. Al marcar la última, la tarea se completa sola.', dueH: '¿Pasó la fecha?', dueP: 'Complétala, posponla o bórrala ahí mismo.',
+    appsH: 'Tus apps, a un deslizamiento', appsP: 'Habit River es la pantalla de inicio de tu teléfono. Cuatro apps quedan fijas abajo, y las demás suben al deslizar.', tools: ['Búsqueda', 'Apps ocultas', 'Enlaces a sitios', 'Iconos a elección'], bakH: '¿Cambiaste de teléfono?', bakP: 'Si quieres, inicia sesión con tu cuenta de Google y Habit River guarda una copia de tus datos en tu Google Drive. Usa la cuenta solo para eso y no ve tus otros archivos.', bakA: 'Mira cómo cuidamos los datos',
+    endH: 'Mañana, el barco sale otra vez', endP: 'Crea el primer hábito y deja que la pantalla de inicio recuerde el resto.', soon: 'Muy pronto', needs: 'Para Android 10 o más nuevo, en español, portugués e inglés.', privacy: 'Política de privacidad',
+    phoneHome: 'Pantalla de inicio de Habit River, para probar', phoneForm: 'Pantalla Nuevo hábito con las opciones elegidas al lado', phoneHist: 'Historial de diciembre de 2026, para probar', phoneTask: 'Pestaña Tareas, para probar', phoneApps: 'Lista de apps con búsqueda e iconos al estilo de Habit River', phoneEnd: 'Día completo: el barco al final del trayecto y el mensaje Todo registrado hoy',
+    colors: 'Color de la app', theme: 'Tema', open: 'Abrir la lista de apps', shut: 'Cerrar la lista de apps', minus: 'Una vez menos', plus: 'Una vez más', repeat: 'Se repite', n1: '1 vez {0}', nN: '{0} veces {1}', per: ['', 'por semana', 'por mes', 'por año'], anyDay: 'en cualquier día', anyMonth: 'en cualquier mes', monthsFixed: 'Meses fijos', monthsAny: 'Cualquier mes', sets: ['Lunes a viernes', 'Fin de semana', 'Todos'], qty: '{0} veces', day1: 'Día {0}', dayN: 'Días {0}', but: 'Todos menos {0}', months: 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'
+  }
+};
+const IDS = ['inicio', 'apps', 'experimente', 'registro', 'rotina', 'avisos', 'historico', 'tarefas', 'chegada'];
+const TRY = ['meditar', 'agua', 'creatina', 'ingles', 'familia', 'celular'];
+// No teste da página, inglês e família entram como sim ou não.
+const TRY_AS = { ingles: { h: [810], n: R.HABITS.ingles.n }, familia: { h: [1140], n: R.HABITS.familia.n } };
+const done = (at) => ({ s: 'ok', at });
+const FIX = {
+  castYes: ['meditar', 'agua', 'creatina', 'fio'], recsYes: {}, nowYes: 420,
+  castItems: ['agua', 'academia', 'celular', 'ler'], recsItems: { agua: done(454), academia: { marks: [true, true, false, false] } }, nowItems: 1080,
+  nowAll: 1370, recsAll: Object.fromEntries(R.CAST.map((id) => [id, { s: 'ok', at: R.HABITS[id].h ? R.HABITS[id].h[0] + 4 : 1260, n: { ler: 20, ingles: 30, cafe: 1 }[id] }]))
+};
+// Bandeiras em 30 x 21: até quatro camadas, da de trás para a da frente.
+const FLAGS = {
+  pt: { d0: 'M0 0h30v21H0z', c0: '#009739', d1: 'M15 2.2L27.4 10.5 15 18.8 2.6 10.5z', c1: '#FEDD00', d2: 'M15 5.9a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2z', c2: '#012169', d3: 'M10.5 9.5q5-1.1 9 2.4l-.4 1.1q-3.9-3.4-8.7-2.3z', c3: '#FFFFFF' },
+  en: { d0: 'M0 0h30v21H0z', c0: '#FFFFFF', d1: 'M0 0h30v1.62H0zM0 3.23h30v1.62H0zM0 6.46h30v1.62H0zM0 9.69h30v1.62H0zM0 12.92h30v1.62H0zM0 16.15h30v1.62H0zM0 19.38h30v1.62H0z', c1: '#B31942', d2: 'M0 0h13.5v11.3H0z', c2: '#0A3161', d3: 'M1.5 1.4h1.1v1.1h-1.1zM3.9 1.4h1.1v1.1h-1.1zM6.3 1.4h1.1v1.1h-1.1zM8.7 1.4h1.1v1.1h-1.1zM11.1 1.4h1.1v1.1h-1.1zM2.7 3.5h1.1v1.1h-1.1zM5.1 3.5h1.1v1.1h-1.1zM7.5 3.5h1.1v1.1h-1.1zM9.9 3.5h1.1v1.1h-1.1zM1.5 5.6h1.1v1.1h-1.1zM3.9 5.6h1.1v1.1h-1.1zM6.3 5.6h1.1v1.1h-1.1zM8.7 5.6h1.1v1.1h-1.1zM11.1 5.6h1.1v1.1h-1.1zM2.7 7.7h1.1v1.1h-1.1zM5.1 7.7h1.1v1.1h-1.1zM7.5 7.7h1.1v1.1h-1.1zM9.9 7.7h1.1v1.1h-1.1z', c3: '#FFFFFF' },
+  es: { d0: 'M0 0h30v21H0z', c0: '#AA151B', d1: 'M0 5.250h30v10.5H0z', c1: '#F1BF00', d2: 'M7 7.5h5v4.2a2.5 2.5 0 0 1-5 0z', c2: '#AA151B', d3: 'M8.2 8.7h2.6v1.2H8.2z', c3: '#F1BF00' }
+};
+const SUN = 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6L6 6M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4', MOON = 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z';
+// Estrelas do céu à noite: x e y em %, tamanho. Longe dos textos.
+const STARS = [[57, 14, 20], [64, 20, 13], [51, 20, 12], [60, 30, 16], [54, 41, 12], [65, 40, 11], [96, 18, 17], [94, 38, 12], [3, 54, 12], [47, 58, 14]];
+// Cardume: altura, largura, tempo da travessia e ponto de partida.
+const SCHOOL = [['4%', 46, '34s', '-9s'], ['88%', 58, '27s', '-16s'], ['91%', 34, '38s', '-26s']];
+const FINDS = [['sun', 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z', 'M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6L6 6M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4'], ['boat', 'M12.8 16V3l8 13zM10.8 16V6.5L5 16zM2 17.5h20l-3.6 4.5H5.6z'], ['sea', ...R.I.wave], ['gull', ...R.I.gull], ['shades', 'M3 9h18M4 9h7v2a3.5 3.5 0 0 1-7 0zM13 9h7v2a3.5 3.5 0 0 1-7 0z'], ['fish', 'M22 12C19 7 12 6 7 11L2 7.5v9L7 13c5 5 12 4 15-1z', 'M17 10.8h.01'], ['star', 'M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z'], ['bottle', 'M9.5 2h5v4.5c0 1.5 2.5 2 2.5 5V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8.5c0-3 2.5-3.5 2.5-5z', 'M9.5 5h5M9.5 13h5v5h-5z']];
 const clamp = (v) => Math.max(0, Math.min(1, v));
 
 class Component extends DCLogic {
-  state = { st: START, open: 'creatina', picks: [0, 0, 0] };
+  state = { lang: null, accent: null, theme: null, recs: { meditar: done(432), agua: done(454) }, open: 'creatina', kind: 0, freq: 1, list: 0, any: false, picks: { 1: [0, 1, 2, 3, 4], 2: [4, 19], 3: [0, 6] }, times: { 1: 3, 2: 10, 3: 4 }, sound: 'sino', rings: 0, drawer: 'home', langOpen: false, fx: {}, found: {}, shades: false, letter: false };
   root = { current: null };
 
   componentDidMount() {
     this.reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    this.scheme = matchMedia('(prefers-color-scheme: dark)');
     this.now = new Map();
+    this.redraw = () => this.forceUpdate();
     this.wake = () => { if (!this.raf) { this.last = 0; this.raf = requestAnimationFrame(this.frame); } };
     // capture: a página pode rolar na janela ou em um contêiner acima dela
     document.addEventListener('scroll', this.wake, { capture: true, passive: true });
     window.addEventListener('resize', this.wake);
     this.reduce.addEventListener('change', this.wake);
+    this.scheme.addEventListener('change', this.redraw);
+    // Tocar fora fecha a escolha de idioma.
+    this.away = (e) => { if (this.state.langOpen && !(e.target.closest && e.target.closest('[data-lang]'))) this.setState({ langOpen: false }); };
+    document.addEventListener('pointerdown', this.away);
     this.wake();
+  }
+  componentDidUpdate(prev, was) {
+    const full = TRY.every((id) => R.settled(TRY_AS[id] || R.HABITS[id], this.state.recs[id]));
+    if (full && !this.full) this.cheer();
+    this.full = full;
+    const next = {};
+    ['lang', 'accent', 'theme'].forEach((k) => { if (prev[k] !== this.props[k]) next[k] = null; });
+    if (Object.keys(next).length) this.setState(next);
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf);
     document.removeEventListener('scroll', this.wake, { capture: true });
     window.removeEventListener('resize', this.wake);
     this.reduce.removeEventListener('change', this.wake);
+    this.scheme.removeEventListener('change', this.redraw);
+    document.removeEventListener('pointerdown', this.away);
+    clearTimeout(this.pull);
   }
 
   // Tudo desliza na horizontal, como o barco, e desacelera até parar no lugar.
@@ -271,33 +447,27 @@ class Component extends DCLogic {
       const p = still ? 1 : clamp((vh - n.getBoundingClientRect().top) / Math.min(vh * .6, 460));
       glide(n, 1 - Math.pow(1 - p, 2), 0, (v) => { n.style.translate = (1 - v) * n.dataset.drift * narrow + 'px 0'; });
     });
-
-    // A lista de apps sobe, como no gesto de deslizar para cima. A medida vem do pai, que não se move.
-    el.querySelectorAll('[data-rise]').forEach((n) => {
-      const p = still ? 1 : clamp((vh - n.parentElement.getBoundingClientRect().top) / Math.min(vh * .7, 520));
-      glide(n, 1 - Math.pow(1 - p, 2), 0, (v) => { n.style.translate = '0 ' + (1 - v) * n.dataset.rise + 'px'; });
-    });
-
+    // Ao chegar aqui pela primeira vez, a lista de apps sobe sozinha, como no gesto.
+    const drawer = el.querySelector('[data-drawer]');
+    if (drawer && !this.pulled && drawer.getBoundingClientRect().top < vh * .4) { this.pulled = true; this.pull = setTimeout(() => this.setState({ drawer: 'apps' }), still ? 0 : 700); }
     const secs = [...el.querySelectorAll('[data-sec]')].map((s) => s.getBoundingClientRect());
     const hero = el.querySelector('[data-heroboat]');
-    glide(hero, still ? 0 : clamp(-secs[0].top / (secs[0].height * .75)), -.75, (v) => { hero.style.left = 38 + v * 74 + '%'; });
+    glide(hero, still ? 0 : clamp(-secs[0].top / (secs[0].height * .75)), -.75, (v) => { hero.style.left = 30 + v * 82 + '%'; });
     const end = secs[secs.length - 1], boat = el.querySelector('[data-endboat]');
     glide(boat, still ? 1 : clamp((vh - end.top) / Math.min(end.height, vh)), 0, (v) => { boat.style.left = -14 + v * 59 + '%'; });
-
     // Barco do menu: fica entre as paradas conforme a leitura avança.
     const line = vh * .45, stops = [...el.querySelectorAll('[data-stop]')], n = stops.length;
     let at = 0;
     if (secs[0].bottom < vh || secs[0].top < 0) secs.forEach((r, i) => { if (r.top <= line) at = i + (i < n - 1 ? clamp((line - r.top) / r.height) : 0); });
-    // No topo da página o barco sai da primeira parada.
     if (at < 1) at = clamp(-secs[0].top / Math.max(1, secs[0].height - line));
-    if (vh >= el.offsetHeight) at = 0;
+    if (vh >= el.offsetHeight * .9) at = 0;
     const nav = el.querySelector('[data-navboat]');
     glide(nav, at / n, 0, (v) => {
       nav.style.left = (v + .5 / n) * 100 + '%';
       stops.forEach((s, i) => {
         const dot = s.querySelector('i'), on = i <= v * n + .02;
-        dot.style.background = on ? GREEN : 'transparent';
-        dot.style.borderColor = on ? GREEN : '#9AA09E';
+        dot.style.background = on ? 'var(--main)' : 'transparent';
+        dot.style.borderColor = on ? 'var(--main)' : 'var(--wave)';
         if (i === Math.floor(v * n + .02)) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
       });
     });
@@ -305,34 +475,114 @@ class Component extends DCLogic {
     if (moving && !this.raf) this.raf = requestAnimationFrame(this.frame);
   };
 
-  renderVals() {
-    const S = this.state, total = HABITS.length, done = HABITS.filter((h) => S.st[h.id]).length;
-    const habits = HABITS.map((h) => {
-      const r = S.st[h.id], isOpen = S.open === h.id, late = !r && !!h.late;
-      const word = { ok: h.quit ? 'Não feito' : 'Feito', fail: 'Falha', skip: 'Pulado' };
-      const mark = (s) => () => this.setState((p) => ({ open: null, st: { ...p.st, [h.id]: { s, at: '14:20' } } }));
-      const unmark = () => this.setState((p) => { const st = { ...p.st }; delete st[h.id]; return { st }; });
-      const opt = (s, label) => { const on = r ? r.s === s : s === 'ok'; return { label, pick: mark(s), bg: on ? INK : PAPER, fg: on ? PAPER : INK }; };
-      return { ...h, isOpen, toggle: () => this.setState((p) => ({ open: p.open === h.id ? null : h.id })),
-        check: r ? unmark : mark('ok'), aria: r ? 'Desmarcar ' + h.n : 'Marcar ' + h.n + ' como ' + word.ok.toLowerCase(),
-        sub: r ? word[r.s] + ' às ' + r.at : (h.late || h.m), subFg: isOpen || late ? BLUE : '#565E5C',
-        frame: isOpen ? BLUE : 'transparent', fill: isOpen ? '#DCE3EC' : 'transparent',
-        chipBg: late ? BLUE : 'transparent', chipLine: late ? BLUE : INK, chipFg: late ? '#FFFFFF' : INK,
-        round: h.quit ? '50%' : '11px', icon: r ? ICON[r.s] : (h.quit ? 'M17 7L7 17' : 'M0 0'),
-        boxBg: r ? (r.s === 'ok' ? GREEN : INK) : PAPER, boxFg: r ? (r.s === 'ok' ? INK : PAPER) : (h.quit ? INK : 'transparent'),
-        pop: r ? 'pop .36s cubic-bezier(.3,1.8,.5,1)' : 'none', rows: isOpen ? '1fr' : '0fr', vis: isOpen ? 'visible' : 'hidden',
-        options: [opt('ok', word.ok), opt('fail', 'Falhei'), opt('skip', 'Pular')] };
+  // ---------- surpresas do cenário ----------
+  find = (id) => { if (!this.state.found[id]) this.setState((s) => ({ found: { ...s.found, [id]: true } })); };
+  // Cada cena tem 8 lugares para efeitos. O nome alterna para a animação recomeçar no mesmo lugar.
+  burst = (scene, items) => {
+    if (this.reduce.matches) return;
+    this.setState((s) => {
+      const list = [...(s.fx[scene] || [])];
+      this.count = this.count || {};
+      items.forEach((it) => { const i = (this.count[scene] = (this.count[scene] ?? -1) + 1) % 8, old = list[i]; list[i] = { wait: '0s', ...it, name: old && old.name === 'fxA' ? 'fxB' : 'fxA', x: it.x + 'px', y: it.y + 'px', [it.kind]: true }; });
+      return { fx: { ...s.fx, [scene]: list } };
     });
-    const choices = CHOICES.map((items, c) => ({
-      cols: 'repeat(' + items.length + ', minmax(0, 1fr))', width: 100 / items.length + '%', left: (100 * S.picks[c]) / items.length + '%', text: items[S.picks[c]][1],
-      items: items.map(([label], i) => ({ label, on: S.picks[c] === i, fg: S.picks[c] === i ? INK : PAPER, pick: () => this.setState((p) => ({ picks: p.picks.map((v, j) => (j === c ? i : v)) })) }))
-    }));
+  };
+  // Posição do toque dentro da cena, mesmo com a página reduzida no quadro.
+  spot = (e) => { const el = e.currentTarget.closest('[data-scene]'), b = el.getBoundingClientRect(), k = b.width / el.offsetWidth || 1; return { scene: el.dataset.scene, el, k, b, x: (e.clientX - b.left) / k, y: (e.clientY - b.top) / k }; };
+  splash = (e) => { const { scene, x, y } = this.spot(e); this.shoal = (this.shoal || 0) + 1; this.burst(scene, [{ kind: 'splash', x, y }, { kind: 'fish', x, y, color: this.shoal % 2 ? 'var(--sail)' : 'var(--light)' }]); this.find('sea'); };
+  gulls = (e) => { const { scene, x, y } = this.spot(e); this.burst(scene, [{ kind: 'gull', x, y }, { kind: 'gull', x: x - 50, y: y + 26 }]); this.find('gull'); };
+  shoot = (e) => { const { scene, x, y } = this.spot(e); this.burst(scene, [{ kind: 'star', x, y }]); this.find('star'); };
+  bubble = (e) => { const { scene, x, y } = this.spot(e); this.burst(scene, [{ kind: 'bubbles', x, y }]); };
+  dart = (e) => {
+    const { scene, x, y } = this.spot(e), n = e.currentTarget; this.find('fish');
+    if (this.reduce.matches || n.getAnimations().length) return;
+    this.burst(scene, [{ kind: 'bubbles', x, y }]);
+    n.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(-14px) scaleX(.86)', opacity: 1, offset: .06 }, { transform: 'translateX(1300px)', opacity: 0, offset: .24 }, { transform: 'none', opacity: 0, offset: .9 }, { transform: 'none', opacity: 1 }], { duration: 4200, easing: 'ease-in' });
+  };
+  hop = (e) => { this.find('boat'); if (!this.reduce.matches && !e.currentTarget.getAnimations().length) e.currentTarget.animate([{ transform: 'none' }, { transform: 'translateY(-26px) rotate(-16deg)' }, { transform: 'translateY(0) rotate(8deg)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' }); };
+  // O barco tem três manobras: pulo, volta no ar e virada na água.
+  trick = (e) => {
+    const n = e.currentTarget, { scene, b, k } = this.spot(e); this.find('boat');
+    if (this.reduce.matches || n.getAnimations().length) return;
+    const size = n.offsetWidth, turn = (this.turn = ((this.turn ?? -1) + 1) % 3), up = -size * .5;
+    n.style.transformOrigin = '50% 74%';
+    const moves = [
+      [[{ transform: 'none' }, { transform: 'translateY(6px) rotate(3deg)', offset: .12 }, { transform: 'translateY(' + up + 'px) rotate(-16deg)', offset: .5 }, { transform: 'translateY(0) rotate(9deg)', offset: .84 }, { transform: 'none' }], 850, .84],
+      [[{ transform: 'none' }, { transform: 'translateY(6px)', offset: .1 }, { transform: 'translateY(' + up * 1.15 + 'px) rotate(180deg)', offset: .5 }, { transform: 'translateY(0) rotate(360deg)', offset: .88 }, { transform: 'rotate(360deg)' }], 1050, .88],
+      [[{ transform: 'none' }, { transform: 'rotate(26deg)', offset: .14 }, { transform: 'rotate(180deg)', offset: .36 }, { transform: 'translateY(5px) rotate(184deg)', offset: .62 }, { transform: 'rotate(368deg)', offset: .9 }, { transform: 'rotate(360deg)' }], 1900, .3]
+    ][turn];
+    n.animate(moves[0], { duration: moves[1], easing: 'ease-in-out' });
+    setTimeout(() => { if (!n.isConnected) return; const r = n.getBoundingClientRect(), a = n.closest('[data-scene]').getBoundingClientRect(); this.burst(scene, [{ kind: 'splash', x: (r.left + r.width / 2 - a.left) / k, y: (a.height / k) - this.waterline(n, scene) }]); }, moves[1] * moves[2]);
+  };
+  waterline = (n, scene) => (scene === 'demo' ? 90 : scene === 'end' ? 192 : 172);
+  // Dia completo no teste: peixes e gaivotas comemoram.
+  cheer = () => { const w = this.root.current.querySelector('[data-scene=demo]').offsetWidth; this.burst('demo', [.3, .45, .6].map((p, i) => ({ kind: 'fish', x: w * p, y: 186, wait: i * .16 + 's', color: i % 2 ? 'var(--light)' : 'var(--sail)' })).concat([{ kind: 'gull', x: 150, y: 140, wait: '.2s' }, { kind: 'gull', x: 90, y: 160, wait: '.4s' }])); };
+
+  setAccent = (accent) => this.setState({ accent });
+  setTheme = (theme) => this.setState({ theme });
+  setLang = (lang) => this.setState({ lang, langOpen: false });
+  setDrawer = (drawer) => { this.pulled = true; clearTimeout(this.pull); this.setState({ drawer }); };
+
+  renderVals() {
+    const S = this.state, p = this.props, lang = S.lang || p.lang || 'pt', accent = S.accent || p.accent || 'green', theme = S.theme || p.theme || 'light';
+    const dark = R.isDark(theme), x = X[lang], t = (k, ...a) => R.t(lang, k, ...a);
+    const got = FINDS.filter(([id]) => S.found[id]).length, all = got === FINDS.length;
+    const c = { lang, now: 860, recs: S.recs, open: S.open, extra: TRY_AS, canClear: false, toggle: (id) => this.setState({ open: S.open === id ? null : id }), act: (id, a) => this.setState({ open: null, recs: { ...S.recs, [id]: R.apply(TRY_AS[id] || R.HABITS[id], S.recs[id], a, 860) } }) };
+    const st = R.progress(TRY, S.recs, TRY_AS);
+
+    // "Repete em", com as regras do app: dias fixos ou uma quantidade em qualquer dia.
+    const fill = (text, ...v) => text.replace(/\{(\d)\}/g, (_, i) => v[i]), cap = (v) => v[0].toUpperCase() + v.slice(1), join = (v) => (v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + x.and + v[v.length - 1]);
+    const f = S.freq, year = f === 3, picks = S.picks[f] || [], times = S.times[f] || 1, most = [1, 7, 28, 12][f];
+    const order = [1, 2, 3, 4, 5, 6, 0], full = t('weekL').split(' '), low = (d) => (lang === 'en' ? full[order[d]] : full[order[d]].toLowerCase()), months = x.months.split(' ');
+    const count = (n) => (n === 1 ? fill(x.n1, x.per[f]) : fill(x.nN, n, x.per[f]));
+    const weekText = (short) => {
+      const name = (d) => (short ? low(d).slice(0, 3) : low(d)), runs = picks.filter((d) => !picks.includes((d + 6) % 7));
+      if (picks.length === 7) return t('everyDay');
+      if (picks.length > 2 && runs.length === 1) return cap(name(runs[0]) + x.to + name((runs[0] + picks.length - 1) % 7));
+      if (picks.length > 4) return fill(x.but, join([0, 1, 2, 3, 4, 5, 6].filter((d) => !picks.includes(d)).map(name)));
+      return cap(join(picks.map(name)));
+    };
+    const daysText = (short) => (f === 1 ? weekText(short) : f === 2 ? fill(picks.length > 1 ? x.dayN : x.day1, join(picks.map((d) => d + 1))) : cap(join(picks.map((d) => (short ? months[d].slice(0, 3) : months[d])))));
+    // No campo do formulário o texto encurta, como no app.
+    const brief = () => { const long = daysText(false), short = daysText(true); return long.length <= 12 ? long : short.length <= 15 ? short : picks.length + ' ' + x.per[f]; };
+    const setTimes = (n) => { if (n >= 1 && n <= most) this.setState({ times: { ...S.times, [f]: n } }); };
+    const setPicks = (v) => this.setState({ picks: { ...S.picks, [f]: v } });
+    // Sempre sobra pelo menos um.
+    const flip = (d) => () => { if (!picks.includes(d)) setPicks([...picks, d].sort((p, q) => p - q)); else if (picks.length > 1) setPicks(picks.filter((v) => v !== d)); };
+    const cell = (d, label, name) => { const on = picks.includes(d); return { label, full: name, on, pick: flip(d), bg: on ? 'var(--main)' : 'transparent', fg: on ? 'var(--night)' : 'var(--snow)' }; };
+    const pill = (label, on, pick) => ({ label, on, pick, grow: label.length + 5, bg: on ? 'var(--main)' : 'transparent', fg: on ? 'var(--night)' : 'var(--ink)' });
+    const sets = [[0, 1, 2, 3, 4], [5, 6], [0, 1, 2, 3, 4, 5, 6]];
+    const picker = (labels, on, texts, set) => ({ cols: 'repeat(' + labels.length + ', minmax(0, 1fr))', width: 100 / labels.length + '%', left: (100 * on) / labels.length + '%', text: texts[on], items: labels.map((label, i) => ({ label, on: i === on, fg: i === on ? 'var(--night)' : 'var(--snow)', pick: () => this.setState({ [set]: i }) })) });
+    const mode = (any, label) => ({ label, on: S.any === any, pick: () => this.setState({ any }), bg: S.any === any ? 'var(--main)' : 'transparent', fg: S.any === any ? 'var(--night)' : 'var(--snow)' });
+    const themeBtn = (v, label, icon) => { const on = (v === 'dark') === dark; return { label, icon, on, pick: () => this.setTheme(v), bg: on ? 'var(--main)' : 'transparent', fg: on ? 'var(--night)' : 'var(--snow)' }; };
+    const apps = S.drawer === 'apps', EYE = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z';
+    const TOOLS = [['M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z', 'M15.5 15.5L20 20'], [EYE, 'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4 20L20 4'], R.I.web, ['M4 4h7v7H4zM13 13h7v7h-7z', 'M13 4h7v7h-7zM4 13h7v7H4z']];
+    const G = R.G, box = { line: '2px solid var(--edge)' };
     return {
-      root: this.root, stops: STOPS.map(([id, label]) => ({ id, label, href: '#' + id })), habits, choices,
-      status: done === total ? 'Tudo registrado hoje' : done + ' de ' + total + ' registrados',
-      boat: 'calc(14px + ' + done / total + ' * (100% - 128px))',
-      dots: HABITS.map((_, i) => ({ bg: i < done ? GREEN : 'transparent', line: i < done ? GREEN : '#9AA09E' })),
-      reset: () => this.setState({ st: {}, open: null })
+      ...FIX, root: this.root, x, lang, accent, theme, dark: dark ? 'yes' : 'no', moon: dark ? 1 : 0, yes: true, one: 1, two: 2, w290: 290, w310: 296, w262: 262,
+      flipTheme: () => { this.find('sun'); this.setTheme(dark ? 'light' : 'dark'); },
+      fx: { hero: S.fx.hero || [], demo: S.fx.demo || [], deep: S.fx.deep || [], end: S.fx.end || [] }, splash: this.splash, gulls: this.gulls, trick: this.trick, hop: this.hop, bubble: this.bubble, dart: this.dart,
+      stars: dark ? STARS.map(([x, y, size], i) => ({ x: x + '%', y: y + '%', size, delay: -i * .7 + 's', pick: this.shoot })) : [], school: SCHOOL.map(([y, w, time, delay], i) => ({ x: 20 + i * 27 + '%', y, w, h: w * .583, time, delay })),
+      cool: () => { this.find('shades'); this.setState({ shades: !S.shades }); }, awake: dark ? 0 : 1, asleep: dark ? 1 : 0, shades: S.shades ? 1 : 0, shadesY: S.shades ? '0' : '-46px',
+      letter: S.letter, open: () => { this.find('bottle'); this.setState({ letter: !S.letter }); }, bottleAria: x.bottle[0], letterH: all ? x.bottle[3] : x.bottle[1], letterP: (all ? x.bottle[4] : x.bottle[2]).replace('{0}', got).replace('{1}', FINDS.length),
+      finds: FINDS.map(([id, a, b], i) => { const on = !!S.found[id]; return { on, name: x.prizes[on ? i : FINDS.length], off: !on, a, b: b || R.G.none, line: on ? 'solid' : 'dashed', bg: on ? 'var(--main)' : 'transparent' }; }), setAccent: this.setAccent, setTheme: this.setTheme, setLang: this.setLang,
+      stops: x.stops.split('|').map((label, i) => ({ id: IDS[i], label, href: '#' + IDS[i] })), langs: R.langs(lang, this.setLang).map((l) => ({ ...l, ink: l.on ? 'var(--night)' : 'var(--ink)', flag: FLAGS[l.id], tick: l.on ? 'var(--night)' : 'transparent' })), flag: FLAGS[lang], langArrow: S.langOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6', langOpen: S.langOpen, langBg: S.langOpen ? 'rgba(236,237,237,.18)' : 'transparent', langAria: x.langs + ': ' + { pt: 'Português', en: 'English', es: 'Español' }[lang],
+      flipLang: () => this.setState({ langOpen: !S.langOpen }), langKey: (e) => { if (e.key === 'Escape') this.setState({ langOpen: false }); },
+      drawer: S.drawer, setDrawer: this.setDrawer, flipDrawer: () => this.setDrawer(apps ? 'home' : 'apps'), drawerAria: apps ? x.shut : x.open, pullIcon: apps ? 'M12 3v30M5 26l7 7 7-7' : 'M12 34V4M5 11l7-7 7 7', pullName: apps ? '' : 'pull', tools: TOOLS.map(([a, b], i) => ({ a, b, label: x.tools[i] })),
+      habits: R.rows(0, TRY, c), status: st.done === st.total ? t('all') : t('logged', st.done, st.total), boat: 'calc(14px + ' + st.done / st.total + ' * (100% - 128px))',
+      dots: TRY.map((_, i) => ({ bg: i < st.done ? 'var(--main)' : 'transparent', line: i < st.done ? 'var(--main)' : 'var(--wave)' })), reset: () => this.setState({ recs: {}, open: null }),
+      choices: [picker([t('build'), t('quit')], S.kind, [x.build, x.quit], 'kind'), picker([t('timed'), t('free')], S.list, [x.timed, x.free], 'list'), picker(t('freqs').split(' '), S.freq, ['', '', '', ''], 'freq')],
+      repeats: f > 0, isWeek: f === 1 && !S.any, isAny: S.any, isCells: f > 1 && !S.any, repeatTop: S.any ? x.repeat : x.repeat + ' · ' + count(picks.length), repeatText: !f ? '' : S.any ? count(times) : daysText(false), anyText: year ? x.anyMonth : x.anyDay,
+      modes: [mode(false, year ? x.monthsFixed : t('fixed')), mode(true, year ? x.monthsAny : t('any'))], fleet: Array.from({ length: Math.min(times, 7) }, (_, i) => ({ i })),
+      minus: () => setTimes(times - 1), plus: () => setTimes(times + 1), minusOn: times > 1 ? 1 : .4, plusOn: times < most ? 1 : .4,
+      week: order.map((d, i) => { const on = picks.includes(i); return { label: cap(low(i).slice(0, 3)), full: full[d], on, show: on ? 1 : 0, hide: on ? 0 : 1, fg: on ? 'var(--main)' : 'var(--snow)', pick: flip(i) }; }),
+      cellCols: 'repeat(' + (year ? 4 : 7) + ', minmax(0, 1fr))', cells: f < 2 ? [] : year ? months.map((m, i) => cell(i, cap(m.slice(0, 3)), m)) : Array.from({ length: 28 }, (_, i) => cell(i, i + 1, fill(x.day1, i + 1))),
+      hasPills: S.any || f === 1, pills: S.any ? [[], [2, 3, 5], [5, 10, 15], [2, 4, 6]][f].map((n) => pill(fill(x.qty, n), n === times, () => setTimes(n))) : f === 1 ? sets.map((v, i) => pill(x.sets[i], v.join() === picks.join(), () => setPicks(v))) : [],
+      form: { name: S.kind ? x.phone : x.habit, kind: S.kind, freq: f, list: S.list, repeats: !f ? t('everyDay') : S.any ? times + ' ' + x.per[f] : brief(), times: [S.kind ? '22:30' : '18:30'] },
+      sounds: R.sounds(lang, S.sound, (sound) => this.setState((s) => ({ sound, rings: s.rings + 1 }))),
+      notices: [{ key: S.rings, top: t('now'), name: R.HABITS.meditar.n[R.L[lang]], time: '07:00', bg: dark ? '#2B2C2F' : '#FFFFFF', fg: dark ? '#E3E3E3' : '#1F1F1F', soft: dark ? '#C4C7C5' : '#5F6368' }],
+      marks: x.marks.map(([name, text], i) => ({ name, text, ...[{ ...box, bg: 'var(--main)', fg: 'var(--night)', icon: G.ok }, { ...box, bg: 'var(--ink)', fg: 'var(--paper)', icon: G.fail }, { ...box, bg: 'var(--ink)', fg: 'var(--paper)', icon: G.skip }, { line: '2px dashed var(--edge)', bg: 'transparent', fg: 'transparent', icon: G.none }][i] })),
+      accents: R.accents(lang, accent, this.setAccent), themes: [themeBtn('light', t('lightT'), SUN), themeBtn('dark', t('darkT'), MOON)]
     };
   }
 }
