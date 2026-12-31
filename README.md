@@ -42,13 +42,16 @@ This repository holds the website, not the app's source code.
 | `index.html` | Landing page |
 | `Phone.dc.html` | Interactive phone shown in the landing page |
 | `river.css`, `river.js` | Colors, texts and logging rules shared by the page and the phone |
-| `sounds.js` | Notification sounds (CC0 recordings) |
+| `sounds.js`, `gota-nova.js` | Notification sounds (CC0 recordings); the second file replaces the water drop |
+| `baleia.js`, `premios.js` | Sounds of the hidden surprises, and the postcard for finding them all |
 | `privacidade/` | Privacy policy |
 | `assets/` | Screenshots for this README |
 | `brand/` | Logo and icon |
 | `_runtime/` | Scripts that run the landing page |
 | `.nojekyll` | Makes GitHub Pages serve `_runtime/` |
 | `googlefe56685c091b8332.html` | Google Search Console verification, keep it here |
+
+The page remembers the language, color, theme and surprises found in the browser's `localStorage`. Nothing is sent anywhere. If you store anything else, update the privacy policy too.
 
 To run it locally, start a web server in this folder and open <http://localhost:8000>:
 

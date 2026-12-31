@@ -195,10 +195,22 @@ window.RIVER = (function () {
       playing = ctx.createBufferSource(); playing.buffer = cache[id]; const gain = ctx.createGain(); gain.gain.value = LEVEL[id] ?? .12; playing.connect(gain); gain.connect(ctx.destination); playing.start();
     } catch (e) { /* sem áudio neste navegador: a escolha continua valendo */ }
   }
+  /** Toque curto e neutro, gerado na hora, para o que não tem som próprio no app. */
+  async function tick() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (playing) { try { playing.stop(); } catch (e) { /* já tinha acabado */ } }
+      const o = ctx.createOscillator(), g = ctx.createGain(), t0 = ctx.currentTime;
+      o.type = 'sine'; o.frequency.setValueAtTime(520, t0); o.frequency.exponentialRampToValueAtTime(780, t0 + .07);
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.07, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + .16);
+      o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + .18); playing = o;
+    } catch (e) { /* sem áudio neste navegador */ }
+  }
   const SOUNDS = [['sino', 'bell', 'bell'], ['onda', 'wave', 'wave'], ['gaivota', 'gull', 'gull'], ['gota', 'dropS', 'drop']];
   const sounds = (lang, on, pick) => SOUNDS.map(([id, w, i]) => ({ id, label: t(lang, w), a: I[i][0], b: I[i][1] || G.none, on: id === on, bg: id === on ? 'var(--main)' : 'transparent', line: id === on ? 'var(--edge)' : 'transparent', fg: id === on ? 'var(--night)' : 'var(--ink)', icon: id === on ? 'var(--sail)' : 'var(--icon)', tick: id === on ? 'var(--night)' : 'transparent', pick: () => { play(id); pick(id); } }));
 
   const isDark = (theme) => theme === 'dark' || (theme === 'system' && typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches);
   const langs = (on, pick) => [['pt', 'PT', 'Português'], ['en', 'EN', 'English'], ['es', 'ES', 'Español']].map(([id, short, label]) => ({ id, short, label, on: id === on, bg: id === on ? 'var(--main)' : 'transparent', fg: id === on ? 'var(--night)' : 'var(--snow)', pick: () => pick(id) }));
-  return { L, t, G, I, APPS, HABITS, CAST, START, TASKS, accents, sounds, langs, rows, progress, apply, settled, slotOf, clock, span, play, isDark };
+  return { L, t, G, I, APPS, HABITS, CAST, START, TASKS, accents, sounds, langs, rows, progress, apply, settled, slotOf, clock, span, play, tick, isDark };
 })();
