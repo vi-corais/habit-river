@@ -849,7 +849,7 @@ class Component extends DCLogic {
   };
   postal = () => window.PREMIOS.image(this.root.current.querySelector('[data-postal]'));
   // O Instagram não aceita texto por link: copia e abre as mensagens, para a pessoa só colar.
-  toInsta = async () => { let ok = 'image'; try { await navigator.clipboard.writeText(X[this.root.current.lang].port.post + ' ' + SITE); ok = 'copied'; } catch (e) { /* o aviso pede para copiar */ } this.setState({ insta: ok }); window.open(INBOX, '_blank', 'noopener'); };
+  toInsta = async () => { let ok = 'image'; try { await navigator.clipboard.writeText(X[this.root.current.lang].port.post + ' ' + this.link()); ok = 'copied'; } catch (e) { /* o aviso pede para copiar */ } this.setState({ insta: ok }); window.open(INBOX, '_blank', 'noopener'); };
   savePostal = async () => window.PREMIOS.save(await this.postal());
   prize = (x, lang) => ({
     keys: FINDS.map(([id, a, b], i) => ({ id, a, b: b || R.G.none, name: x.prizes[i], hit: this.press(id), lift: (i % 2) * 14 + 'px', wait: -i * .37 + 's' })),
@@ -864,14 +864,16 @@ class Component extends DCLogic {
     if (this.state.shareOpen) { this.setState({ shareOpen: false }); return; }
     if (matchMedia('(pointer: coarse)').matches) try {
       const blob = this.shot && this.shot.key === this.look() ? this.shot.blob : await this.postal(), text = X[this.root.current.lang].port.post;
-      const data = { files: [new File([blob], 'segredos-do-habit-river.png', { type: 'image/png' })], text: text + ' ' + SITE };
+      const data = { files: [new File([blob], 'segredos-do-habit-river.png', { type: 'image/png' })], text: text + ' ' + this.link() };
       if (navigator.canShare && navigator.canShare(data)) { await navigator.share(data); return; }
     } catch (e) { if (e.name === 'AbortError') return; }
     this.setState({ shareOpen: true, copied: false, insta: false });
   };
   // Copia o código do barco dourado. Se o navegador não deixar, seleciona o texto para a pessoa copiar.
   copyCode = async (e) => { const t = e.currentTarget.closest('.e-ticket').querySelector('.e-code'); try { await navigator.clipboard.writeText(CODIGO); this.setState({ codeOk: true }); clearTimeout(this.codeT); this.codeT = setTimeout(() => this.setState({ codeOk: false }), 2200); } catch (err) { const q = getSelection(); q.removeAllRanges(); const a = document.createRange(); a.selectNodeContents(t); q.addRange(a); } };
-  copyPost = async () => { try { await navigator.clipboard.writeText(X[this.root.current.lang].port.post + ' ' + SITE); this.setState({ copied: true }); } catch (e) { /* o navegador não deixou copiar */ } };
+  // O link compartilhado abre no idioma em que a pessoa está.
+  link = () => SITE + PATHS[this.root.current.lang];
+  copyPost = async () => { try { await navigator.clipboard.writeText(X[this.root.current.lang].port.post + ' ' + this.link()); this.setState({ copied: true }); } catch (e) { /* o navegador não deixou copiar */ } };
   // A garrafa sempre abre a carta com os nomes. Com os 12 segredos, a carta ganha o botão que troca a chegada pelo porto e de volta.
   openBottle = () => { this.find('bottle'); if (this.state.letter) tick(); else window.PREMIOS.note('bottle'); this.setState((s) => ({ letter: !s.letter, tip: null })); };
   flipPort = () => {
@@ -916,7 +918,7 @@ class Component extends DCLogic {
     const TOOLS = [['M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z', 'M15.5 15.5L20 20'], [EYE, 'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4 20L20 4'], R.I.web, ['M4 4h7v7H4zM13 13h7v7h-7z', 'M13 4h7v7h-7zM4 13h7v7H4z']];
     const G = R.G, box = { line: '2px solid var(--edge)' };
     return {
-      ...FIX, root: this.root, ...this.prize(x, lang), short: this.short ? 'yes' : 'no', port: S.port, sharePostal: this.sharePostal, shareOpen: S.shareOpen, shareKey: (e) => { if (e.key === 'Escape') this.setState({ shareOpen: false }); }, shutShare: () => this.setState({ shareOpen: false }), site: SITE, privacyUrl: HOME + 'privacidade/', fundUrl: VAQUINHA, code: CODIGO, copyCode: this.copyCode, codeBt: S.codeOk ? x.port.codeOk : x.port.codeC, insta: !!S.insta, noInsta: !S.insta, instaMsg: S.insta === 'copied' ? x.port.instaA : x.port.instaB, ways: WAYS.map(([label, a, b, url]) => ({ label, a, b, go: url ? () => window.open(url(x.port.post, SITE), '_blank', 'noopener') : this.toInsta })).concat([{ label: S.copied ? x.port.copied : x.port.copyS, a: 'M9 9h11v11H9z', b: 'M5 15H4V4h11v1', go: this.copyPost }, { label: x.port.saveS, a: 'M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4z', b: 'M12 3v11M7.500 9.500L12 14l4.500-4.500', go: this.savePostal }]), portOn: S.port ? 'yes' : 'no', portOn2: S.port ? 'true' : 'false', captain: S.port || S.captain ? 1 : 0, sails: S.port || S.captain ? '#F6C945' : 'var(--sail)', shine: all && !S.captain ? '#F6C945' : 'var(--sail)', x, lang, accent, theme, dark: dark ? 'yes' : 'no', moon: dark ? 1 : 0, yes: true, one: 1, two: 2, w290: 290, w310: 296, w262: 262,
+      ...FIX, root: this.root, ...this.prize(x, lang), short: this.short ? 'yes' : 'no', port: S.port, sharePostal: this.sharePostal, shareOpen: S.shareOpen, shareKey: (e) => { if (e.key === 'Escape') this.setState({ shareOpen: false }); }, shutShare: () => this.setState({ shareOpen: false }), site: SITE + PATHS[lang], privacyUrl: HOME + 'privacidade/', fundUrl: VAQUINHA, code: CODIGO, copyCode: this.copyCode, codeBt: S.codeOk ? x.port.codeOk : x.port.codeC, insta: !!S.insta, noInsta: !S.insta, instaMsg: S.insta === 'copied' ? x.port.instaA : x.port.instaB, ways: WAYS.map(([label, a, b, url]) => ({ label, a, b, go: url ? () => window.open(url(x.port.post, SITE + PATHS[lang]), '_blank', 'noopener') : this.toInsta })).concat([{ label: S.copied ? x.port.copied : x.port.copyS, a: 'M9 9h11v11H9z', b: 'M5 15H4V4h11v1', go: this.copyPost }, { label: x.port.saveS, a: 'M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4z', b: 'M12 3v11M7.500 9.500L12 14l4.500-4.500', go: this.savePostal }]), portOn: S.port ? 'yes' : 'no', portOn2: S.port ? 'true' : 'false', captain: S.port || S.captain ? 1 : 0, sails: S.port || S.captain ? '#F6C945' : 'var(--sail)', shine: all && !S.captain ? '#F6C945' : 'var(--sail)', x, lang, accent, theme, dark: dark ? 'yes' : 'no', moon: dark ? 1 : 0, yes: true, one: 1, two: 2, w290: 290, w310: 296, w262: 262,
       flipTheme: () => { this.find('sun'); this.setTheme(dark ? 'light' : 'dark'); window.PREMIOS.note(dark ? 'sun' : 'sunset'); },
       fx: { hero: S.fx.hero || [], demo: S.fx.demo || [], deep: S.fx.deep || [], log: S.fx.log || [], bell: S.fx.bell || [], end: S.fx.end || [] }, splash: this.splash, gulls: this.gulls, trick: this.trick, hop: this.hop, bubble: this.bubble, dart: this.dart,
       stars: dark ? (this.narrow ? STARS_NARROW : STARS).map(([x, y, size], i) => ({ x: x + '%', y: y + '%', size, delay: -i * .7 + 's', pick: this.shoot })) : [], school: SCHOOL.map(([y, w, time, delay], i) => ({ x: 20 + i * 27 + '%', y, w, h: w * .583, time, delay })),
