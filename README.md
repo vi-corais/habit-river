@@ -10,6 +10,7 @@
 <p align="center">
   <a href="https://vi-corais.github.io/habit-river/">Website</a> ·
   <a href="https://vi-corais.github.io/habit-river/privacidade/">Privacy policy</a> ·
+  <a href="https://www.catarse.com.br/habit-river">Crowdfunding</a> ·
   <a href="https://github.com/vi-corais/habit-river/issues">Issues</a>
 </p>
 
@@ -31,7 +32,7 @@ Habit River replaces your Android home screen. The day's habits are the first th
 - **Apps:** four stay pinned, and the rest are a swipe away, with search and hidden apps.
 - **Your data stays with you:** it is stored on your phone, with an optional backup to your own Google Drive.
 
-For Android 10 or newer. The app is in development and has no public download yet. The app and the landing page are in Portuguese, English and Spanish. The privacy policy is in Portuguese for now.
+For Android 10 or newer. The app is in development and has no public download yet: a [crowdfunding campaign](https://www.catarse.com.br/habit-river) is open to publish it on the Play Store. The app and the landing page are in Portuguese, English and Spanish. The privacy policy is in Portuguese for now.
 
 ## About this repository
 
@@ -44,6 +45,7 @@ This repository holds the website, not the app's source code.
 | `river.css`, `river.js` | Colors, texts and logging rules shared by the page and the phone |
 | `sounds.js`, `gota-nova.js` | Notification sounds (CC0 recordings); the second file replaces the water drop |
 | `baleia.js`, `premios.js` | Sounds of the hidden surprises, and the postcard for finding them all |
+| `previa-link.png` | Image shown when the link is shared |
 | `privacidade/` | Privacy policy |
 | `assets/` | Screenshots for this README |
 | `brand/` | Logo and icon |
