@@ -861,9 +861,10 @@ class Component extends DCLogic {
   look = () => [this.root.current.lang, this.root.current.dataset.accent, this.root.current.dataset.dark].join();
   // A imagem fica pronta antes do clique, porque alguns navegadores só abrem o menu logo após o toque.
   ready = () => { clearTimeout(this.shotLater); this.shotLater = setTimeout(async () => { if (!this.state.port || !this.root.current) return; const key = this.look(); this.shot = { key, blob: await this.postal() }; }, 900); };
+  // O menu do sistema só abre onde o toque é o principal, como no celular. No computador, vale o painel do site.
   sharePostal = async () => {
     if (this.state.shareOpen) { this.setState({ shareOpen: false }); return; }
-    try {
+    if (matchMedia('(pointer: coarse)').matches) try {
       const blob = this.shot && this.shot.key === this.look() ? this.shot.blob : await this.postal(), text = X[this.root.current.lang].port.post;
       const data = { files: [new File([blob], 'segredos-do-habit-river.png', { type: 'image/png' })], text: text + ' ' + SITE };
       if (navigator.canShare && navigator.canShare(data)) { await navigator.share(data); return; }
