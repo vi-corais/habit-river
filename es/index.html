@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="es">
+<!-- Gerado por build.mjs a partir de index.html. Não edite aqui. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- seo -->
+<title>Habit River: hábitos en la pantalla de inicio de Android</title>
+<meta name="description" content="App de hábitos que se vuelve la pantalla de inicio de tu Android. Registra con un toque, recibe avisos a la hora, mira tu historial y organiza tareas.">
+<link rel="canonical" href="https://vi-corais.github.io/habit-river/es/">
+<link rel="alternate" hreflang="pt" href="https://vi-corais.github.io/habit-river/">
+<link rel="alternate" hreflang="en" href="https://vi-corais.github.io/habit-river/en/">
+<link rel="alternate" hreflang="es" href="https://vi-corais.github.io/habit-river/es/">
+<link rel="alternate" hreflang="x-default" href="https://vi-corais.github.io/habit-river/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Habit River">
+<meta property="og:url" content="https://vi-corais.github.io/habit-river/es/">
+<meta property="og:title" content="Habit River: tus hábitos en la pantalla de inicio del teléfono">
+<meta property="og:description" content="Un barquito que avanza con cada hábito registrado. Dicen que el sitio esconde 12 secretos.">
+<meta property="og:image" content="https://vi-corais.github.io/habit-river/previa-link.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Habit River, con el barquito, las montañas y la app en el teléfono">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Habit River","url":"https://vi-corais.github.io/habit-river/es/","description":"App de hábitos que se vuelve la pantalla de inicio de tu Android. Registra con un toque, recibe avisos a la hora, mira tu historial y organiza tareas.","image":"https://vi-corais.github.io/habit-river/previa-link.png","applicationCategory":"LifestyleApplication","operatingSystem":"Android 10+","inLanguage":["pt-BR","en","es"],"author":{"@type":"Person","name":"Vic Corais","url":"https://github.com/vi-corais"}}</script>
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>window.__resources = { './Phone.dc.html': '../Phone.dc.html' };</script>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+<link rel="stylesheet" href="../river.css">
+<script src="../river.js"></script>
+<script src="../sounds.js"></script>
+<script src="../gota-nova.js"></script>
+<script src="../baleia.js"></script>
+<script src="../premios.js"></script>
+</head>
+<body>
+<!-- texto -->
+<noscript><style>x-dc{display:none!important}main{max-width:720px;margin:0 auto;padding:32px 24px;font:18px/1.55 system-ui,sans-serif;color:#262E2D}</style><main>
+<h1>Cada registro lleva el barco adelante</h1>
+<p>Habit River pone los hábitos del día en la pantalla de inicio de tu Android. Miras, tocas y sigues.</p>
+<p>Para Android 10 o más nuevo, en español, portugués e inglés.</p>
+<h2>Tus apps, a un deslizamiento</h2>
+<p>Habit River es la pantalla de inicio de tu teléfono. Cuatro apps quedan fijas abajo, y las demás suben al deslizar.</p>
+<ul><li>Búsqueda</li><li>Apps ocultas</li><li>Enlaces a sitios</li><li>Iconos a elección</li></ul>
+<h2>Marca un hábito y mira avanzar el barco</h2>
+<p>Un toque en la casilla registra. Un toque en el nombre abre las demás opciones. Fallo y omitido también cuentan como registro, así que un mal día nunca deja el barco parado.</p>
+<h2>Cada hábito se registra a su manera</h2>
+<h3>Sí o no</h3>
+<p>¿Meditaste? Toca la casilla. El caso más común no abre otra pantalla.</p>
+<h3>Conteo</h3>
+<p>8 de 20 páginas, por ahora. Toca + hasta la meta: el hábito se marca solo.</p>
+<h3>Ítems</h3>
+<p>Calentar, press banca, remo, estirar. El último ítem marcado completa el hábito.</p>
+<h2>Para empezar o para dejar, al ritmo que tengas</h2>
+<p>Leer, meditar, estudiar: el éxito es haberlo hecho.</p>
+<p>El móvil en la cama, por ejemplo: el éxito es no haberlo hecho.</p>
+<h2>A la hora justa, el río llama</h2>
+<p>Activa las notificaciones y la app avisa a la hora de cada hábito que aún no tiene registro. ¿Lo registraste antes? El aviso no llega.</p>
+<p>¿Prefieres otro? Usa un sonido de tu teléfono, de hasta 3 segundos.</p>
+<h2>Un día perdido no hunde el barco</h2>
+<p>El historial muestra el mes entero, sin rojo y sin alarmas. ¿Olvidaste marcar? Toca un día del calendario y corrígelo.</p>
+<ul><li>Hecho. Con la fecha y la hora en que lo marcaste.</li><li>Fallo. Si leíste 8 de 20 páginas, las 8 quedan guardadas.</li><li>Omitido. Para cuando hubo un motivo. No cuenta en tu contra.</li><li>Pausa. ¿De viaje? Ese intervalo no cuenta en las estadísticas.</li></ul>
+<h3>¿Cambiaste de teléfono?</h3>
+<p>Si quieres, inicia sesión con tu cuenta de Google y Habit River guarda una copia de tus datos en tu Google Drive. Usa la cuenta solo para eso y no ve tus otros archivos.</p>
+<h2>Lo que se hace una sola vez va en la pestaña de al lado</h2>
+<p>Devolver un libro, renovar el carné: las tareas tienen su propia lista, y el barco sigue contando solo los hábitos del día.</p>
+<h3>Cabe en partes</h3>
+<p>Divide en subtareas. Al marcar la última, la tarea se completa sola.</p>
+<h3>¿Pasó la fecha?</h3>
+<p>Complétala, posponla o bórrala ahí mismo.</p>
+<h2>Mañana, el barco sale otra vez</h2>
+<p>Tu contribución ayuda a publicar Habit River y a llevar la app a más personas.</p>
+<p><a href="https://www.catarse.com.br/habit-river">Participar en la colecta</a></p>
+<p><a href="../privacidade/">Política de privacidad</a> · <a href="https://vi-corais.github.io/habit-river/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="https://vi-corais.github.io/habit-river/en/" hreflang="en" lang="en">English</a></p>
+</main></noscript>
+<!-- /texto -->
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#262E2D}
+.a-page{container-type:inline-size}
+.a-page section{scroll-margin-top:34px}
+.a-page #inicio{scroll-margin-top:0}
+.a-page #apps{scroll-margin-top:62px}
+.a-stop:hover b,.a-stop[aria-current] b{color:var(--main)}
+.a-stop:focus-visible{outline-color:var(--sail)!important;outline-offset:-3px!important}
+.a-sun{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.a-sun:hover{transform:translateY(-10px)}
+@keyframes pull{0%,55%{transform:translateY(5px)}75%{transform:translateY(-7px)}100%{transform:translateY(5px)}}
+.pull{animation:pull 2s ease-in-out infinite}
+.b-page button[aria-hidden]{outline:none;-webkit-tap-highlight-color:transparent}
+.b-through{pointer-events:none}
+.b-through a,.b-through button,.b-through [role=group],.b-through [role=img]{pointer-events:auto}
+.b-boat svg,.b-hills svg{transition:scale .25s cubic-bezier(.3,1.6,.5,1)}
+.b-boat:hover svg{scale:1.06}
+.b-hills{transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
+.b-star{animation:twinkle 3.2s ease-in-out infinite alternate}
+.b-star svg{transition:scale .2s}.b-star:hover svg{scale:1.7}
+.b-shades{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.b-float{animation:sway 3.4s ease-in-out infinite alternate;transform-origin:48px 100px}
+.b-glass svg{transition:scale .25s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 85%}.b-glass:hover svg{scale:1.08}
+.b-shine{animation:twinkle 1.8s ease-in-out infinite alternate}
+.b-tip{opacity:0;pointer-events:none;transform:translate(-50%,6px) scale(.9);transition:opacity .14s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.b-tip::after{content:"";position:absolute;left:var(--arrow,50%);top:100%;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#262E2D}
+.d-light svg,.d-chest svg,.d-whale svg{transition:scale .25s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}.d-light:hover svg,.d-chest:hover svg{scale:1.05}
+.d-lid{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:22px 48px}.d-gold{transition:opacity .15s}.d-rays{transform-origin:56px 40px;transition:opacity .16s,transform .4s cubic-bezier(.3,1.7,.5,1)}.d-gleam{animation:gleam 1.5s ease-in-out infinite alternate;transform-origin:56px 40px}@keyframes gleam{from{transform:scale(.97);opacity:.75}to{transform:scale(1.05);opacity:1}}.d-spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark 1.4s ease-in-out infinite alternate}@keyframes spark{from{transform:scale(.35)}to{transform:scale(1.1)}}
+.d-face{transition:opacity .35s}.d-part{transition:transform var(--t,.25s) cubic-bezier(.3,1.4,.5,1),opacity var(--t,.25s)}
+.d-smile{stroke-dasharray:1 2;transition:stroke-dashoffset .45s .15s ease-out,opacity .2s}
+.d-doze{animation:doze 2.6s ease-in-out infinite alternate}@keyframes doze{from{transform:translateY(0)}to{transform:translateY(3px)}}
+.d-zed{animation:zed 2.6s ease-in-out infinite}@keyframes zed{0%{transform:translate(-5px,7px);opacity:0}30%{opacity:1}75%{opacity:1}100%{transform:translate(6px,-7px);opacity:0}}
+.d-isle{animation:isle 4.6s ease-in-out infinite alternate}@keyframes isle{from{translate:0 0}to{translate:0 4px}}
+@container (max-width:1239px){.d-bell{padding-bottom:240px!important}.d-light{left:118px!important;margin-left:0!important}.d-peak{left:40px!important;margin-left:0!important}}
+@container (max-width:900px){.d-deep{padding-bottom:150px!important}}
+@media (prefers-reduced-motion:reduce){.d-isle,.d-doze,.d-zed{animation:none}.d-face,.d-part,.d-smile{transition:none}.d-lid,.d-gold,.d-rays{transition:none}.d-gleam,.d-spark{animation:none}}
+.b-find:hover .b-tip,.b-find:focus .b-tip,.b-find.on .b-tip{opacity:1;transform:translate(-50%,0)}
+.b-find:hover,.b-find:focus,.b-find.on{z-index:2}
+.b-find b{display:block;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.b-find:hover b,.b-find:focus b{transform:scale(1.3) rotate(-12deg)}
+@keyframes sway{from{transform:translateY(-3px) rotate(-7deg)}to{transform:translateY(5px) rotate(6deg)}}
+.b-swim{animation:swim 30s linear infinite}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+@keyframes swim{from{left:-10%}to{left:106%}}
+@container (max-width:900px){.b-bottle{left:100px!important;bottom:4px!important;scale:.86;transform-origin:50% 100%}.b-bottle .pop{left:-84px!important;margin-left:0!important}}
+@keyframes ringA{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.3);opacity:0}}@keyframes ringB{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.3);opacity:0}}
+@keyframes dropsA{0%{transform:translateY(40px) scale(.3);opacity:1}45%{transform:none;opacity:1}100%{transform:translateY(46px) scale(1.05);opacity:0}}@keyframes dropsB{0%{transform:translateY(40px) scale(.3);opacity:1}45%{transform:none;opacity:1}100%{transform:translateY(46px) scale(1.05);opacity:0}}
+@keyframes fishA{0%{transform:translate(-64px,14px) rotate(-62deg);opacity:0}8%{opacity:1}50%{transform:translate(0,-128px) rotate(0)}92%{opacity:1}100%{transform:translate(64px,14px) rotate(62deg);opacity:0}}@keyframes fishB{0%{transform:translate(-64px,14px) rotate(-62deg);opacity:0}8%{opacity:1}50%{transform:translate(0,-128px) rotate(0)}92%{opacity:1}100%{transform:translate(64px,14px) rotate(62deg);opacity:0}}
+@keyframes gullA{0%{transform:translate(0,30px) scale(.4);opacity:0}10%{opacity:1}30%{transform:translate(110px,-90px) scale(.8,.55)}45%{transform:translate(190px,-130px) scale(.85,1)}60%{transform:translate(290px,-190px) scale(.9,.55)}75%{transform:translate(400px,-240px) scale(.9,1);opacity:1}100%{transform:translate(620px,-380px) scale(.8,.6);opacity:0}}@keyframes gullB{0%{transform:translate(0,30px) scale(.4);opacity:0}10%{opacity:1}30%{transform:translate(110px,-90px) scale(.8,.55)}45%{transform:translate(190px,-130px) scale(.85,1)}60%{transform:translate(290px,-190px) scale(.9,.55)}75%{transform:translate(400px,-240px) scale(.9,1);opacity:1}100%{transform:translate(620px,-380px) scale(.8,.6);opacity:0}}
+@keyframes starA{0%{transform:rotate(152deg) scaleX(.1);opacity:1;translate:0 0}40%{opacity:1}100%{transform:rotate(152deg) scaleX(1);opacity:0;translate:-300px 160px}}@keyframes starB{0%{transform:rotate(152deg) scaleX(.1);opacity:1;translate:0 0}40%{opacity:1}100%{transform:rotate(152deg) scaleX(1);opacity:0;translate:-300px 160px}}
+@keyframes bubblesA{0%{transform:translateY(20px) scale(.5);opacity:1}100%{transform:translateY(-120px) scale(1.1);opacity:0}}@keyframes bubblesB{0%{transform:translateY(20px) scale(.5);opacity:1}100%{transform:translateY(-120px) scale(1.1);opacity:0}}
+.fxA .fx-ring{animation:ringA .9s ease-out both;animation-delay:var(--wait,0s)}
+.fxA .fx-drops{animation:dropsA .7s ease-out both;animation-delay:var(--wait,0s)}
+.fxA .fx-fish{animation:fishA 1.05s cubic-bezier(.35,.1,.65,.9) both;animation-delay:var(--wait,0s)}
+.fxA .fx-gull{animation:gullA 2.4s linear both;animation-delay:var(--wait,0s)}
+.fxA .fx-star{animation:starA 1.1s ease-in both;animation-delay:var(--wait,0s)}
+.fxA .fx-bubbles{animation:bubblesA 1.7s ease-out both;animation-delay:var(--wait,0s)}
+.fxB .fx-ring{animation:ringB .9s ease-out both;animation-delay:var(--wait,0s)}
+.fxB .fx-drops{animation:dropsB .7s ease-out both;animation-delay:var(--wait,0s)}
+.fxB .fx-fish{animation:fishB 1.05s cubic-bezier(.35,.1,.65,.9) both;animation-delay:var(--wait,0s)}
+.fxB .fx-gull{animation:gullB 2.4s linear both;animation-delay:var(--wait,0s)}
+.fxB .fx-star{animation:starB 1.1s ease-in both;animation-delay:var(--wait,0s)}
+.fxB .fx-bubbles{animation:bubblesB 1.7s ease-out both;animation-delay:var(--wait,0s)}
+@media (prefers-reduced-motion:reduce){.b-star,.b-swim,.b-float,.b-shine{animation:none}.b-tip{transition:none}[class^=fx] svg{display:none}}
+@container (max-width:1100px){.a-stop b,.a-brand{display:none!important}}
+@container (max-width:900px){.a-first{order:-1}.a-herotext{padding-top:128px!important}.a-herophone{padding-top:0!important}.a-sun{pointer-events:none}}
+@container (max-width:600px){.a-hills{scale:.62}.a-demosun{right:4%!important;scale:.72}.a-look{flex-direction:column;align-items:stretch!important;width:100%}.a-swatches{grid-template-columns:repeat(4,1fr)!important}.a-wide{padding-left:20px!important;padding-right:20px!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.a-sun{transition:none}.pull{animation:none}}
+.e-end{--tide:200px;display:flex;flex-direction:column;min-height:835px;transition:min-height 1s cubic-bezier(.4,0,.2,1)}.e-end[data-port=yes]{--tide:370px;min-height:1030px}
+.e-end>.a-wide{width:100%;max-width:1208px!important;box-sizing:border-box}.e-end>footer{margin-top:auto!important}.e-end>[class*=b-bottle]{z-index:3}
+.e-light{scale:1.35;transform-origin:50% 100%;animation:risen .9s .5s cubic-bezier(.3,1.3,.5,1) both}@keyframes risen{from{translate:0 150px}to{translate:0 0}}
+@container (max-width:1239px){.e-light{left:125px!important}}
+.e-end [data-endboat]{transition:bottom 1s cubic-bezier(.4,0,.2,1),translate 1s cubic-bezier(.4,0,.2,1)}.e-end[data-port=yes] [data-endboat]{translate:-8vw 0;translate:-8cqw 0}
+.e-tide{transition:bottom 1s cubic-bezier(.4,0,.2,1),height 1s cubic-bezier(.4,0,.2,1),translate .25s cubic-bezier(.3,1.6,.5,1)}
+.e-day{transition:opacity .35s,visibility .35s}.e-end[data-port=yes] .e-day{opacity:0;visibility:hidden}.e-end[data-port=yes] .e-day *{pointer-events:none}
+.e-end .b-bottle{transition:left .9s cubic-bezier(.4,0,.2,1),bottom .9s cubic-bezier(.4,0,.2,1),scale .9s;transform-origin:50% 100%}.e-end[data-port=yes] .b-bottle{left:calc(50% - 48px)!important;bottom:36px!important;scale:.78}
+.e-port{position:absolute;inset:0;width:100%;max-width:1208px;margin:0 auto;pointer-events:none;color:var(--ink)}.e-port button{pointer-events:auto}
+.e-letter{position:absolute;left:24px;top:140px;width:44%;max-width:520px;display:flex;flex-direction:column;gap:14px;font-size:19px;line-height:1.45}
+.e-card{position:absolute;right:28px;top:146px;width:48%;max-width:580px}.e-card{z-index:2}.e-sheet{position:absolute;z-index:3;left:0;right:0;top:0;min-height:387px;box-sizing:border-box;padding:22px 24px 26px;display:flex;flex-direction:column;gap:18px;border:2px solid var(--edge);border-radius:32px;background:var(--paper);color:var(--ink);box-shadow:0 6px 0 var(--shade);pointer-events:auto}.e-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px;max-height:236px;overflow-y:auto;padding-bottom:6px}.e-save{position:relative;margin-top:20px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.e-band{position:absolute;left:24px;right:24px;bottom:84px;color:var(--sail)}.e-buoys{display:grid;grid-template-columns:repeat(12,minmax(0,84px));justify-content:space-between;gap:8px}.e-tune{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.e-end[data-port=yes] .b-bottle .pop{left:50%!important;margin-left:-148px!important;scale:1.28;transform-origin:50% 100%}.e-last:active{transform:translateY(3px)}
+@keyframes land{0%{transform:translateY(70px) rotate(7deg);opacity:0}100%{transform:rotate(var(--r));opacity:1}}.p-in{transform:rotate(var(--r));animation:land .75s cubic-bezier(.25,1.3,.4,1) both;animation-delay:var(--d)}
+@keyframes buoy{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(5px) rotate(3deg)}}@keyframes rise{from{translate:0 160px;opacity:0}to{translate:0 0;opacity:1}}.p-buoy{position:relative;top:var(--lift);transform-origin:50% 90%;animation:buoy 2.6s ease-in-out infinite alternate}.e-buoys{animation:rise .9s .35s cubic-bezier(.25,1.2,.4,1) both}
+@keyframes ready{from{box-shadow:0 0 0 0 rgba(246,201,69,.75)}to{box-shadow:0 0 0 11px rgba(246,201,69,0)}}.e-ready i{background:#F6C945!important;border-color:#F6C945!important;animation:ready 1.2s ease-out infinite}
+@container (max-width:639px){.e-end[data-port=yes]{--tide:650px;min-height:0}.e-end{min-height:0}.e-end[data-port=yes] .e-day{display:none!important}.e-end[data-port=yes] .b-bottle{left:calc(50% - 48px)!important;bottom:66px!important}
+.e-port{position:relative;inset:auto;box-sizing:border-box;padding:120px 20px 0;display:flex;flex-direction:column;gap:26px}.e-letter,.e-card,.e-band{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;max-width:none}.e-card{max-width:520px;align-self:center}.e-save{justify-content:flex-start;padding:0}.e-sheet{min-height:0;padding:18px 16px 22px}.e-ways{gap:18px 2px;max-height:none;overflow:visible}.e-ways button{font-size:14px!important}.e-end[data-port=yes] [data-endboat]{translate:40px 0}
+.e-band{box-sizing:border-box;height:528px;margin-top:190px;padding-top:28px}.e-buoys{grid-template-columns:repeat(4,minmax(0,74px));gap:8px 10px}.e-tune{margin-top:14px}.p-buoy{top:0}}
+@container (max-width:600px){.e-light{left:68px!important;scale:.84}}
+@media (prefers-reduced-motion:reduce){.e-light,.p-in,.p-buoy,.e-buoys,.e-ready i{animation:none}.e-end,.e-end [data-endboat],.e-tide,.e-day,.e-end .b-bottle{transition:none}}
+@container (max-width:900px){.b-fish{padding:14px!important;margin:-6px}[data-scene=deep]>.drift{display:none}}
+@container (min-width:640px) and (max-width:900px){.m-row{flex-wrap:nowrap!important;gap:36px!important}.m-row>*{flex:1 1 0!important;min-width:0}.m-row>.m-pic{flex:none!important;margin:0!important;order:0}.m-tel{zoom:.86}
+.a-herophone{padding-top:122px!important}.a-sun{pointer-events:auto}.a-swatches{grid-template-columns:repeat(4,44px)!important}.m-tools{grid-template-columns:repeat(2,1fr)!important}
+.m-three{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}.m-three .m-tel{zoom:.8}.m-three h3{font-size:22px!important}.m-three p{font-size:16px;line-height:1.4}
+.e-end[data-port=yes]{--tide:480px;min-height:1120px}.e-letter{font-size:17px;gap:11px;width:42%}.e-buoys{grid-template-columns:repeat(6,84px)}.e-sheet{min-height:0;padding:16px 16px 20px;gap:12px}.e-sheet p{font-size:14px!important;padding:10px 14px!important}}
+@container (max-width:600px){.b-pills{gap:5px!important}.b-pills button{flex:1 1 auto!important;padding:0!important;font-size:13px!important}}
+@container (max-width:380px){.e-save{gap:8px;flex-wrap:nowrap}.e-save button{padding:0 13px!important;white-space:nowrap}.e-tune h3{font-size:18px!important}}
+@container (max-width:760px){.e-pier{left:66%!important}.e-posts{left:68%!important}}
+@container (max-width:639px){.e-pier{left:calc(45% + 126px)!important}.e-posts{left:calc(45% + 136px)!important}.e-end[data-port=yes] .e-posts{height:26px!important;bottom:calc(var(--tide) - 20px)!important}.d-deep .m-tel{zoom:.88}.e-end[data-port=yes] .b-star{display:none!important}}
+.a-page[data-short=yes]>nav{position:relative!important}.a-page[data-short=yes] .e-day{padding-top:56px!important}.a-page[data-short=yes] .e-end{min-height:760px}.a-page[data-short=yes] .e-end[data-port=yes]{min-height:1040px}.a-page[data-short=yes] .e-letter{top:56px}.a-page[data-short=yes] .e-card{top:58px}.a-page[data-short=yes] .b-bottle .pop{width:452px!important}.a-page[data-short=yes] .b-bottle .pop>div{grid-template-columns:repeat(6,minmax(0,1fr))!important}.a-page[data-short=yes] .e-end[data-port=yes] .b-bottle .pop{margin-left:-226px!important}
+.e-fund{box-shadow:0 5px 0 var(--sh,var(--shade));transition:translate .15s,box-shadow .15s}
+.e-fund:hover{translate:0 2px;box-shadow:0 3px 0 var(--sh,var(--shade))}
+.e-fund:active{translate:0 5px;box-shadow:0 0 0 var(--sh,var(--shade))}
+.e-cow{transform-origin:50% 90%;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.e-fund:hover .e-cow,.e-fund:focus-visible .e-cow{transform:rotate(-9deg) translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.e-fund,.e-cow{transition:none}}
+.e-port a{pointer-events:auto}
+.e-ticket{box-sizing:border-box;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:2px solid var(--night);border-radius:20px;background:#F6C945;color:var(--night);box-shadow:0 4px 0 var(--shade)}
+.e-code{display:block;font-size:23px;line-height:28px;font-weight:900;letter-spacing:.02em;white-space:nowrap;user-select:all}
+.e-ticket button{flex:none;min-width:92px;min-height:44px;padding:0 14px;border:2px solid var(--night);border-radius:14px;background:var(--sail);color:var(--night);font-size:16px;font-weight:800}
+.e-ticket button:active{translate:0 2px}
+.e-tip{flex:1 1 100%;font-size:14px;line-height:19px;font-weight:700}
+@container (max-width:900px){.e-ticket{padding:12px;gap:7px 10px}.e-ticket svg{width:36px;height:40px}.e-ticket div{flex-basis:150px!important}.e-code{font-size:19px;line-height:24px;letter-spacing:0}.e-ticket button{min-width:76px;padding:0 9px;font-size:15px}}
+.e-end[data-port=yes]{min-height:1150px}
+@container (min-width:901px) and (max-width:1239px){.e-end[data-port=yes]{min-height:1160px}}
+@container (min-width:640px) and (max-width:900px){.e-end[data-port=yes]{min-height:1256px}}
+@container (max-width:639px){.e-end[data-port=yes]{min-height:0}}
+.a-page[data-short=yes] .e-end[data-port=yes]{min-height:1160px}
+.e-end[data-port=no] .e-day{padding-bottom:44px!important}
+@container (max-width:1239px){.e-end[data-port=no] .e-day{padding-bottom:28px!important}}
+@container (max-width:639px){.e-end[data-port=no] .e-day{padding-bottom:0!important}}
+@container (max-width:380px){.e-code{font-size:16.5px}.e-ticket svg{width:32px}.e-ticket div span{font-size:13px!important}}
+.e-ways{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-height:none!important;overflow:visible!important}
+.e-stub{position:relative;z-index:-1;margin:-30px 10px 0;padding:44px 20px 14px;flex-wrap:nowrap;border:3px solid #262E2D;border-radius:0 0 24px 24px;box-shadow:none}</style>
+</helmet>
+<div class="river tint a-page b-page" ref="{{root}}" lang="{{lang}}" data-accent="{{accent}}" data-dark="{{dark}}" data-short="{{short}}" style="position: relative; overflow-x: clip; background: var(--ground)">
+
+<nav aria-label="{{x.nav}}" style="position: sticky; z-index: 20; top: 38px; height: 62px; margin: 0 auto -62px; width: calc(100% - 32px); max-width: 1190px; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1.5px solid #7F8785; border-radius: 22px; background: var(--bar); color: var(--sail)">
+<a class="a-brand" href="#inicio" style="flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 8px 0 12px; font-size: 20px; font-weight: 900; letter-spacing: -.3px; text-decoration: none; white-space: nowrap">Habit River</a>
+<div style="position: relative; flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr))">
+<div data-navboat="" style="position: absolute; z-index: 1; left: 0; top: -41px; width: 40px; height: 40px; margin-left: -20px"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{hop}}" style="display: block; width: 40px; height: 40px; padding: 0; border: 0; background: none"><svg class="bob" width="40" height="40" viewBox="0 0 62 62" style="display: block; overflow: visible" fill="var(--sail)" stroke="var(--night)" stroke-width="3" stroke-linejoin="round"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)" style="opacity: {{captain}}; transition: opacity .5s"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="{{sails}}" style="transition: fill .8s"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="9"><a class="a-stop {{s.ready}}" data-stop="{{s.id}}" href="{{s.href}}" aria-label="{{s.label}}" style="min-width: 0; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 14px; color: var(--sail); text-decoration: none"><i style="width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--wave); border-radius: 50%"></i><b style="font-size: 13px; line-height: 16px; font-weight: 800; white-space: nowrap">{{s.label}}</b></a></sc-for>
+</div>
+<div data-lang="" onKeyDown="{{langKey}}" style="position: relative; flex: none">
+<button onClick="{{flipLang}}" aria-label="{{langAria}}" aria-expanded="{{langOpen}}" style="height: 46px; padding: 0 10px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 15px; background: {{langBg}}; color: var(--sail)"><svg aria-hidden="true" width="30" height="21" viewBox="0 0 30 21" style="flex: none; display: block; border-radius: 5px; box-shadow: 0 0 0 1.5px rgba(250,243,231,.55)"><path d="{{flag.d0}}" fill="{{flag.c0}}"></path><path d="{{flag.d1}}" fill="{{flag.c1}}"></path><path d="{{flag.d2}}" fill="{{flag.c2}}"></path><path d="{{flag.d3}}" fill="{{flag.c3}}"></path></svg><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{langArrow}}"></path></svg></button>
+<sc-if value="{{langOpen}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{x.langs}}" style="position: absolute; right: -2px; top: 60px; width: 214px; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 4px; border: 1.5px solid var(--edge); border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 var(--shade)"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" lang="{{l.id}}" style="height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 12px; border: 0; border-radius: 15px; background: {{l.bg}}; color: {{l.ink}}; font-size: 16px; font-weight: 800; text-align: left"><svg aria-hidden="true" width="30" height="21" viewBox="0 0 30 21" style="flex: none; display: block; border-radius: 5px; box-shadow: 0 0 0 1.5px #262E2D"><path d="{{l.flag.d0}}" fill="{{l.flag.c0}}"></path><path d="{{l.flag.d1}}" fill="{{l.flag.c1}}"></path><path d="{{l.flag.d2}}" fill="{{l.flag.c2}}"></path><path d="{{l.flag.d3}}" fill="{{l.flag.c3}}"></path></svg><span style="flex: 1">{{l.label}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{l.tick}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></sc-for></div></sc-if>
+</div>
+</nav>
+
+<section id="inicio" data-sec="" data-scene="hero" style="position: relative; overflow: hidden; overflow: clip; background: var(--sky)">
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills" onClick="{{gulls}}" style="position: absolute; left: 0; bottom: 178px; transform-origin: 0 100%; width: 420px; height: 104px; padding: 0; border: 0; background: none"><svg aria-hidden="true" width="420" height="104" viewBox="0 0 420 104" style="display: block"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<button class="a-sun" onClick="{{flipTheme}}" aria-label="{{x.themeAria}}" style="position: absolute; left: 61%; bottom: -8px; width: 400px; height: 400px; margin-left: -200px; padding: 0; border: 2px solid var(--night); border-radius: 50%; background: var(--sail); color: var(--night)"><svg aria-hidden="true" width="396" height="396" viewBox="0 0 396 396" style="position: absolute; inset: 0; opacity: {{moon}}" fill="#E3DCCD"><circle cx="236" cy="178" r="20"></circle><circle cx="176" cy="60" r="16"></circle><circle cx="288" cy="120" r="34"></circle></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{splash}}" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 181px; background: var(--bar); width: 100%; padding: 0; border: 0"></button>
+<svg class="drift" aria-hidden="true" width="1280" height="110" viewBox="0 0 1280 110" style="position: absolute; left: 50%; margin-left: -640px; bottom: 40px; pointer-events: none" fill="none" stroke-linecap="round"><path d="M620 14h230M662 30h146" stroke="var(--sail)" stroke-width="3"></path><path d="M60 24q7-6 14 0t14 0 14 0M420 62q7-6 14 0t14 0M560 66q7-6 14 0t14 0 14 0M1130 66q7-6 14 0t14 0M240 88q7-6 14 0t14 0" stroke="var(--wave)" stroke-width="2.5"></path></svg>
+<div data-heroboat="" style="position: absolute; left: 30%; bottom: 146px; width: 130px; height: 130px; margin-left: -65px; pointer-events: auto"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{trick}}" style="display: block; width: 130px; height: 130px; padding: 0; border: 0; background: none"><svg class="bob" width="130" height="130" viewBox="0 0 62 62" style="display: block; overflow: visible" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)" style="opacity: {{captain}}; transition: opacity .5s"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="{{sails}}" style="transition: fill .8s"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<sc-for list="{{stars}}" as="k" hint-placeholder-count="0"><button type="button" tabindex="-1" aria-hidden="true" class="b-star" onClick="{{k.pick}}" style="position: absolute; left: {{k.x}}; top: {{k.y}}; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; display: grid; place-items: center; border: 0; background: none; animation-delay: {{k.delay}}"><svg width="{{k.size}}" height="{{k.size}}" viewBox="0 0 24 24" fill="var(--sail)"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"></path></svg></button></sc-for>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.hero}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<div class="m-row a-wide" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 0 24px 60px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 48px">
+<div class="a-herotext" style="flex: 1 1 480px; min-width: 0; max-width: 640px; padding-top: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h1 style="font-size: clamp(42px, 5.9cqw, 76px); line-height: 1; font-weight: 900; letter-spacing: -.03em">{{x.h1}}</h1>
+<p style="max-width: 480px; font-size: 20px; line-height: 1.45; font-weight: 800">{{x.lead}}</p>
+<a class="slab" href="#experimente" style="pointer-events: auto; display: flex; align-items: center; min-height: 58px; padding: 0 26px; border: 2px solid var(--edge); border-radius: 20px; background: var(--cream); box-shadow: 0 5px 0 var(--edge); font-size: 18px; font-weight: 900; text-decoration: none">{{x.cta}}</a>
+<div class="a-look" style="pointer-events: auto; margin-top: 8px; box-sizing: border-box; padding: 10px 12px 13px; display: flex; align-items: center; gap: 14px; border: 2px solid var(--edge); border-radius: 24px; background: var(--paper); box-shadow: 0 5px 0 var(--shade)">
+<div class="a-swatches" role="group" aria-label="{{x.colors}}" style="display: grid; grid-template-columns: repeat(8, 44px); gap: 8px"><sc-for list="{{accents}}" as="c" hint-placeholder-count="8"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.label}}" title="{{c.label}}" style="height: 44px; padding: 0; display: grid; place-items: center; border: {{c.line}} solid var(--edge); border-radius: 15px; background: {{c.hex}}; box-shadow: 0 3px 0 var(--shade)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{c.tick}}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></sc-for></div>
+<div role="group" aria-label="{{x.theme}}" style="flex: none; padding: 3px; display: flex; gap: 2px; border-radius: 18px; background: var(--bar)"><sc-for list="{{themes}}" as="k" hint-placeholder-count="2"><button onClick="{{k.pick}}" aria-pressed="{{k.on}}" aria-label="{{k.label}}" title="{{k.label}}" style="flex: 1; min-width: 46px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 15px; background: {{k.bg}}; color: {{k.fg}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg></button></sc-for></div>
+</div>
+</div>
+<div class="m-pic a-herophone" style="pointer-events: auto; flex: 0 1 326px; margin: 0 auto; padding-top: 122px"><div class="float" style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><div class="m-tel"><dc-import name="Phone" hint-size="326px,686px" lang="{{lang}}" accent="{{accent}}" theme="{{theme}}" inherit="{{yes}}" on-accent="{{setAccent}}" on-theme="{{setTheme}}" on-lang="{{setLang}}" label="{{x.phoneHome}}"></dc-import></div></div></div>
+</div>
+</section>
+
+<section id="apps" data-sec="" data-scene="deep" style="position: relative; overflow: hidden; overflow: clip; border-radius: 0 0 40px 40px; background: var(--bar); color: var(--sail)">
+<svg class="drift" aria-hidden="true" width="1280" height="640" viewBox="0 0 1280 640" style="position: absolute; left: 50%; top: 50%; margin: -320px 0 0 -640px" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linecap="round"><path d="M70 70q7-6 14 0t14 0 14 0M430 40q7-6 14 0t14 0M640 120q7-6 14 0t14 0 14 0M1180 90q7-6 14 0t14 0M150 560q7-6 14 0t14 0M520 590q7-6 14 0t14 0 14 0M700 560q7-6 14 0t14 0M1160 540q7-6 14 0t14 0 14 0"></path></svg>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{bubble}}" style="position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none"></button>
+<div style="pointer-events: none; position: absolute; right: -40px; bottom: -46px; width: 420px; height: 84px; border-radius: 50%; background: var(--wave); opacity: .28"></div>
+<button type="button" tabindex="-1" aria-hidden="true" class="d-chest" onClick="{{loot}}" style="position: absolute; right: 9%; bottom: 14px; width: 112px; height: 96px; padding: 0; border: 0; background: none"><svg width="112" height="96" viewBox="0 0 112 96" style="display: block; overflow: visible" stroke="var(--night)" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-6 56 90)">
+<g class="d-gold" style="opacity: {{gold}}; transition-delay: {{goldT}}"><path d="M22 52q4-14 16-13 6-9 18-8 12-1 17 8 13-1 17 13z" fill="#F6C945"></path><path d="M38 44q6-3 11 1M58 38q6-2 10 3M66 47q5-3 9 0" fill="none" stroke-width="2"></path></g>
+<g class="d-lid" style="transform: {{lid}}"><path d="M14 50V40q0-18 18-18h48q18 0 18 18v10z" fill="#C98B4B"></path><path d="M28 22.500V50M84 22.500V50" stroke-width="7"></path></g>
+<path d="M14 50h84v38H14z" fill="#E0A766"></path><path d="M14 69h84" stroke-width="2"></path><path d="M28 50v38M84 50v38" stroke-width="7"></path><path d="M48 46h16v18H48z" fill="var(--sail)"></path><path d="M56 53v4" stroke-width="3.500"></path>
+<g class="d-rays" style="opacity: {{gold}}; transform: scale({{glow}}); transition-delay: {{glowT}}"><g class="d-gleam"><path transform="translate(0 -13) rotate(-16 22 48)" d="M56 13V1M33 15l-6-10M79 15l6-10" stroke="#F6C945" stroke-width="4"></path><path d="M106 36l11-5M107 47l12 1M3 44l-10-3" stroke="#F6C945" stroke-width="4"></path></g><path class="d-spark" d="M72 33l1.800 5.200 5.200 1.800-5.200 1.800-1.800 5.200-1.800-5.200-5.200-1.800 5.200-1.800z" fill="var(--sail)" stroke="none"></path><path class="d-spark" style="animation-delay: -.7s" d="M39 38l1.300 3.700 3.700 1.300-3.700 1.300-1.300 3.700-1.300-3.700-3.700-1.300 3.700-1.300z" fill="var(--sail)" stroke="none"></path></g></g></svg></button>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.deep}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<sc-for list="{{school}}" as="k" hint-placeholder-count="3"><div class="b-swim" style="position: absolute; left: {{k.x}}; top: {{k.y}}; animation-duration: {{k.time}}; animation-delay: {{k.delay}}"><button type="button" tabindex="-1" aria-hidden="true" class="b-fish" onClick="{{dart}}" style="display: block; padding: 8px; border: 0; background: none"><svg width="{{k.w}}" height="{{k.h}}" viewBox="0 0 48 28" style="display: block; overflow: visible" fill="var(--icon)" stroke="var(--wave)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--sail)" stroke="var(--sail)"></circle></svg></button></div></sc-for>
+<div class="m-row a-wide b-through d-deep" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 60px 24px 84px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div class="m-pic" data-drift="-120" style="flex: 0 1 372px; margin: 0 auto; display: flex; align-items: center; gap: 22px"><div data-drawer=""><div class="m-tel"><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" view="{{drawer}}" swipe="{{yes}}" on-view="{{setDrawer}}" label="{{x.phoneApps}}"></dc-import></div></div><button class="a-pull" onClick="{{flipDrawer}}" aria-label="{{drawerAria}}" style="flex: none; width: 54px; height: 108px; padding: 0; display: grid; place-items: center; border: 2px solid var(--wave); border-radius: 27px; background: none; color: var(--main)"><svg class="{{pullName}}" aria-hidden="true" width="30" height="46" viewBox="0 0 24 37" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{pullIcon}}"></path></svg></button></div>
+<div style="flex: 1 1 440px; min-width: 0; max-width: 620px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="font-size: clamp(34px, 4.6cqw, 58px); line-height: 1.04; font-weight: 900; letter-spacing: -.025em">{{x.appsH}}</h2>
+<p style="max-width: 520px">{{x.appsP}}</p>
+<div class="m-tools" style="margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 20px 12px"><sc-for list="{{tools}}" as="k" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 16px; line-height: 1.25; font-weight: 800"><span style="width: 76px; height: 71px; box-sizing: border-box; display: grid; place-items: center; border: 1.5px solid var(--edge); border-radius: 25px; background: var(--cream); color: var(--ink); box-shadow: 0 4px 0 var(--shade)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.a}}" fill="var(--icon)"></path><path d="{{k.b}}"></path></svg></span>{{k.label}}</div></sc-for></div>
+</div>
+</div>
+</section>
+
+<section id="experimente" data-sec="" class="a-wide" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 84px; display: flex; flex-direction: column; gap: 34px">
+<div data-drift="-70" style="display: flex; flex-direction: column; gap: 14px; max-width: 700px">
+<h2 style="font-size: clamp(34px, 4.4cqw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.tryH}}</h2>
+<p style="color: var(--mute)">{{x.tryP}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div data-scene="demo" style="position: relative; height: 260px; box-sizing: border-box; overflow: hidden; border: 2px solid var(--edge); border-radius: 32px; background: var(--sky); box-shadow: 0 5px 0 var(--shade)">
+<button type="button" tabindex="-1" aria-hidden="true" class="a-demosun b-sun" onClick="{{cool}}" style="position: absolute; right: 12%; top: 78px; width: 168px; height: 168px; box-sizing: border-box; border: 2px solid var(--night); border-radius: 50%; background: var(--sail); padding: 0"><svg width="164" height="164" viewBox="0 0 164 164" style="display: block" fill="none" stroke="var(--night)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><g class="d-face" style="opacity: {{awake}}"><g class="b-shades" style="transform: translateY({{shadesY}}); opacity: {{shades}}"><path d="M40 34h84M46 34h32v6a16 16 0 0 1-32 0zM86 34h32v6a16 16 0 0 1-32 0z" fill="var(--night)"></path><path d="M54 40l5-3M94 40l5-3" stroke="var(--sail)" stroke-width="3"></path></g><path class="d-smile" d="M66 66q16 12 32 0" pathLength="1" style="stroke-dashoffset: {{smile}}; opacity: {{shades}}"></path></g>
+<g class="d-face" style="opacity: {{night}}; --t: {{napT}}"><g class="d-doze"><g class="d-part" style="transform-origin: 60px 47px; transform: scaleY({{eye}})"><circle class="d-ball" cx="60" cy="47" r="5.500" fill="var(--night)" stroke="none"></circle></g><path class="d-part" d="M50 44q10 8 20 0" style="transform-origin: 60px 44px; transform: scaleY({{lidEye}})"></path><path class="d-part" d="M94 44q10 8 20 0" style="transform-origin: 104px 44px; transform: scaleY({{squint}})"></path><path class="d-part" d="M48 29l21 6" style="transform: translateY({{browY}}); opacity: {{poked}}"></path><path class="d-part" d="M75 67q7 5 14 0" style="transform-origin: 82px 68px; transform: scaleY({{mouth}})"></path></g><g class="d-part" style="transform: {{zzz}}; opacity: {{asleep}}"><path class="d-zed" d="M114 14h10l-10 10h10" stroke-width="3"></path></g></g></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills" onClick="{{gulls}}" style="position: absolute; left: 0; top: 92px; transform-origin: 0 100%; width: 300px; height: 72px; padding: 0; border: 0; background: none"><svg aria-hidden="true" width="300" height="72" viewBox="0 0 300 72" style="display: block"><path d="M-2 72L74 26l62 46zM98 72l86-64 100 64z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{splash}}" style="position: absolute; left: 0; right: 0; top: 162px; bottom: 0; background: var(--bar); width: 100%; padding: 0; border: 0"></button>
+<div aria-live="polite" style="pointer-events: none; position: absolute; left: 26px; top: 22px; font-size: clamp(27px, 3.6cqw, 42px); line-height: 1.15; font-weight: 900; letter-spacing: -.02em">{{status}}</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.demo}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<div class="slide" style="position: absolute; top: 82px; left: {{boat}}; width: 100px; height: 100px; transition: left .6s ease"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{trick}}" style="display: block; width: 100px; height: 100px; padding: 0; border: 0; background: none"><svg class="bob" width="100" height="100" viewBox="0 0 62 62" style="display: block; overflow: visible" fill="var(--sail)" stroke="var(--night)" stroke-width="1.3" stroke-linejoin="round"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)" style="opacity: {{captain}}; transition: opacity .5s"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="{{sails}}" style="transition: fill .8s"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<div class="b-through" style="position: absolute; left: 26px; right: 18px; bottom: 12px; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span aria-hidden="true" style="display: flex; gap: 8px"><sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><i style="width: 16px; height: 16px; box-sizing: border-box; border: 2px solid {{d.line}}; border-radius: 50%; background: {{d.bg}}"></i></sc-for></span><button onClick="{{reset}}" style="height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: none; color: var(--sail); white-space: nowrap; font-size: 15px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px">{{x.again}}</button></div>
+</div>
+<div style="box-sizing: border-box; padding: 12px; border: 1.5px solid var(--edge); border-radius: 28px; background: var(--paper); box-shadow: 0 5px 0 var(--shade); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); align-items: start; gap: 4px 16px">
+<sc-for list="{{habits}}" as="h" hint-placeholder-count="6">
+<div class="slide" style="min-width: 0; box-sizing: border-box; border: 1.5px solid {{h.frame}}; border-radius: 20px; background: {{h.fill}}">
+<div style="display: flex; align-items: center; padding-left: 7px">
+<button onClick="{{h.toggle}}" aria-expanded="{{h.isOpen}}" style="flex: 1; min-width: 0; min-height: 66px; display: flex; align-items: center; gap: 13px; border: 0; padding: 0; background: none; text-align: left"><span style="flex: none; width: 64px; height: 36px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1.5px solid {{h.chipLine}}; border-radius: 11px; background: {{h.chipBg}}; color: {{h.chipFg}}; font-size: 17px; font-weight: 900">{{h.chip}}</span><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; line-height: 24px; font-weight: 800">{{h.name}}</span><span style="font-size: 14px; line-height: 18px; color: {{h.subFg}}">{{h.sub}}</span></span></button>
+<button onClick="{{h.check}}" aria-label="{{h.aria}}" style="flex: none; width: 54px; height: 66px; display: grid; place-items: center; border: 0; padding: 0; background: none"><span class="{{h.popName}}" style="width: 36px; height: 36px; box-sizing: border-box; display: grid; place-items: center; border: {{h.boxLine}}; border-radius: {{h.round}}; background: {{h.boxBg}}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{h.boxFg}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{h.icon}}"></path></svg></span></button>
+</div>
+<div class="slide" style="display: grid; grid-template-rows: {{h.rows}}; visibility: {{h.vis}}; transition: grid-template-rows .2s cubic-bezier(.2,0,0,1), visibility .2s"><div style="min-height: 0; overflow: hidden"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 1px 9px 10px"><sc-for list="{{h.btns}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="height: 48px; padding: 0; border: 1.5px solid var(--edge); border-radius: 15px; background: {{o.bg}}; color: {{o.fg}}; font-size: 16px; font-weight: 800">{{o.label}}</button></sc-for></div></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="registro" data-sec="" data-scene="log" style="position: relative; overflow: hidden; overflow: clip; border: solid var(--edge); border-width: 2px 0; border-radius: 40px; background: var(--bar); color: var(--sail)">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 520px; overflow: hidden; background: var(--sky)">
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sun" onClick="{{flipTheme}}" style="position: absolute; left: 50%; top: 250px; width: 540px; height: 540px; margin-left: -270px; box-sizing: border-box; border: 2px solid var(--night); border-radius: 50%; background: var(--sail); padding: 0"><svg width="536" height="536" viewBox="0 0 396 396" style="display: block; opacity: {{moon}}" fill="#E3DCCD"><circle cx="236" cy="178" r="20"></circle><circle cx="176" cy="60" r="16"></circle><circle cx="288" cy="120" r="34"></circle><circle cx="104" cy="118" r="22"></circle></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills" onClick="{{gulls}}" style="position: absolute; left: 0; bottom: -2px; transform-origin: 0 100%; width: 420px; height: 104px; padding: 0; border: 0; background: none"><svg width="420" height="104" viewBox="0 0 420 104" style="display: block"><path d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills" onClick="{{gulls}}" style="position: absolute; right: 0; bottom: -2px; transform-origin: 100% 100%; width: 420px; height: 104px; padding: 0; border: 0; background: none"><svg width="420" height="104" viewBox="0 0 420 104" style="display: block"><path d="M422 104L324 40l-80 64zM294 104L170 10 28 104z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+</div>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{splash}}" style="position: absolute; left: 0; top: 520px; bottom: 0; width: 100%; padding: 0; border: 0; background: none"></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="d-whale" onClick="{{whale}}" style="position: absolute; left: 50%; bottom: 18px; width: 250px; height: 136px; margin-left: -135px; padding: 0; border: 0; background: none"><svg width="250" height="136" viewBox="0 0 250 136" style="display: block; overflow: visible" fill="none" stroke-linejoin="round" stroke-linecap="round"><defs><clipPath id="d-water"><path d="M-20 -120h290v236H-20z"></path></clipPath></defs>
+<g clip-path="url(#d-water)"><g class="d-isle"><g class="d-body" style="transform-origin: 120px 90px; transform: translateY(63px) rotate(-22deg)">
+<g class="d-spout" style="opacity: 0; transform-origin: 184px 50px"><g transform="translate(33 9) scale(.85)"><path d="M175 50c0-15-5-23-14-23-7 0-11 5-11 12-5-13 3-25 15-25 6 0 11 3 13 9 2-6 7-9 13-9 12 0 20 12 15 25 0-7-4-12-11-12-9 0-14 8-14 23z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path><path d="M178 3s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM146 46s3.500 4.500 3.500 7a3.500 3.500 0 0 1-7 0c0-2.500 3.500-7 3.500-7zM211 44s3.500 4.500 3.500 7a3.500 3.500 0 0 1-7 0c0-2.500 3.500-7 3.500-7z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path></g></g>
+<g transform="translate(-7 2) rotate(4 136 42)"><path d="M131 46c3-13 2-24-4-34l5-3c8 11 10 24 8 37z" fill="#E0A766" stroke="var(--night)" stroke-width="2"></path><path d="M131 21l5-2M133.500 31l5-1" stroke="var(--night)" stroke-width="2"></path><path d="M129 10c-6-10-17-13-28-7 11 0 19 3 28 7zM129 10c-11-4-21 0-25 11 8-7 16-9 25-11zM129 10c4-11 14-16 26-12-10 2-18 6-26 12zM129 10c11-5 22-2 27 8-9-5-18-7-27-8zM129 10c-4-9-1-18 7-23 0 9-2 16-7 23z" fill="var(--main)" stroke="var(--night)" stroke-width="2"></path><path d="M126 13a3 3 0 1 0 .1 0zM133 13a3 3 0 1 0 .1 0z" fill="#E0A766" stroke="var(--night)" stroke-width="2"></path></g>
+<path d="M214 98C216 62 186 40 146 40c-28 0-46 12-58 24-10 9-22 6-25-12 11-2 21-12 21-28-14-2-26 4-31 16-6-12-18-18-33-15 1 16 12 26 25 27-1 32 17 76 75 82 60 6 92-10 94-36z" fill="var(--hill)" stroke="var(--night)" stroke-width="2"></path>
+<path d="M213.900 97c-26 10-62 12-94 9-22-2-40-3-54-4 11 18 29 29 54.100 32 60 6 92-9 93.900-37z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path><path d="M196 111c-18 7-40 9-62 8M188 121c-16 5-36 7-56 5" stroke="var(--night)" stroke-width="2"></path>
+<path d="M146 92c4 16-6 30-24 33-2-15 7-29 24-33z" fill="var(--hill)" stroke="var(--night)" stroke-width="2"></path>
+<path d="M187 70a4.500 4.500 0 1 0 .1 0z" fill="var(--night)"></path><path d="M188.500 73h.01" stroke="var(--sail)" stroke-width="2.500"></path><path d="M192 86q9 5 17-1" stroke="var(--night)" stroke-width="2"></path><path d="M176 87h5" stroke="var(--main)" stroke-width="5"></path>
+<path d="M186 56q10 6 15 15M178 52l1 .4" stroke="var(--sail)" stroke-width="3" opacity=".8"></path><path d="M29 31q8 3 12 9M76 30q-7 3-10 9" stroke="var(--night)" stroke-width="1.600"></path></g></g></g>
+<path d="M4 112q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0v22H4z" fill="var(--bar)"></path><path d="M4 112q10-7 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" stroke="var(--sail)" stroke-width="2.500"></path><path d="M54 124q7-5 14 0t14 0 14 0M156 126q7-5 14 0t14 0M112 132q6-4 12 0t12 0" stroke="var(--wave)" stroke-width="2.200"></path></svg></button>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.log}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<div class="a-wide b-through" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 74px 24px 186px; display: flex; flex-direction: column; gap: 48px">
+<h2 data-drift="-70" style="max-width: 760px; color: var(--ink); font-size: clamp(34px, 4.4cqw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.logH}}</h2>
+<div class="m-three" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 56px 40px">
+<div data-drift="-150" style="display: flex; flex-direction: column; align-items: center; gap: 28px"><div class="m-tel"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" cast="{{castYes}}" recs="{{recsYes}}" open="meditar" now="{{nowYes}}" label="{{x.l1h}}"></dc-import></div><div style="width: 100%; max-width: 290px"><h3 style="margin-bottom: 4px; font-size: 26px; line-height: 1.2; font-weight: 900">{{x.l1h}}</h3><p>{{x.l1p}}</p></div></div>
+<div data-drift="-220" style="display: flex; flex-direction: column; align-items: center; gap: 28px"><div class="m-tel"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" tab="{{one}}" open="ler" label="{{x.l2h}}"></dc-import></div><div style="width: 100%; max-width: 290px"><h3 style="margin-bottom: 4px; font-size: 26px; line-height: 1.2; font-weight: 900">{{x.l2h}}</h3><p>{{x.l2p}}</p></div></div>
+<div data-drift="-290" style="display: flex; flex-direction: column; align-items: center; gap: 28px"><div class="m-tel"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" cast="{{castItems}}" recs="{{recsItems}}" open="academia" now="{{nowItems}}" label="{{x.l3h}}"></dc-import></div><div style="width: 100%; max-width: 290px"><h3 style="margin-bottom: 4px; font-size: 26px; line-height: 1.2; font-weight: 900">{{x.l3h}}</h3><p>{{x.l3p}}</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="rotina" data-sec="" class="a-wide" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 84px; display: flex; flex-direction: column">
+<div class="m-row" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div class="m-pic" data-drift="-160" style="flex: 0 1 296px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><div class="m-tel"><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" view="form" form="{{form}}" still="{{yes}}" label="{{x.phoneForm}}"></dc-import></div></div></div>
+<div style="flex: 1 1 480px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 26px">
+<h2 style="font-size: clamp(32px, 4cqw, 48px); line-height: 1.08; font-weight: 900; letter-spacing: -.02em">{{x.planH}}</h2>
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; height: 54px; box-sizing: border-box; padding: 4px; border-radius: 20px; background: var(--bar)"><div style="position: relative; height: 46px; display: grid; grid-template-columns: {{c.cols}}"><span class="slide" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{c.left}}; width: {{c.width}}; border-radius: 16px; background: var(--main); transition: left .2s cubic-bezier(.2,0,0,1)"></span><sc-for list="{{c.items}}" as="i" hint-placeholder-count="2"><button onClick="{{i.pick}}" aria-pressed="{{i.on}}" style="position: relative; min-width: 0; padding: 0; border: 0; border-radius: 16px; background: none; color: {{i.fg}}; font-size: 16px; font-weight: 900; white-space: nowrap">{{i.label}}</button></sc-for></div></div>
+<sc-if value="{{c.text}}" hint-placeholder-val="{{ true }}"><p aria-live="polite" style="padding: 0 6px; color: var(--mute); font-size: 17px">{{c.text}}</p></sc-if>
+</div></sc-for>
+<sc-if value="{{repeats}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; overflow: hidden; border: 2px solid var(--edge); border-radius: 30px; background: var(--paper); box-shadow: 0 5px 0 var(--shade)">
+<div style="padding: 16px 20px 4px; background: var(--sky)"><div style="font-size: 15px; line-height: 20px; font-weight: 800">{{repeatTop}}</div><div aria-live="polite" style="font-size: 27px; line-height: 36px; font-weight: 900; letter-spacing: -.015em">{{repeatText}}</div></div>
+<sc-if value="{{isWeek}}" hint-placeholder-val="{{ true }}"><div style="padding: 0 14px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: linear-gradient(var(--sky) 0 56px, var(--bar) 56px)"><sc-for list="{{week}}" as="d" hint-placeholder-count="7"><button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.full}}" style="position: relative; min-width: 0; height: 108px; padding: 0; border: 0; border-radius: 14px; background: none; color: {{d.fg}}"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 62 62" style="position: absolute; left: 50%; top: 17px; margin-left: -22px; opacity: {{d.show}}" fill="var(--sail)" stroke="var(--night)" stroke-width="2.8" stroke-linejoin="round"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)" style="opacity: {{captain}}; transition: opacity .5s"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="{{sails}}" style="transition: fill .8s"></path><path d="M4 45h54l-10 14H14z"></path></svg><svg aria-hidden="true" width="24" height="12" viewBox="0 0 24 12" style="position: absolute; left: 50%; top: 61px; margin-left: -12px; opacity: {{d.hide}}" fill="none" stroke="var(--wave)" stroke-width="2" stroke-linecap="round"><path d="M2 6q5-4 10 0t10 0"></path></svg><span style="position: absolute; left: 0; right: 0; bottom: 14px; font-size: 15px; line-height: 20px; font-weight: 800">{{d.label}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{isAny}}" hint-placeholder-val="{{ false }}"><div style="position: relative; height: 108px; background: linear-gradient(var(--sky) 0 56px, var(--bar) 56px)">
+<svg aria-hidden="true" width="100%" height="108" viewBox="0 0 412 108" style="position: absolute; left: 0; top: 0" fill="none" stroke="var(--wave)" stroke-width="2" stroke-linecap="round"><path d="M34 88q5-4 10 0t10 0M96 74q5-4 10 0t10 0M296 74q5-4 10 0t10 0M356 88q5-4 10 0t10 0"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: center"><sc-for list="{{fleet}}" as="d" hint-placeholder-count="3"><svg width="34" height="34" viewBox="0 0 62 62" fill="var(--sail)" stroke="var(--night)" stroke-width="2.8" stroke-linejoin="round"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)" style="opacity: {{captain}}; transition: opacity .5s"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="{{sails}}" style="transition: fill .8s"></path><path d="M4 45h54l-10 14H14z"></path></svg></sc-for></div>
+<span style="position: absolute; left: 0; right: 0; bottom: 14px; color: var(--main); font-size: 15px; line-height: 20px; font-weight: 800; text-align: center">{{anyText}}</span>
+<button onClick="{{minus}}" aria-label="{{x.minus}}" style="position: absolute; left: 18px; top: 0; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; opacity: {{minusOn}}; border: 1.5px solid var(--edge); border-radius: 17px; background: var(--cream); box-shadow: 0 3px 0 var(--edge)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"></path></svg></button>
+<button onClick="{{plus}}" aria-label="{{x.plus}}" style="position: absolute; right: 18px; top: 0; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; opacity: {{plusOn}}; border: 1.5px solid var(--edge); border-radius: 17px; background: var(--cream); box-shadow: 0 3px 0 var(--edge)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div></sc-if>
+<sc-if value="{{isCells}}" hint-placeholder-val="{{ false }}"><div style="height: 46px; overflow: hidden; background: var(--sky)"><svg aria-hidden="true" width="412" height="46" viewBox="0 0 412 46" style="display: block; margin-left: auto" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M150 47l35-23 32 23z" fill="var(--hill)"></path><g transform="translate(330 1) scale(.78)" fill="var(--sail)" stroke-width="2.8"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)" style="opacity: {{captain}}; transition: opacity .5s"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="{{sails}}" style="transition: fill .8s"></path><path d="M4 45h54l-10 14H14z"></path></g></svg></div><div style="padding: 10px 14px; display: grid; grid-template-columns: {{cellCols}}; gap: 4px; background: var(--bar)"><sc-for list="{{cells}}" as="d" hint-placeholder-count="12"><button onClick="{{d.pick}}" aria-pressed="{{d.on}}" aria-label="{{d.full}}" style="min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 14px; background: {{d.bg}}; color: {{d.fg}}; font-size: 15px; font-weight: 800">{{d.label}}</button></sc-for></div></sc-if>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 3px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; border-radius: 19px; background: var(--bar)"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="height: 44px; padding: 0; border: 0; border-radius: 16px; background: {{m.bg}}; color: {{m.fg}}; font-size: 15px; font-weight: 800">{{m.label}}</button></sc-for></div>
+<sc-if value="{{hasPills}}" hint-placeholder-val="{{ true }}"><div class="b-pills" style="display: flex; gap: 8px"><sc-for list="{{pills}}" as="m" hint-placeholder-count="3"><button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="flex: {{m.grow}} 1 0; min-width: 0; height: 44px; padding: 0 4px; border: 1.5px solid var(--edge); border-radius: 22px; background: {{m.bg}}; color: {{m.fg}}; font-size: 14px; font-weight: 800; white-space: nowrap">{{m.label}}</button></sc-for></div></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="avisos" data-sec="" data-scene="bell" style="margin-bottom: 17px; position: relative; overflow: hidden; overflow: clip; border: solid var(--edge); border-width: 2px 0; border-radius: 40px; background: var(--sky)">
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea" onClick="{{splash}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: var(--bar); width: 100%; padding: 0; border: 0"></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="d-light" onClick="{{horn}}" style="position: absolute; left: 50%; margin-left: -68px; bottom: 104px; width: 52px; height: 100px; padding: 0; border: 0; background: none"><svg width="52" height="100" viewBox="0 0 52 100" style="display: block; overflow: visible" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="d-ray" gradientUnits="userSpaceOnUse" x1="-204" y1="0" x2="256" y2="0"><stop offset="0" stop-color="var(--sail)" stop-opacity="0"></stop><stop offset=".46" stop-color="var(--sail)" stop-opacity=".9"></stop><stop offset=".54" stop-color="var(--sail)" stop-opacity=".9"></stop><stop offset="1" stop-color="var(--sail)" stop-opacity="0"></stop></linearGradient></defs><g class="d-beam" style="opacity: 0; transform-origin: 26px 29px"><path d="M31 25L256 -11v80L31 33z" fill="url(#d-ray)"></path><path d="M21 25L-204 -11v80L21 33z" fill="url(#d-ray)"></path></g><path d="M14.260 100L19 36h14l4.740 64z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path><path d="M18.26 46H33.74L34.56 57H17.44zM16.63 68H35.37L36.19 79H15.81z" fill="var(--night)"></path><path class="d-lamp" d="M19 22h14v14H19z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path><path d="M14 36h24" stroke="var(--night)" stroke-width="2"></path><path d="M13 22L26 3l13 19z" fill="var(--night)" stroke="var(--night)" stroke-width="2"></path></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-hills d-peak" onClick="{{gulls}}" style="pointer-events: none; position: absolute; left: 50%; bottom: 102px; margin-left: -146px; transform-origin: 0 100%; width: 294px; height: 73px; padding: 0; border: 0; background: none"><svg width="294" height="73" viewBox="0 0 420 104" style="display: block"><path style="pointer-events: auto" d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.bell}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+<div class="m-row a-wide b-through d-bell" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 76px 24px 70px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div style="flex: 1 1 440px; min-width: 0; max-width: 560px; display: flex; flex-direction: column; gap: 22px">
+<h2 data-drift="-70" style="font-size: clamp(34px, 4.4cqw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.bellH}}</h2>
+<p style="max-width: 500px">{{x.bellP}}</p>
+<div style="max-width: 480px; min-height: 84px"><sc-for list="{{notices}}" as="n" hint-placeholder-count="1"><div class="drop" aria-live="polite" style="pointer-events: auto; min-height: 84px; box-sizing: border-box; padding: 10px 20px; display: flex; align-items: center; gap: 16px; border-radius: 26px; background: {{n.bg}}; color: {{n.fg}}; font-family: Roboto, system-ui, sans-serif; font-weight: 400"><span style="flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #5F6368"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 62 62" fill="#FFFFFF"><path d="M33 41V5l22 36zM28 41V14L11 41z"></path><path d="M4 45h54l-10 14H14z"></path></svg></span><span><span style="display: block; font-size: 13px; line-height: 18px; color: {{n.soft}}">{{n.top}}</span><span style="display: block; font-size: 17px; line-height: 23px; font-weight: 500">{{n.name}}</span><span style="display: block; font-size: 15px; line-height: 20px; color: {{n.soft}}">{{n.time}}</span></span></div></sc-for></div>
+</div>
+<div style="pointer-events: auto; flex: 1 1 340px; max-width: 440px; margin: 0 auto; box-sizing: border-box; padding: 14px; border: 1.5px solid var(--edge); border-radius: 28px; background: var(--paper); box-shadow: 0 5px 0 var(--shade)">
+<h3 style="padding: 0 16px; border-radius: 19px; background: var(--bar); color: var(--snow); font-size: 16px; line-height: 40px; font-weight: 800">{{x.soundT}}</h3>
+<div style="padding-top: 10px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{sounds}}" as="s" hint-placeholder-count="4"><button onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="height: 58px; padding: 0 14px; display: flex; align-items: center; gap: 14px; border: 1.5px solid {{s.line}}; border-radius: 18px; background: {{s.bg}}; color: {{s.fg}}; font-size: 18px; font-weight: 800; text-align: left"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.a}}" fill="{{s.icon}}"></path><path d="{{s.b}}"></path></svg><span style="flex: 1">{{s.label}}</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{s.tick}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button></sc-for></div>
+<p style="padding: 12px 8px 4px; color: var(--mute); font-size: 16px; line-height: 1.4">{{x.ownSound}}</p>
+</div>
+</div>
+</section>
+
+<section id="historico" data-sec="" style="position: relative; overflow: hidden; overflow: clip; border: solid var(--edge); border-width: 2px 0; border-radius: 40px; background: var(--lblue)">
+<div class="m-row a-wide" style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div data-drift="-70" style="flex: 1 1 480px; min-width: 0; max-width: 620px; display: flex; flex-direction: column; gap: 26px">
+<h2 style="font-size: clamp(34px, 4.4cqw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.histH}}</h2>
+<p>{{x.histP}}</p>
+<div style="display: flex; flex-direction: column; gap: 14px"><sc-for list="{{marks}}" as="m" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 16px"><span style="flex: none; width: 42px; height: 42px; box-sizing: border-box; overflow: hidden; display: grid; place-items: center; border: {{m.line}}; border-radius: 13px; background: {{m.bg}}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{m.fg}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.icon}}"></path></svg></span><span><strong style="font-weight: 900">{{m.name}}</strong> {{m.text}}</span></div></sc-for></div>
+<div><h3 style="margin-bottom: 4px; font-size: 22px; line-height: 1.25; font-weight: 900">{{x.bakH}}</h3><p style="font-size: 17px">{{x.bakP}} <a href="{{privacyUrl}}">{{x.bakA}}</a>.</p></div>
+</div>
+<div class="m-pic" data-drift="-220" style="flex: 0 1 296px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><div class="m-tel"><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" view="history" label="{{x.phoneHist}}"></dc-import></div></div></div>
+</div>
+</section>
+
+<section id="tarefas" data-sec="" class="a-wide m-row" style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px 64px">
+<div class="m-pic" data-drift="-160" style="flex: 0 1 296px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><div class="m-tel"><dc-import name="Phone" hint-size="296px,623px" w="{{w310}}" lang="{{lang}}" inherit="{{yes}}" tab="{{two}}" open="t2" label="{{x.phoneTask}}"></dc-import></div></div></div>
+<div class="a-first" style="flex: 1 1 440px; min-width: 0; max-width: 580px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-size: clamp(34px, 4.4cqw, 54px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em">{{x.taskH}}</h2>
+<p>{{x.taskP}}</p>
+<div><h3 style="margin-bottom: 4px; font-size: 22px; line-height: 1.25; font-weight: 900">{{x.subH}}</h3><p style="color: var(--mute)">{{x.subP}}</p></div>
+<div><h3 style="margin-bottom: 4px; font-size: 22px; line-height: 1.25; font-weight: 900">{{x.dueH}}</h3><p style="color: var(--mute)">{{x.dueP}}</p></div>
+</div>
+</section>
+
+<section id="chegada" data-sec="" data-scene="end" class="e-end" data-port="{{portOn}}" style="position: relative; overflow: hidden; overflow: clip; border-top: 2px solid var(--edge); border-radius: 40px 40px 0 0; background: var(--sky)">
+<div style="position: absolute; inset: 0">
+<sc-if value="{{port}}" hint-placeholder-val="{{ false }}"><button type="button" tabindex="-1" aria-hidden="true" class="d-light e-light e-tide" onClick="{{horn}}" style="position: absolute; left: 125px; bottom: calc(var(--tide) + 2px); width: 52px; height: 100px; padding: 0; border: 0; background: none"><svg width="52" height="100" viewBox="0 0 52 100" style="display: block; overflow: visible" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="d-ray" gradientUnits="userSpaceOnUse" x1="-204" y1="0" x2="256" y2="0"><stop offset="0" stop-color="var(--sail)" stop-opacity="0"></stop><stop offset=".46" stop-color="var(--sail)" stop-opacity=".9"></stop><stop offset=".54" stop-color="var(--sail)" stop-opacity=".9"></stop><stop offset="1" stop-color="var(--sail)" stop-opacity="0"></stop></linearGradient></defs><g class="d-beam" style="opacity: 0; transform-origin: 26px 29px"><path d="M31 25L256 -11v80L31 33z" fill="url(#d-ray)"></path><path d="M21 25L-204 -11v80L21 33z" fill="url(#d-ray)"></path></g><path d="M14.260 100L19 36h14l4.740 64z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path><path d="M18.26 46H33.74L34.56 57H17.44zM16.63 68H35.37L36.19 79H15.81z" fill="var(--night)"></path><path class="d-lamp" d="M19 22h14v14H19z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path><path d="M14 36h24" stroke="var(--night)" stroke-width="2"></path><path d="M13 22L26 3l13 19z" fill="var(--night)" stroke="var(--night)" stroke-width="2"></path></svg></button></sc-if>
+<button type="button" tabindex="-1" aria-hidden="true" class="a-hills b-hills e-tide" onClick="{{gulls}}" style="pointer-events: none; position: absolute; left: 0; bottom: calc(var(--tide) - 2px); transform-origin: 0 100%; width: 420px; height: 104px; padding: 0; border: 0; background: none"><svg width="420" height="104" viewBox="0 0 420 104" style="display: block"><path style="pointer-events: auto" d="M-2 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"></path></svg></button>
+<button type="button" tabindex="-1" aria-hidden="true" class="b-sea e-tide" onClick="{{splash}}" style="position: absolute; left: 0; right: 0; bottom: 0; height: var(--tide); background: var(--bar); width: 100%; padding: 0; border: 0"></button>
+<div data-endboat="" class="e-tide" style="position: absolute; left: 45%; bottom: calc(var(--tide) - 34px); width: 150px; height: 150px; margin-left: -75px; pointer-events: auto"><button type="button" tabindex="-1" aria-hidden="true" class="b-boat" onClick="{{trick}}" style="display: block; width: 150px; height: 150px; padding: 0; border: 0; background: none"><svg class="bob" width="150" height="150" viewBox="0 0 62 62" style="display: block; overflow: visible" fill="var(--sail)" stroke="var(--night)" stroke-width="1" stroke-linejoin="round"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)" style="opacity: {{captain}}; transition: opacity .5s"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="{{sails}}" style="transition: fill .8s"></path><path d="M4 45h54l-10 14H14z"></path></svg></button></div>
+<div class="e-tide e-pier" style="pointer-events: none; position: absolute; left: 56%; right: 0; bottom: calc(var(--tide) + 6px); height: 18px; border: 2px solid var(--night); border-right: 0; box-sizing: border-box; background: var(--sail)"></div>
+<div class="e-tide e-posts" style="pointer-events: none; position: absolute; left: 58%; right: 0; bottom: calc(var(--tide) - 52px); height: 58px; background: repeating-linear-gradient(90deg, var(--sail) 0 10px, transparent 10px 78px)"></div>
+<sc-for list="{{stars}}" as="k" hint-placeholder-count="0"><button type="button" tabindex="-1" aria-hidden="true" class="b-star" onClick="{{k.pick}}" style="position: absolute; left: {{k.x}}; top: {{k.y}}; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; display: grid; place-items: center; border: 0; background: none; animation-delay: {{k.delay}}"><svg width="{{k.size}}" height="{{k.size}}" viewBox="0 0 24 24" fill="var(--sail)"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"></path></svg></button></sc-for>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{fx.end}}" as="f" hint-placeholder-count="0"><div class="{{f.name}}" style="position: absolute; --wait: {{f.wait}}; left: {{f.x}}; top: {{f.y}}; width: 0; height: 0">
+<sc-if value="{{f.splash}}" hint-placeholder-val="{{ false }}"><svg class="fx-ring" width="120" height="30" viewBox="0 0 120 30" style="position: absolute; left: -60px; top: -15px" fill="none" stroke="var(--sail)" stroke-width="2.5"><ellipse cx="60" cy="15" rx="56" ry="11"></ellipse></svg><svg class="fx-drops" width="110" height="60" viewBox="0 0 110 60" style="position: absolute; left: -55px; top: -58px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.5"><path d="M55 4s6 8 6 12a6 6 0 0 1-12 0c0-4 6-12 6-12zM30 16s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM80 14s5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 5-10 5-10zM12 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8zM98 34s4 5 4 8a4 4 0 0 1-8 0c0-3 4-8 4-8z"></path></svg></sc-if>
+<sc-if value="{{f.fish}}" hint-placeholder-val="{{ false }}"><svg class="fx-fish" width="58" height="34" viewBox="0 0 48 28" style="position: absolute; left: -29px; top: -17px" fill="{{f.color}}" stroke="var(--night)" stroke-width="2" stroke-linejoin="round"><path d="M44 14C38 4 24 2 14 12L4 5v18l10-7c10 10 24 8 30-2z"></path><circle cx="35" cy="11.5" r="1.2" fill="var(--night)"></circle></svg></sc-if>
+<sc-if value="{{f.gull}}" hint-placeholder-val="{{ false }}"><svg class="fx-gull" width="62" height="62" viewBox="0 0 24 24" style="position: absolute; left: -31px; top: -31px" fill="var(--sail)" stroke="var(--night)" stroke-width="1.1" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z"></path></svg></sc-if>
+<sc-if value="{{f.star}}" hint-placeholder-val="{{ false }}"><svg class="fx-star" width="150" height="16" viewBox="0 0 150 16" style="position: absolute; left: -8px; top: -8px" fill="var(--sail)"><path d="M8 1.5a6.5 6.5 0 1 0 0 13L150 8z"></path></svg></sc-if>
+<sc-if value="{{f.bubbles}}" hint-placeholder-val="{{ false }}"><svg class="fx-bubbles" width="60" height="90" viewBox="0 0 60 90" style="position: absolute; left: -30px; top: -80px" fill="none" stroke="var(--sail)" stroke-width="2.2"><circle cx="30" cy="76" r="8"></circle><circle cx="14" cy="52" r="5"></circle><circle cx="42" cy="38" r="6.5"></circle><circle cx="24" cy="18" r="4"></circle></svg></sc-if>
+</div></sc-for></div>
+</div>
+<div class="m-row a-wide b-through e-day" aria-hidden="{{portOn2}}" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 124px 24px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px">
+<div style="flex: 1 1 480px; min-width: 0; max-width: 620px; padding: 20px 0 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<h2 style="font-size: clamp(40px, 5.4cqw, 68px); line-height: 1; font-weight: 900; letter-spacing: -.03em">{{x.endH}}</h2>
+<p style="max-width: 460px; font-size: 20px; line-height: 1.45; font-weight: 800">{{x.endP}}</p>
+<a target="_blank" rel="noopener" class="e-fund e-peek" href="{{fundUrl}}" style="position: relative; margin: 40px 0 4px; display: block; border-radius: 20px; color: var(--sail); font-size: clamp(20px, 5.400cqw, 26px); line-height: 1.1; font-weight: 900; text-decoration: none"><span style="position: absolute; right: 30px; bottom: calc(100% - 22px)"><svg aria-hidden="true" class="e-cow" width="72" height="72" viewBox="0 0 48 48" style="display: block; flex: none; overflow: visible" stroke="var(--night)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 15Q8 14 8 5q7 1 11 7zM34 15q6-1 6-10-7 1-11 7z" fill="var(--sail)"></path><path d="M12 17L2 15q0 9 10 10zM36 17l10-2q0 9-10 10z" fill="var(--hill)"></path><path d="M12 12h24v22q0 10-12 10T12 34z" fill="var(--sail)"></path><path d="M24 12h12v13q-10 0-12-13z" fill="var(--night)"></path><path d="M10 35q0-7 8-7h12q8 0 8 7t-8 9H18q-8-2-8-9z" fill="#F4B6B0"></path><path d="M19 35v2M29 35v2M18 21v2.500" stroke-width="3"></path><path d="M31 19.500v2.500" stroke="var(--sail)" stroke-width="3"></path></svg></span><span style="position: relative; display: block; padding: 16px 26px 17px; border-radius: 20px; background: var(--bar)">{{x.fund}}<span style="display: block; margin-top: 6px; font-size: 16px; font-weight: 800; color: var(--light)">{{x.fundSub}}</span></span></a>
+<p style="font-size: 16px; font-weight: 800">{{x.needs}}</p>
+</div>
+<div class="m-pic" style="flex: 0 1 290px; margin: 0 auto"><div style="border-radius: 42px; box-shadow: 0 7px 0 var(--shade)"><div class="m-tel"><dc-import name="Phone" hint-size="290px,611px" w="{{w290}}" lang="{{lang}}" inherit="{{yes}}" recs="{{recsAll}}" now="{{nowAll}}" still="{{yes}}" label="{{x.phoneEnd}}"></dc-import></div></div></div>
+</div>
+<sc-if value="{{port}}" hint-placeholder-val="{{ false }}"><div class="e-port">
+<div class="e-letter p-in" style="--r: 0deg; --d: .25s"><h2 style="font-size: clamp(42px, 5cqw, 60px); line-height: 1; font-weight: 900; letter-spacing: -.03em">{{x.port.title}}</h2><p>{{x.port.a}}</p><p>{{x.port.b}}</p><p>{{x.port.c0}}<a href="{{fundUrl}}" target="_blank" rel="noopener" style="text-decoration-thickness: 2px; text-underline-offset: 3px">{{x.port.cl}}</a>{{x.port.c1}}</p><sc-if value="{{x.port.d}}" hint-placeholder-val="{{ true }}"><p>{{x.port.d}}</p></sc-if><p style="font-size: 22px; font-weight: 900">{{x.port.sign}}</p></div>
+<div class="e-card" data-share="" onKeyDown="{{shareKey}}"><div class="p-in" style="--r: 2deg; --d: .4s; position: relative"><sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}"><div class="e-sheet pop" role="dialog" aria-label="{{x.port.share}}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h3 style="font-size: 26px; line-height: 1.1; font-weight: 900">{{x.port.share}}</h3><button onClick="{{shutShare}}" aria-label="{{x.port.shut}}" style="flex: none; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; border: 2px solid var(--edge); border-radius: 16px; background: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<sc-if value="{{noInsta}}" hint-placeholder-val="{{ true }}"><p style="padding: 14px 18px; border-radius: 20px; background: var(--cream); font-size: 16px; line-height: 1.45">{{x.port.post}} <span style="display: inline-block; max-width: 100%; overflow-wrap: anywhere">{{site}}</span></p></sc-if><sc-if value="{{insta}}" hint-placeholder-val="{{ false }}"><p role="status" style="padding: 14px 18px; border-radius: 20px; background: #F6C945; color: var(--night); font-size: 16px; line-height: 1.45">{{instaMsg}} <a href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener" style="white-space: nowrap; text-decoration-thickness: 2px; text-underline-offset: 3px">{{x.port.instaGo}}</a></p></sc-if>
+<div class="e-ways"><sc-for list="{{ways}}" as="w" hint-placeholder-count="4"><button onClick="{{w.go}}" style="min-width: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; background: none; font-size: 15px; line-height: 18px; font-weight: 800"><span style="width: 64px; height: 60px; box-sizing: border-box; display: grid; place-items: center; border: 1.5px solid var(--edge); border-radius: 21px; background: var(--cream); box-shadow: 0 4px 0 var(--shade)"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="{{w.a}}" fill="var(--icon)"></path><path d="{{w.b}}"></path></svg></span><span aria-live="polite">{{w.label}}</span></button></sc-for></div>
+</div></sc-if><svg data-postal="" role="img" aria-label="{{x.port.postAria}}" viewBox="0 0 600 400" style="display: block; width: 100%; height: auto" font-family="Nunito, sans-serif" font-weight="900"><rect x="1.500" y="1.500" width="597" height="397" rx="26" fill="#FAF3E7" stroke="#262E2D" stroke-width="3"></rect><rect x="16" y="16" width="568" height="368" rx="16" fill="var(--sky)"></rect>
+<circle cx="452" cy="270" r="74" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></circle><g transform="translate(118 190)" stroke-linejoin="round"><path d="M14.260 100L19 36h14l4.740 64z" fill="var(--sail)" stroke="var(--night)" stroke-width="2"></path><path d="M18.260 46h15.480l.810 11H17.450zM16.630 68h18.740l.810 11H15.820z" fill="var(--night)"></path><path d="M19 22h14v14H19zM14 36h24" fill="#FFF6D6" stroke="var(--night)" stroke-width="2"></path><path d="M13 22L26 3l13 19z" fill="var(--night)" stroke="var(--night)" stroke-width="2"></path></g><path transform="translate(16 198) scale(.880)" d="M0 104L96 40l80 64zM126 104l124-94 142 94z" fill="var(--hill)" stroke="var(--night)" stroke-width="2.270" stroke-linejoin="round"></path>
+<path d="M16 289h568v79a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16z" fill="var(--bar)"></path><path d="M404 300h96M424 310h56" stroke="var(--sail)" stroke-width="2.500" stroke-linecap="round"></path>
+<g transform="translate(286 212) scale(1.700)" fill="var(--sail)" stroke="var(--night)" stroke-width="1.200" stroke-linejoin="round"><path d="M33 5v-9l12 4.500L33 5" fill="var(--light)"></path><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="#F6C945"></path><path d="M4 45h54l-10 14H14z"></path></g>
+<g transform="translate(40 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" fill="var(--sail)"></path><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6L6 6M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4"></path></g></g><g transform="translate(84 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 16V3l8 13zM10.8 16V6.5L5 16zM2 17.5h20l-3.6 4.5H5.6z" fill="var(--sail)"></path></g></g><g transform="translate(128 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19v-5c4 0 5-8 11-8 4 0 6 3 6 5-2-1-5-1-5 2 0 3 3 4 8 4v2z" fill="var(--sail)"></path></g></g><g transform="translate(172 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c4-3 7-1 9 4 2-5 5-7 9-4-4 0-6 3-9 8-3-5-5-8-9-8z" fill="var(--sail)"></path></g></g><g transform="translate(216 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M4 9h7v2a3.5 3.5 0 0 1-7 0zM13 9h7v2a3.5 3.5 0 0 1-7 0z" fill="var(--sail)"></path></g></g><g transform="translate(260 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12C19 7 12 6 7 11L2 7.5v9L7 13c5 5 12 4 15-1z" fill="var(--sail)"></path><path d="M17 10.8h.01"></path></g></g><g transform="translate(304 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="var(--sail)"></path></g></g><g transform="translate(348 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21l1.5-11h5L16 21z" fill="var(--sail)"></path><path d="M9.5 10V7L12 4.5 14.500 7v3zM6 7L3 5.500M6 10H3M18 7l3-1.500M18 10h3"></path></g></g><g transform="translate(392 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c0-8 5-12 10-12 5.500 0 8.500 4 8.500 12z" fill="var(--sail)"></path><path d="M17.500 13h.01M13 4V2M13 4c-1-2-3-2-4-1M13 4c1-2 3-2 4-1M21 16q-3 1.500-5 0"></path></g></g><g transform="translate(436 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18v9H3zM3 11V9a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2z" fill="var(--sail)"></path><path d="M10.500 10h3v4h-3z"></path></g></g><g transform="translate(480 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" fill="var(--sail)"></path><path d="M15 3h5l-5 5h5"></path></g></g><g transform="translate(524 325)"><rect width="36" height="36" rx="11" fill="var(--main)" stroke="var(--night)" stroke-width="2"></rect><g transform="translate(6 6)" fill="none" stroke="var(--night)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2h5v4.5c0 1.5 2.5 2 2.5 5V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8.5c0-3 2.5-3.5 2.5-5z" fill="var(--sail)"></path><path d="M9.5 5h5M9.5 13h5v5h-5z"></path></g></g>
+<g transform="rotate(4 528 76)"><rect x="492" y="32" width="72" height="86" rx="6" fill="#FAF3E7" stroke="#262E2D" stroke-width="2" stroke-dasharray="5 3"></rect><g transform="translate(504 38) scale(.780)" stroke="#262E2D" stroke-width="2.200" stroke-linejoin="round" fill="#FAF3E7"><path d="M33 41V5l22 36zM28 41V14L11 41z" fill="#F6C945"></path><path d="M4 45h54l-10 14H14z"></path></g></g>
+<text x="40" y="68" font-size="33" fill="var(--ink)">{{x.port.post1}}</text><text x="40" y="106" font-size="33" fill="var(--ink)">{{x.port.post2}}</text><text x="40" y="134" font-size="16" fill="var(--ink)">{{today}}</text></svg><div class="e-ticket e-stub"><div style="flex: 1 1 auto; min-width: 0"><span style="display: block; font-size: 14px; line-height: 18px; font-weight: 800">{{x.port.codeU}}</span><strong class="e-code">{{code}}</strong></div><button type="button" onClick="{{copyCode}}" aria-live="polite">{{codeBt}}</button></div><div class="e-save"><button onClick="{{savePostal}}" style="min-height: 48px; padding: 0 20px; border: 2px solid var(--edge); border-radius: 17px; font-size: 16px; font-weight: 800; background: transparent">{{x.port.save}}</button><button class="slab" onClick="{{sharePostal}}" aria-expanded="{{shareOpen}}" style="min-height: 48px; padding: 0 20px; border: 2px solid var(--edge); border-radius: 17px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 10px; background: var(--cream); box-shadow: 0 4px 0 var(--edge)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg>{{x.port.share}}</button></div></div></div>
+<div class="e-band"><div class="e-buoys"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><div class="p-buoy" style="--lift: {{k.lift}}; animation-delay: {{k.wait}}"><button data-note="{{k.id}}" onClick="{{k.hit}}" aria-label="{{k.name}}" title="{{k.name}}" style="display: block; width: 100%; padding: 0; border: 0; background: none"><svg aria-hidden="true" viewBox="0 0 84 104" style="display: block; width: 100%; height: auto; overflow: visible" stroke="var(--night)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 64h64L62 86H22z" fill="var(--sail)"></path><rect x="13" y="4" width="58" height="58" rx="20" fill="var(--main)"></rect><g transform="translate(24 15) scale(1.500)" fill="none" stroke-width="1.700"><path d="{{k.a}}" fill="var(--sail)"></path><path d="{{k.b}}"></path></g><path d="M2 88q8-6 16 0t16 0 16 0 16 0 16 0" fill="none" stroke="var(--wave)" stroke-width="2.500"></path></svg></button></div></sc-for></div>
+<div class="e-tune"><h3 style="font-size: 20px; line-height: 1.25; font-weight: 900">{{x.port.band}}</h3><button onClick="{{replay}}" aria-disabled="{{noTune}}" style="flex: none; min-height: 44px; padding: 0 18px; border: 2px solid var(--wave); border-radius: 16px; background: transparent; color: var(--sail); font-size: 16px; font-weight: 800; opacity: {{tuneOn}}">{{x.port.again}}</button></div></div>
+</div></sc-if>
+<div class="b-bottle" style="position: absolute; z-index: 3; left: 25%; bottom: 78px">
+<sc-if value="{{letter}}" hint-placeholder-val="{{ false }}"><div class="pop" role="status" style="pointer-events: auto; position: absolute; left: 50%; bottom: 126px; width: 296px; margin-left: -148px; box-sizing: border-box; padding: 18px; border: 2px solid var(--night); border-radius: 26px; background: var(--sail); color: var(--night); box-shadow: 0 5px 0 var(--night)"><strong style="display: block; font-size: 20px; line-height: 1.2; font-weight: 900">{{letterH}}</strong><p style="margin-top: 4px; font-size: 16px; line-height: 1.35">{{letterP}}</p><div style="margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{finds}}" as="k" hint-placeholder-count="12"><button type="button" class="b-find {{k.show}}" onClick="{{k.tap}}" aria-label="{{k.name}}" style="position: relative; width: 100%; padding: 0; color: var(--night); cursor: default; height: 52px; box-sizing: border-box; display: grid; place-items: center; border: 2px {{k.line}} var(--night); border-radius: 17px; background: {{k.bg}}; font-size: 22px; font-weight: 900"><sc-if value="{{k.on}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--night)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.a}}" fill="var(--sail)"></path><path d="{{k.b}}"></path></svg></sc-if><sc-if value="{{k.off}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 900">?</b></sc-if><span class="b-tip" aria-hidden="true" style="position: absolute; z-index: 2; left: 50%; bottom: 58px; box-sizing: border-box; width: {{k.tipW}}; margin-left: {{k.tipX}}; --arrow: {{k.arrow}}; padding: 8px 12px; border-radius: 13px; text-align: center; text-wrap: balance; background: var(--night); color: var(--sail); font-size: 14px; line-height: 18px; font-weight: 800; white-space: {{k.tipWrap}}">{{k.name}}</span></button></sc-for></div><sc-if value="{{allFound}}" hint-placeholder-val="{{ false }}"><button type="button" class="e-last" onClick="{{flipPort}}" style="width: 100%; min-height: 50px; margin-top: 14px; padding: 6px 14px; border: 2px solid var(--night); border-radius: 17px; background: {{lastBg}}; color: var(--night); box-shadow: 0 4px 0 var(--night); font-size: 16px; line-height: 20px; font-weight: 900">{{lastLabel}}</button></sc-if></div></sc-if>
+<button type="button" class="b-glass" onClick="{{open}}" aria-label="{{bottleAria}}" aria-expanded="{{letter}}" style="position: relative; display: block; width: 96px; height: 118px; padding: 0; border: 0; background: none"><svg aria-hidden="true" width="96" height="118" viewBox="0 0 96 118" style="display: block; overflow: visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="b-float"><g transform="rotate(16 48 64)"><path d="M41 12h14v12H41z" fill="#E0A766" stroke="var(--night)" stroke-width="2.5"></path><path d="M45 16v4M50 15v5" stroke="var(--night)" stroke-width="1.6"></path>
+<path d="M40 24h16v14c0 8 14 10 14 26v38a9 9 0 0 1-9 9H35a9 9 0 0 1-9-9V64c0-16 14-18 14-26z" fill="var(--light)" stroke="var(--night)" stroke-width="2.5"></path><path d="M37 22h22v6H37z" fill="var(--sail)" stroke="var(--night)" stroke-width="2.5"></path>
+<path d="M36 60h20q5 0 5 5t-5 5v26H38q-5 0-5-5t5-5V70" fill="var(--sail)"></path><path d="M38 62h19v32H38z" fill="var(--sail)" stroke="var(--night)" stroke-width="2.2"></path><path d="M36 58h23a4 4 0 0 1 0 8H36a4 4 0 0 1 0-8zM36 90h23a4 4 0 0 1 0 8H36a4 4 0 0 1 0-8z" fill="var(--sail)" stroke="var(--night)" stroke-width="2.2"></path>
+<path d="M47.5 86s-7-4.2-7-8.3a3.7 3.7 0 0 1 7-1.7 3.7 3.7 0 0 1 7 1.7c0 4.1-7 8.3-7 8.3z" fill="#E5484D" stroke="var(--night)" stroke-width="1.8"></path><path d="M31 66v26M34 54q3-6 7-9" stroke="#FFFFFF" stroke-width="3"></path></g></g>
+<path d="M4 96q11-7 22 0t22 0 22 0 22 0v22H4z" fill="var(--bar)"></path><path d="M4 96q11-7 22 0t22 0 22 0 22 0" stroke="var(--sail)" stroke-width="2.5"></path><path d="M20 107q6-4 12 0t12 0M56 109q6-4 12 0t12 0" stroke="var(--wave)" stroke-width="2.2"></path>
+<g class="b-shine" fill="{{shine}}"><path d="M84 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"></path><path d="M14 44l1.5 4.5L20 50l-4.5 1.5L14 56l-1.5-4.5L8 50l4.5-1.5z"></path></g></svg></button>
+</div>
+<footer class="a-wide b-through" style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; padding: 32px 24px 28px; color: var(--sail); font-size: 16px; font-weight: 800; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px"><span>Habit River</span><a href="{{privacyUrl}}" style="display: flex; align-items: center; min-height: 44px">{{x.privacy}}</a></footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["pt","en","es"],"default":"pt","section":"Página"},"accent":{"editor":"enum","options":["green","teal","blue","lilac","pink","coral","orange","yellow"],"default":"green","section":"Página"},"theme":{"editor":"enum","options":["light","dark","system"],"default":"light","section":"Página"},"$preview":{"width":1280,"height":7898}}'>
+const R = window.RIVER;
+const X = {
+  pt: {
+    seo: { title: 'Habit River: hábitos na tela inicial do Android', desc: 'App de hábitos que vira a tela inicial do seu Android. Registre com um toque, receba avisos no horário, veja o histórico e organize tarefas.', share: 'Habit River: seus hábitos na tela inicial do celular', shareDesc: 'Um barquinho que avança a cada hábito registrado. Dizem que o site esconde 12 segredos.', alt: 'Habit River, com o barquinho, as montanhas e o app no celular' },
+    port: {"instaA": "Texto copiado! Abra uma conversa e cole.", "instaB": "Copie o texto e cole na conversa.", "instaGo": "Abrir mensagens", "codeU": "Para ativar o barco no app", "codeL": "Código do barco dourado", "codeT": "Guarde para ativar no app quando ele sair. Se perder, é só voltar aqui.", "codeC": "Copiar", "codeOk": "Copiado", "title": "Porto secreto", "a": "Opa! Boas vindas ao porto secreto. Eu me diverti muito fazendo esses segredos e espero que você tenha se divertido encontrando eles :).", "b": "Como prêmio, aqui um barquinho dourado para você >:D.", "sign": "Feito por Vic", "save": "Baixar imagem", "share": "Compartilhar", "post": "Agora eu tenho um barco dourado. Não posso explicar como.", "shut": "Fechar", "copyS": "Copiar texto", "saveS": "Baixar imagem", "copied": "Copiado", "band": "Orquestra do rio: toque nas boias", "again": "Ouvir o que toquei", "post1": "Encontrei todos os", "post2": "segredos do Habit River", "postAria": "Cartão-postal: Encontrei todos os segredos do Habit River", "almost": "Quase lá!", "again2": "Ir ao porto secreto", "left": "Só falta o último segredo.", "enter": "Desbloquear o último segredo", "leave": "Voltar à chegada", "d": "Dito isso, valeu por navegar até aqui, espero que você goste do app quando ele sair \u003c3.", "c0": "O app ainda está com a ", "c1": " aberta para que eu possa publicar ele na play store. Se você gostou da ideia do app, participe e/ou compartilhe! Toda ajuda é bem vinda :P.", "cl": "vaquinha"},
+    prizes: ["Noite e dia", "Manobra radical", "Peixe à vista", "Voo das gaivotas", "Sol estiloso", "Cardume em fuga", "Faça um pedido", "Você sabia qual som um farol faz?", "Ilha? Que ilha?", "Tesouro naufragado", "Só mais cinco minutos", "Mensagem na garrafa"],
+    hints: ["Nem todo dia espera o relógio para acabar.", "Marinheiro que se preza gosta de se exibir.", "Na superfície, por onde o barco passa, tem alguém de escamas querendo dizer oi.", "Os picos parecem vazios, mas tem gente dormindo atrás deles.", "Um dos sóis é mais vaidoso que os outros. Ele assiste você marcar seus hábitos.", "No fundo, onde os apps moram, há uma turma que se assusta fácil.", "Só aparece para quem espera anoitecer.", "Avisa os barcos desde sempre, mas só fala se você pedir.", "Nem toda ilha é feita de terra.", "Um navio afundou perto dos apps. A carga ainda está lá.", "À noite, um dos sóis ronca. Seria falta de educação cutucar."],
+    bottle: ["Abrir a garrafa", "Você achou a garrafa!", "{0} de {1} surpresas encontradas. Cada “?” guarda uma pista.", "Rio sem segredos", "Você encontrou todas as {1} surpresas, comandante."],
+    nav: 'Seções da página', langs: 'Idioma', themeAria: 'Trocar entre tema claro e escuro',
+    stops: 'Início|Apps|Teste|Registro|Rotina|Avisos|Histórico|Tarefas|Chegada',
+    h1: 'Cada registro leva o barco adiante', lead: 'Habit River coloca os hábitos do dia na tela inicial do seu Android. Você olha, toca e segue.', cta: 'Marcar um hábito agora',
+    tryH: 'Marque um hábito e veja o barco andar', tryP: 'Um toque na caixa registra. Um toque no nome abre as outras opções. Falha e pulado também contam como registro, então o barco nunca fica parado por um dia ruim.', again: 'Recomeçar o dia',
+    logH: 'Cada hábito se registra do jeito que ele é', l1h: 'Sim ou não', l1p: 'Meditou? Toque na caixa. O caso mais comum não abre outra tela.', l2h: 'Contagem', l2p: '8 de 20 páginas, por enquanto. Toque no + até a meta: o hábito se marca sozinho.', l3h: 'Itens', l3p: 'Aquecer, supino, remada, alongar. O último item marcado conclui o hábito.',
+    planH: 'Para começar, para largar, no ritmo que você tiver', build: 'Ler, meditar, estudar: sucesso é ter feito.', quit: 'Celular na cama, por exemplo: sucesso é não ter feito.',
+    timed: 'Segue o relógio. Passou da hora, aparece como atrasado e ainda dá para registrar.', free: 'Segue a ordem de prioridade que você escolheu. Nunca atrasa.', to: ' a ', and: ' e ', habit: 'Correr', phone: 'Celular na cama',
+    bellH: 'Na hora certa, o rio chama', bellP: 'Ligue as notificações e o app avisa no horário de cada hábito que ainda não tem registro. Registrou antes? O aviso não vem.', soundT: 'Toque para ouvir', ownSound: 'Prefere outro? Use um som do seu celular, de até 3 segundos.',
+    histH: 'Um dia perdido não afunda o barco', histP: 'O histórico mostra o mês inteiro, sem vermelho e sem alarme. Esqueceu de marcar? Toque em um dia do calendário e corrija.',
+    marks: [['Feito.', 'Com a data e a hora em que você marcou.'], ['Falha.', 'Se leu 8 de 20 páginas, as 8 ficam guardadas.'], ['Pulado.', 'Para quando houve um motivo. Não conta contra você.'], ['Pausa.', 'Viajou? O intervalo não conta nas estatísticas.']],
+    taskH: 'O que é de uma vez só fica na aba ao lado', taskP: 'Devolver um livro, renovar a carteirinha: tarefas têm lista própria, e o barco continua contando só os hábitos do dia.', subH: 'Cabe em partes', subP: 'Divida em subtarefas. Ao marcar a última, a tarefa se conclui sozinha.', dueH: 'Passou do prazo?', dueP: 'Conclua, reagende ou apague ali mesmo.',
+    appsH: 'Os apps esperam um deslize', appsP: 'O Habit River é a tela inicial do seu celular. Quatro apps ficam fixos embaixo, e os outros sobem com um deslize.', tools: ['Busca', 'Apps ocultos', 'Links de sites', 'Ícones à escolha'], bakH: 'Trocou de celular?', bakP: 'Se quiser, entre com sua conta Google e o Habit River guarda uma cópia dos seus dados no seu Google Drive. Ele usa a conta só para isso e não vê seus outros arquivos.', bakA: 'Veja como cuidamos dos dados',
+    endH: 'Amanhã cedo, o barco sai de novo', endP: 'Sua contribuição ajuda a publicar o Habit River e a levar o app a mais pessoas.', fund: 'Participar da vaquinha', fundSub: 'Em breve na Play Store', needs: 'Para Android 10 ou mais novo, em português, inglês e espanhol.', privacy: 'Política de privacidade',
+    phoneHome: 'Tela inicial do Habit River, para experimentar', phoneForm: 'Tela Novo hábito com as opções escolhidas ao lado', phoneHist: 'Histórico de dezembro de 2026, para experimentar', phoneTask: 'Aba Tarefas, para experimentar', phoneApps: 'Lista de apps com busca e ícones no estilo do Habit River', phoneEnd: 'Dia concluído: barco no fim do trajeto e a mensagem Tudo registrado hoje',
+    colors: 'Cor do app', theme: 'Tema', open: 'Abrir a lista de apps', shut: 'Fechar a lista de apps', minus: 'Menos uma vez', plus: 'Mais uma vez', repeat: 'Repete em', n1: '1 vez {0}', nN: '{0} vezes {1}', per: ['', 'por semana', 'por mês', 'por ano'], anyDay: 'em qualquer dia', anyMonth: 'em qualquer mês', monthsFixed: 'Meses fixos', monthsAny: 'Qualquer mês', sets: ['Segunda a sexta', 'Fim de semana', 'Todos'], qty: '{0} vezes', day1: 'Dia {0}', dayN: 'Dias {0}', but: 'Todos, menos {0}', months: 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'
+  },
+  en: {
+    seo: { title: 'Habit River: a habit tracker on your Android home screen', desc: 'A habit tracker that becomes your Android home screen. Log habits with a tap, get reminders on time, see your history and keep track of tasks.', share: 'Habit River: your habits on your phone’s home screen', shareDesc: 'A little boat that moves forward with every habit you log. They say the site hides 12 secrets.', alt: 'Habit River, with the little boat, the mountains and the app on a phone' },
+    port: {"instaA": "Text copied! Open a chat and paste it.", "instaB": "Copy the text and paste it in the chat.", "instaGo": "Open messages", "codeU": "To unlock the boat in the app", "codeL": "Golden boat code", "codeT": "Keep it to unlock the boat when the app comes out. If you lose it, just come back here.", "codeC": "Copy", "codeOk": "Copied", "title": "Secret harbor", "a": "Hey! Welcome to the secret harbor. I had a lot of fun making these secrets, and I hope you had fun finding them :).", "b": "As a prize, here is a little golden boat for you >:D.", "sign": "Made by Vic", "save": "Download image", "share": "Share", "post": "I have a golden boat now. I can’t explain how.", "shut": "Close", "copyS": "Copy text", "saveS": "Download image", "copied": "Copied", "band": "River orchestra: tap the buoys", "again": "Hear what I played", "post1": "I found every secret", "post2": "in Habit River", "postAria": "Postcard: I found every secret in Habit River", "almost": "Almost there!", "again2": "Go to the secret harbor", "left": "Only the last secret remains.", "enter": "Unlock the last secret", "leave": "Back to arrival", "d": "That said, thank you for sailing this far. I hope you like the app when it comes out \u003c3.", "c0": "The app still has its ", "c1": " open so I can publish it on the Play Store. If you like the idea of the app, chip in and/or share it! Any help is welcome :P.", "cl": "crowdfunding"},
+    prizes: ["Night and day", "Stunt sailor", "Fish ahoy", "Gulls take off", "Cool sun", "Fishy getaway", "Make a wish", "Did you know what sound a lighthouse makes?", "Island? What island?", "Sunken treasure", "Five more minutes", "Message in a bottle"],
+    hints: ["Not every day waits for the clock to end.", "A proper sailor loves to show off.", "At the surface, where the boat goes by, someone with scales wants to say hi.", "The peaks look empty, but someone is asleep behind them.", "One of the suns is vainer than the others. It watches you check off your habits.", "Down deep, where the apps live, there’s a crowd that scares easily.", "Only shows up for those who wait for nightfall.", "It has always warned the boats, but it only speaks if you ask.", "Not every island is made of land.", "A ship went down near the apps. Its cargo is still there.", "At night, one of the suns snores. Poking it would be rude."],
+    bottle: ["Open the bottle", "You found the bottle!", "{0} of {1} surprises found. Each “?” holds a clue.", "No secrets left", "You found all {1} surprises, captain."],
+    nav: 'Page sections', langs: 'Language', themeAria: 'Switch between light and dark theme',
+    stops: 'Start|Apps|Try it|Tracking|Routine|Alerts|History|Tasks|Arrival',
+    h1: 'Every log moves the boat forward', lead: 'Habit River puts today’s habits on your Android home screen. You look, tap and get on with it.', cta: 'Log a habit now',
+    tryH: 'Log a habit and watch the boat move', tryP: 'Tap the box to log. Tap the name for the other options. Failed and skipped count as logged too, so a bad day never leaves the boat stuck.', again: 'Start the day over',
+    logH: 'Each habit is logged the way it works', l1h: 'Yes or no', l1p: 'Did you meditate? Tap the box. The most common case never opens another screen.', l2h: 'Count', l2p: '8 of 20 pages so far. Tap + until you hit the goal, and the habit checks itself.', l3h: 'Items', l3p: 'Warm up, bench press, rowing, stretch. Checking the last item completes the habit.',
+    planH: 'To build or to quit, at whatever pace you have', build: 'Read, meditate, study: success is doing it.', quit: 'Phone in bed, for example: success is not doing it.',
+    timed: 'Follows the clock. Past its time it shows as late, and you can still log it.', free: 'Follows the priority you set. Never late.', to: ' to ', and: ' and ', habit: 'Run', phone: 'Phone in bed',
+    bellH: 'When it’s time, the river calls', bellP: 'Turn on notifications and the app reminds you at the time of each habit you haven’t logged. Logged it early? No reminder.', soundT: 'Tap to listen', ownSound: 'Prefer another? Use a sound from your phone, up to 3 seconds long.',
+    histH: 'One lost day won’t sink the boat', histP: 'History shows the whole month, with no red and no alarms. Forgot to log? Tap a day on the calendar and fix it.',
+    marks: [['Done.', 'With the date and time you logged it.'], ['Failed.', 'If you read 8 of 20 pages, the 8 are kept.'], ['Skipped.', 'For when there was a reason. It doesn’t count against you.'], ['Pause.', 'Away on a trip? Those days stay out of your stats.']],
+    taskH: 'One-off things live in the next tab', taskP: 'Return a book, renew a card: tasks have their own list, and the boat keeps counting only the day’s habits.', subH: 'Break it into parts', subP: 'Split a task into subtasks. Check the last one and the task completes itself.', dueH: 'Past due?', dueP: 'Complete it, reschedule it or delete it right there.',
+    appsH: 'Your apps are one swipe away', appsP: 'Habit River is your phone’s home screen. Four apps stay pinned at the bottom, and a swipe brings up the rest.', tools: ['Search', 'Hidden apps', 'Website links', 'Icons you pick'], bakH: 'New phone?', bakP: 'If you like, sign in with your Google account and Habit River keeps a copy of your data in your own Google Drive. It uses the account only for that and can’t see your other files.', bakA: 'See how we handle your data',
+    endH: 'Tomorrow, the boat sets out again', endP: 'Your contribution helps publish Habit River and bring the app to more people.', fund: 'Join the crowdfunding', fundSub: 'Coming soon to the Play Store', needs: 'For Android 10 or newer, in English, Portuguese and Spanish.', privacy: 'Privacy policy',
+    phoneHome: 'Habit River home screen, try it', phoneForm: 'New habit screen with the options chosen beside it', phoneHist: 'History for December 2026, try it', phoneTask: 'Tasks tab, try it', phoneApps: 'App list with search and icons in the Habit River style', phoneEnd: 'Day complete: the boat at the end of its course and the message All logged today',
+    colors: 'App color', theme: 'Theme', open: 'Open the app list', shut: 'Close the app list', minus: 'One time less', plus: 'One time more', repeat: 'Repeats on', n1: '1 time {0}', nN: '{0} times {1}', per: ['', 'a week', 'a month', 'a year'], anyDay: 'on any day', anyMonth: 'in any month', monthsFixed: 'Set months', monthsAny: 'Any month', sets: ['Weekdays', 'Weekend', 'All'], qty: '{0} times', day1: 'Day {0}', dayN: 'Days {0}', but: 'All but {0}', months: 'January February March April May June July August September October November December'
+  },
+  es: {
+    seo: { title: 'Habit River: hábitos en la pantalla de inicio de Android', desc: 'App de hábitos que se vuelve la pantalla de inicio de tu Android. Registra con un toque, recibe avisos a la hora, mira tu historial y organiza tareas.', share: 'Habit River: tus hábitos en la pantalla de inicio del teléfono', shareDesc: 'Un barquito que avanza con cada hábito registrado. Dicen que el sitio esconde 12 secretos.', alt: 'Habit River, con el barquito, las montañas y la app en el teléfono' },
+    port: {"instaA": "¡Texto copiado! Abre un chat y pégalo.", "instaB": "Copia el texto y pégalo en el chat.", "instaGo": "Abrir mensajes", "codeU": "Para activar el barco en la app", "codeL": "Código del barco dorado", "codeT": "Guárdalo para activarlo en la app cuando salga. Si lo pierdes, vuelve aquí.", "codeC": "Copiar", "codeOk": "Copiado", "title": "Puerto secreto", "a": "¡Hola! Te doy la bienvenida al puerto secreto. Me divertí mucho haciendo estos secretos y espero que te hayas divertido encontrándolos :).", "b": "Como premio, aquí tienes un barquito dorado >:D.", "sign": "Hecho por Vic", "save": "Descargar imagen", "share": "Compartir", "post": "Ahora tengo un barco dorado. No puedo explicar cómo.", "shut": "Cerrar", "copyS": "Copiar texto", "saveS": "Descargar imagen", "copied": "Copiado", "band": "Orquesta del río: toca las boyas", "again": "Oír lo que toqué", "post1": "Encontré todos los", "post2": "secretos de Habit River", "postAria": "Postal: Encontré todos los secretos de Habit River", "almost": "¡Ya casi!", "again2": "Ir al puerto secreto", "left": "Solo falta el último secreto.", "enter": "Desbloquear el último secreto", "leave": "Volver a la llegada", "d": "Dicho esto, gracias por navegar hasta aquí. Espero que te guste la app cuando salga \u003c3.", "c0": "La ", "c1": " de la app sigue abierta para que pueda publicarla en la Play Store. Si te gustó la idea de la app, ¡participa y/o comparte! Toda ayuda es bienvenida :P.", "cl": "colecta"},
+    prizes: ["Noche y día", "Maniobra radical", "Pez a la vista", "Vuelo de gaviotas", "Sol con estilo", "Cardumen en fuga", "Pide un deseo", "¿Sabías qué sonido hace un faro?", "¿Isla? ¿Qué isla?", "Tesoro hundido", "Cinco minutitos más", "Mensaje en la botella"],
+    hints: ["No todos los días esperan al reloj para terminar.", "A todo buen marinero le gusta lucirse.", "En la superficie, por donde pasa el barco, hay alguien con escamas que quiere saludar.", "Los picos parecen vacíos, pero hay alguien durmiendo detrás.", "Uno de los soles es más vanidoso que los demás. Te mira marcar tus hábitos.", "En el fondo, donde viven las apps, hay un grupo que se asusta fácil.", "Solo aparece para quien espera el anochecer.", "Avisa a los barcos desde siempre, pero solo habla si se lo pides.", "No todas las islas son de tierra.", "Un barco se hundió cerca de las apps. Su carga sigue ahí.", "De noche, uno de los soles ronca. Sería de mala educación tocarlo."],
+    bottle: ["Abrir la botella", "¡Encontraste la botella!", "{0} de {1} sorpresas encontradas. Cada “?” guarda una pista.", "Un río sin secretos", "Encontraste las {1} sorpresas, capitán."],
+    nav: 'Secciones de la página', langs: 'Idioma', themeAria: 'Cambiar entre tema claro y oscuro',
+    stops: 'Inicio|Apps|Prueba|Registro|Rutina|Avisos|Historial|Tareas|Llegada',
+    h1: 'Cada registro lleva el barco adelante', lead: 'Habit River pone los hábitos del día en la pantalla de inicio de tu Android. Miras, tocas y sigues.', cta: 'Marcar un hábito ahora',
+    tryH: 'Marca un hábito y mira avanzar el barco', tryP: 'Un toque en la casilla registra. Un toque en el nombre abre las demás opciones. Fallo y omitido también cuentan como registro, así que un mal día nunca deja el barco parado.', again: 'Empezar el día de nuevo',
+    logH: 'Cada hábito se registra a su manera', l1h: 'Sí o no', l1p: '¿Meditaste? Toca la casilla. El caso más común no abre otra pantalla.', l2h: 'Conteo', l2p: '8 de 20 páginas, por ahora. Toca + hasta la meta: el hábito se marca solo.', l3h: 'Ítems', l3p: 'Calentar, press banca, remo, estirar. El último ítem marcado completa el hábito.',
+    planH: 'Para empezar o para dejar, al ritmo que tengas', build: 'Leer, meditar, estudiar: el éxito es haberlo hecho.', quit: 'El móvil en la cama, por ejemplo: el éxito es no haberlo hecho.',
+    timed: 'Sigue el reloj. Si pasa la hora, aparece con retraso y aún se puede registrar.', free: 'Sigue la prioridad que elegiste. Nunca se retrasa.', to: ' a ', and: ' y ', habit: 'Correr', phone: 'Móvil en la cama',
+    bellH: 'A la hora justa, el río llama', bellP: 'Activa las notificaciones y la app avisa a la hora de cada hábito que aún no tiene registro. ¿Lo registraste antes? El aviso no llega.', soundT: 'Toca para escuchar', ownSound: '¿Prefieres otro? Usa un sonido de tu teléfono, de hasta 3 segundos.',
+    histH: 'Un día perdido no hunde el barco', histP: 'El historial muestra el mes entero, sin rojo y sin alarmas. ¿Olvidaste marcar? Toca un día del calendario y corrígelo.',
+    marks: [['Hecho.', 'Con la fecha y la hora en que lo marcaste.'], ['Fallo.', 'Si leíste 8 de 20 páginas, las 8 quedan guardadas.'], ['Omitido.', 'Para cuando hubo un motivo. No cuenta en tu contra.'], ['Pausa.', '¿De viaje? Ese intervalo no cuenta en las estadísticas.']],
+    taskH: 'Lo que se hace una sola vez va en la pestaña de al lado', taskP: 'Devolver un libro, renovar el carné: las tareas tienen su propia lista, y el barco sigue contando solo los hábitos del día.', subH: 'Cabe en partes', subP: 'Divide en subtareas. Al marcar la última, la tarea se completa sola.', dueH: '¿Pasó la fecha?', dueP: 'Complétala, posponla o bórrala ahí mismo.',
+    appsH: 'Tus apps, a un deslizamiento', appsP: 'Habit River es la pantalla de inicio de tu teléfono. Cuatro apps quedan fijas abajo, y las demás suben al deslizar.', tools: ['Búsqueda', 'Apps ocultas', 'Enlaces a sitios', 'Iconos a elección'], bakH: '¿Cambiaste de teléfono?', bakP: 'Si quieres, inicia sesión con tu cuenta de Google y Habit River guarda una copia de tus datos en tu Google Drive. Usa la cuenta solo para eso y no ve tus otros archivos.', bakA: 'Mira cómo cuidamos los datos',
+    endH: 'Mañana, el barco sale otra vez', endP: 'Tu contribución ayuda a publicar Habit River y a llevar la app a más personas.', fund: 'Participar en la colecta', fundSub: 'Muy pronto en la Play Store', needs: 'Para Android 10 o más nuevo, en español, portugués e inglés.', privacy: 'Política de privacidad',
+    phoneHome: 'Pantalla de inicio de Habit River, para probar', phoneForm: 'Pantalla Nuevo hábito con las opciones elegidas al lado', phoneHist: 'Historial de diciembre de 2026, para probar', phoneTask: 'Pestaña Tareas, para probar', phoneApps: 'Lista de apps con búsqueda e iconos al estilo de Habit River', phoneEnd: 'Día completo: el barco al final del trayecto y el mensaje Todo registrado hoy',
+    colors: 'Color de la app', theme: 'Tema', open: 'Abrir la lista de apps', shut: 'Cerrar la lista de apps', minus: 'Una vez menos', plus: 'Una vez más', repeat: 'Se repite', n1: '1 vez {0}', nN: '{0} veces {1}', per: ['', 'por semana', 'por mes', 'por año'], anyDay: 'en cualquier día', anyMonth: 'en cualquier mes', monthsFixed: 'Meses fijos', monthsAny: 'Cualquier mes', sets: ['Lunes a viernes', 'Fin de semana', 'Todos'], qty: '{0} veces', day1: 'Día {0}', dayN: 'Días {0}', but: 'Todos menos {0}', months: 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'
+  }
+};
+const IDS = ['inicio', 'apps', 'experimente', 'registro', 'rotina', 'avisos', 'historico', 'tarefas', 'chegada'];
+const TRY = ['meditar', 'agua', 'creatina', 'ingles', 'familia', 'celular'];
+// No teste da página, inglês e família entram como sim ou não.
+const TRY_AS = { ingles: { h: [810], n: R.HABITS.ingles.n }, familia: { h: [1140], n: R.HABITS.familia.n } };
+const done = (at) => ({ s: 'ok', at });
+const FIX = {
+  castYes: ['meditar', 'agua', 'creatina', 'fio'], recsYes: {}, nowYes: 420,
+  castItems: ['agua', 'academia', 'celular', 'ler'], recsItems: { agua: done(454), academia: { marks: [true, true, false, false] } }, nowItems: 1080,
+  nowAll: 1370, recsAll: Object.fromEntries(R.CAST.map((id) => [id, { s: 'ok', at: R.HABITS[id].h ? R.HABITS[id].h[0] + 4 : 1260, n: { ler: 20, ingles: 30, cafe: 1 }[id] }]))
+};
+// Bandeiras em 30 x 21: até quatro camadas, da de trás para a da frente.
+const FLAGS = {
+  pt: { d0: 'M0 0h30v21H0z', c0: '#009739', d1: 'M15 2.2L27.4 10.5 15 18.8 2.6 10.5z', c1: '#FEDD00', d2: 'M15 5.9a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2z', c2: '#012169', d3: 'M10.5 9.5q5-1.1 9 2.4l-.4 1.1q-3.9-3.4-8.7-2.3z', c3: '#FFFFFF' },
+  en: { d0: 'M0 0h30v21H0z', c0: '#FFFFFF', d1: 'M0 0h30v1.62H0zM0 3.23h30v1.62H0zM0 6.46h30v1.62H0zM0 9.69h30v1.62H0zM0 12.92h30v1.62H0zM0 16.15h30v1.62H0zM0 19.38h30v1.62H0z', c1: '#B31942', d2: 'M0 0h13.5v11.3H0z', c2: '#0A3161', d3: 'M1.5 1.4h1.1v1.1h-1.1zM3.9 1.4h1.1v1.1h-1.1zM6.3 1.4h1.1v1.1h-1.1zM8.7 1.4h1.1v1.1h-1.1zM11.1 1.4h1.1v1.1h-1.1zM2.7 3.5h1.1v1.1h-1.1zM5.1 3.5h1.1v1.1h-1.1zM7.5 3.5h1.1v1.1h-1.1zM9.9 3.5h1.1v1.1h-1.1zM1.5 5.6h1.1v1.1h-1.1zM3.9 5.6h1.1v1.1h-1.1zM6.3 5.6h1.1v1.1h-1.1zM8.7 5.6h1.1v1.1h-1.1zM11.1 5.6h1.1v1.1h-1.1zM2.7 7.7h1.1v1.1h-1.1zM5.1 7.7h1.1v1.1h-1.1zM7.5 7.7h1.1v1.1h-1.1zM9.9 7.7h1.1v1.1h-1.1z', c3: '#FFFFFF' },
+  es: { d0: 'M0 0h30v21H0z', c0: '#AA151B', d1: 'M0 5.250h30v10.5H0z', c1: '#F1BF00', d2: 'M7 7.5h5v4.2a2.5 2.5 0 0 1-5 0z', c2: '#AA151B', d3: 'M8.2 8.7h2.6v1.2H8.2z', c3: '#F1BF00' }
+};
+const SUN = 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6L6 6M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4', MOON = 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z';
+// Estrelas do céu à noite: x e y em %, tamanho. Longe dos textos.
+const STARS = [[57, 14, 20], [64, 20, 13], [51, 20, 12], [60, 30, 16], [54, 41, 12], [65, 40, 11], [96, 18, 17], [94, 38, 12], [3, 54, 12], [47, 58, 14]];
+// Cardume: altura, largura, tempo da travessia e ponto de partida.
+const SCHOOL = [['4%', 46, '34s', '-9s'], ['88%', 58, '27s', '-16s'], ['91%', 34, '38s', '-26s']];
+const FINDS = [['sun', 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z', 'M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6L6 6M18 18l1.4 1.4M4.6 19.4L6 18M18 6l1.4-1.4'], ['boat', 'M12.8 16V3l8 13zM10.8 16V6.5L5 16zM2 17.5h20l-3.6 4.5H5.6z'], ['sea', ...R.I.wave], ['gull', ...R.I.gull], ['shades', 'M3 9h18M4 9h7v2a3.5 3.5 0 0 1-7 0zM13 9h7v2a3.5 3.5 0 0 1-7 0z'], ['fish', 'M22 12C19 7 12 6 7 11L2 7.5v9L7 13c5 5 12 4 15-1z', 'M17 10.8h.01'], ['star', 'M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z'], ['light', 'M8 21l1.5-11h5L16 21z', 'M9.5 10V7L12 4.5 14.500 7v3zM6 7L3 5.500M6 10H3M18 7l3-1.500M18 10h3'], ['whale', 'M3 19c0-8 5-12 10-12 5.500 0 8.500 4 8.500 12z', 'M17.500 13h.01M13 4V2M13 4c-1-2-3-2-4-1M13 4c1-2 3-2 4-1M21 16q-3 1.500-5 0'], ['chest', 'M3 11h18v9H3zM3 11V9a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2z', 'M10.500 10h3v4h-3z'], ['nap', 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z', 'M15 3h5l-5 5h5'], ['bottle', 'M9.5 2h5v4.5c0 1.5 2.5 2 2.5 5V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8.5c0-3 2.5-3.5 2.5-5z', 'M9.5 5h5M9.5 13h5v5h-5z']];
+// No celular em pé, só nas sobras ao lado dos botões e do aparelho.
+const STARS_NARROW = [[88, 27, 20], [79, 29.5, 13], [4, 49, 14], [96, 52, 15], [3, 63, 13], [97, 68, 14]];
+const clamp = (v) => Math.max(0, Math.min(1, v));
+
+// Toque dos segredos sem som próprio: dois dedos batendo no convés, gerado na hora, na altura do sino do app.
+let audio, last;
+const env = (c, out, at, peak, rise, fall) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(peak, at + rise); g.gain.exponentialRampToValueAtTime(.0001, at + rise + fall); g.connect(out); return g; };
+const tone = (c, out, at, hz, to, slide, peak, rise, fall, type) => { const o = c.createOscillator(); o.type = type || 'sine'; o.frequency.setValueAtTime(hz, at); if (to) o.frequency.exponentialRampToValueAtTime(to, at + slide); o.connect(env(c, out, at, peak, rise, fall)); o.start(at); o.stop(at + rise + fall + .03); };
+const noise = (c, out, at, type, hz, to, q, peak, rise, fall) => {
+  const n = Math.ceil(c.sampleRate * (rise + fall + .05)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); let seed = 7;
+  for (let i = 0; i < n; i++) { seed = (seed * 16807) % 2147483647; d[i] = seed / 1073741823.5 - 1; }
+  const s = c.createBufferSource(), f = c.createBiquadFilter(); s.buffer = b; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(hz, at); if (to) f.frequency.exponentialRampToValueAtTime(to, at + rise + fall);
+  s.connect(f); f.connect(env(c, out, at, peak, rise, fall)); s.start(at);
+};
+const wood = (c, at, out) => [[0, 1, 1], [.095, 1.22, .75]].forEach(([w, k, v]) => { tone(c, out, at + w, 330 * k, 250 * k, .05, v, .003, .11, 'sine'); tone(c, out, at + w, 870 * k, 700 * k, .03, v * .35, .002, .05, 'triangle'); noise(c, out, at + w, 'bandpass', 1500, 0, 1.2, v * .5, .001, .025); });
+// Estrela: notas de vidro, agudas e curtas, fora de ritmo. Mais baixa, porque o ouvido percebe os agudos mais fortes.
+const spark = (c, at, out) => [[2093, 0, .7], [3136, .045, .5], [2637, .11, .6], [4186, .15, .35], [3520, .235, .3]].forEach(([hz, w, v]) => { tone(c, out, at + w, hz, 0, 0, v, .002, .16); tone(c, out, at + w, hz * 2.76, 0, 0, v * .12, .001, .04); });
+// Farol: buzina de nevoeiro, no jeito do diafone. As duas notas do protótipo de notificações do app, uma depois da outra: a primeira se sustenta, despenca para a segunda e termina em um ronco.
+// A saturação dá harmônicos: só com os graves, o som some no alto-falante do celular.
+// Endereço que vai no texto compartilhado.
+// Código que ativa o barco dourado no app
+const CODIGO = 'R53XA6-Q5Y6XG';
+const VAQUINHA = 'https://www.catarse.com.br/habit-river';
+const SITE = 'https://vi-corais.github.io/habit-river/';
+// Opções do painel de compartilhar: para incluir outra, basta uma linha aqui. O painel se arruma sozinho.
+// [nome, desenho cheio, desenho em linha, endereço com o texto e o link]
+const INBOX = 'https://www.instagram.com/direct/inbox/';
+const WAYS = [
+  ['WhatsApp', 'M12 3a9 9 0 0 0-7.800 13.500L3 21l4.700-1.200A9 9 0 1 0 12 3z', 'M8.500 10h7M8.500 14h4.500', (text, site) => 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + site)],
+  // Sem endereço: o Instagram não aceita receber o texto por link, veja toInsta.
+  ['Instagram', 'M4 7.500h3.500L9 5h6l1.500 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z', 'M12 9.500a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400zM18 10.500h.01', null],
+  ['Bluesky', 'M12 12C10 7.500 6.500 5 3.500 5.500 3 9 4.500 12 8 12.500 5.500 13.500 5 16.500 7 18.500c2.500.5 4-1.500 5-4 1 2.500 2.500 4.500 5 4 2-2 1.500-5-1-6 3.500-.5 5-3.500 4.500-7C17.500 5 14 7.500 12 12z', 'M12 10v8M12 10c-.5-2-1.500-3.500-3-4.500M12 10c.5-2 1.500-3.500 3-4.500', (text, site) => 'https://bsky.app/intent/compose?text=' + encodeURIComponent(text + ' ' + site)],
+  ['X', 'M0 0', 'M5 5l14 14M19 5L5 19', (text, site) => 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(site)]
+];
+const HORN = .36;
+const foghorn = (c, at, out) => {
+  const body = c.createWaveShaper(), curve = new Float32Array(1025); for (let i = 0; i < 1025; i++) curve[i] = Math.tanh(7 * (i / 512 - 1)); body.curve = curve;
+  const g = c.createGain(), growl = c.createGain(), lfo = c.createOscillator(), depth = c.createGain(), fall = at + 1.2, end = at + 2.3;
+  g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.8, at + .09); g.gain.setValueAtTime(.8, end - .22); g.gain.exponentialRampToValueAtTime(.0001, end);
+  growl.gain.value = 1; lfo.frequency.value = 27; depth.gain.value = 0; depth.gain.setValueAtTime(0, fall); depth.gain.linearRampToValueAtTime(.4, fall + .16); lfo.connect(depth); depth.connect(growl.gain);
+  [[1, .62], [2.003, .16]].forEach(([k, v]) => { const o = c.createOscillator(), m = c.createGain(); o.type = 'triangle'; m.gain.value = v; o.frequency.setValueAtTime(160 * k, at); o.frequency.exponentialRampToValueAtTime(174 * k, at + .12); o.frequency.setValueAtTime(174 * k, fall); o.frequency.exponentialRampToValueAtTime(131 * k, fall + .14); o.connect(m); m.connect(g); o.start(at); o.stop(end + .03); });
+  lfo.start(at); lfo.stop(end + .03); g.connect(body); body.connect(growl); growl.connect(out);
+};
+async function tick(sound = wood, level = .154) {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') await audio.resume();
+    if (last) last.disconnect();
+    last = audio.createGain(); last.gain.value = level; last.connect(audio.destination);
+    sound(audio, audio.currentTime + .01, last);
+  } catch (e) { /* sem áudio neste navegador */ }
+}
+
+// Cada idioma tem seu endereço: a raiz em português, en/ e es/ (gerados por build.mjs).
+const PAGE = document.documentElement.lang.slice(0, 2), PATHS = { pt: '', en: 'en/', es: 'es/' };
+const HOME = new URL(PATHS[PAGE] ? '../' : './', location.href).href;
+// O que o navegador lembra entre visitas: idioma, cor, tema, segredos encontrados e barco dourado. Fica só no aparelho de quem visita.
+// Ao guardar algo novo aqui, atualize também a política de privacidade.
+const MEMORY = 'habit-river';
+const recall = () => {
+  try {
+    const m = JSON.parse(localStorage.getItem(MEMORY)) || {}, pick = (v, all) => (all.includes(v) ? v : null);
+    const found = Object.fromEntries(FINDS.filter(([id]) => m.found && m.found[id] === true).map(([id]) => [id, true]));
+    return { lang: PATHS[PAGE] ? PAGE : pick(m.lang, Object.keys(X)), accent: pick(m.accent, ['green', 'teal', 'blue', 'lilac', 'pink', 'coral', 'orange', 'yellow']), theme: pick(m.theme, ['light', 'dark', 'system']), found, captain: m.captain === true && Object.keys(found).length === FINDS.length };
+  } catch (e) { return { lang: PAGE }; /* navegador sem armazenamento */ }
+};
+const memo = ({ lang, accent, theme, found, captain }) => JSON.stringify({ lang, accent, theme, found, captain });
+
+class Component extends DCLogic {
+  state = { lang: null, accent: null, theme: null, recs: { meditar: done(432), agua: done(454) }, open: 'creatina', kind: 0, freq: 1, list: 0, any: false, picks: { 1: [0, 1, 2, 3, 4], 2: [4, 19], 3: [0, 6] }, times: { 1: 3, 2: 10, 3: 4 }, sound: 'sino', rings: 0, drawer: 'home', langOpen: false, fx: {}, found: {}, shades: false, letter: false, poked: false, chest: false, port: false, captain: false, shareOpen: false, copied: false, ...recall() };
+  // Só grava quando algo muda, então quem apenas lê a página não deixa nada guardado.
+  kept = memo(this.state);
+  root = { current: null };
+
+  componentDidMount() {
+    window.PREMIOS.learn('star', spark, .125); window.PREMIOS.learn('light', foghorn, HORN); window.PREMIOS.learn('whale', window.WHALE.sopro.play, window.WHALE.sopro.level);
+    this.reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    this.scheme = matchMedia('(prefers-color-scheme: dark)');
+    this.now = new Map();
+    this.redraw = () => this.forceUpdate();
+    this.wake = () => { if (!this.raf) { this.last = 0; this.raf = requestAnimationFrame(this.frame); } };
+    // capture: a página pode rolar na janela ou em um contêiner acima dela
+    document.addEventListener('scroll', this.wake, { capture: true, passive: true });
+    window.addEventListener('resize', this.measure);
+    this.reduce.addEventListener('change', this.wake);
+    this.scheme.addEventListener('change', this.redraw);
+    // Tocar fora fecha a escolha de idioma.
+    this.away = (e) => { if (this.state.langOpen && !(e.target.closest && e.target.closest('[data-lang]'))) this.setState({ langOpen: false }); if (this.state.shareOpen && !(e.target.closest && e.target.closest('[data-share]'))) this.setState({ shareOpen: false }); };
+    document.addEventListener('pointerdown', this.away);
+    this.measure();
+    // O endereço muda com o idioma, então os ícones precisam de caminho completo.
+    document.querySelectorAll('link[rel*=icon]').forEach((l) => { l.href = l.href; });
+    this.label();
+  }
+  componentDidUpdate(prev, was) {
+    this.label();
+    const keep = memo(this.state);
+    if (keep !== this.kept) { this.kept = keep; try { localStorage.setItem(MEMORY, keep); } catch (e) { /* navegador sem armazenamento */ } }
+    const full = TRY.every((id) => R.settled(TRY_AS[id] || R.HABITS[id], this.state.recs[id]));
+    if (full && !this.full) this.cheer();
+    this.full = full;
+    if (this.state.port) { const key = this.look(); if (key !== this.wanted) { this.wanted = key; this.ready(); } } else this.wanted = null;
+    const next = {};
+    ['lang', 'accent', 'theme'].forEach((k) => { if (prev[k] !== this.props[k]) next[k] = null; });
+    if (Object.keys(next).length) this.setState(next);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    document.removeEventListener('scroll', this.wake, { capture: true });
+    window.removeEventListener('resize', this.measure);
+    this.reduce.removeEventListener('change', this.wake);
+    this.scheme.removeEventListener('change', this.redraw);
+    document.removeEventListener('pointerdown', this.away);
+    clearTimeout(this.pull); clearTimeout(this.nap); clearTimeout(this.shotLater);
+  }
+
+  // Tudo desliza na horizontal, como o barco, e desacelera até parar no lugar.
+  view = () => { const f = this.root.current && this.root.current.closest('[data-device]'); if (!f) return { top: 0, k: 1, h: window.innerHeight }; const b = f.getBoundingClientRect(); return { f, top: b.top, k: b.width / f.offsetWidth || 1, h: f.clientHeight }; };
+  goTo = (node, smooth = true) => { const { f, top, k } = this.view(), behavior = smooth && !this.reduce.matches ? 'smooth' : 'auto'; if (!f) node.scrollIntoView({ block: 'start', behavior }); else f.scrollTo({ top: f.scrollTop + (node.getBoundingClientRect().top - top) / k, behavior }); };
+  // Celular deitado: pouca altura, então o menu não fica fixo e a carta usa mais largura.
+  measure = () => { const short = this.view().h < 500, narrow = this.root.current.clientWidth < 640; if (short !== !!this.short || narrow !== !!this.narrow) { this.short = short; this.narrow = narrow; this.redraw(); } this.wake(); };
+  frame = (t) => {
+    this.raf = 0;
+    const el = this.root.current; if (!el) return;
+    const V = this.view(), vh = V.h, rel = (n) => { const b = n.getBoundingClientRect(); return { top: (b.top - V.top) / V.k, bottom: (b.bottom - V.top) / V.k, height: b.height / V.k }; }, still = this.reduce.matches;
+    const k = still ? 1 : 1 - Math.exp(-(this.last ? Math.min(50, t - this.last) : 16) / 130);
+    this.last = t;
+    let moving = false;
+    const jobs = [];
+    const glide = (node, to, from, apply) => {
+      if (!node) return;
+      let v = this.now.has(node) ? this.now.get(node) : (still ? to : from);
+      v += (to - v) * k;
+      if (Math.abs(to - v) < .0004) v = to; else moving = true;
+      this.now.set(node, v);
+      jobs.push(() => apply(v));
+    };
+    const narrow = el.clientWidth < 700 ? .35 : 1;
+    el.querySelectorAll('[data-drift]').forEach((n) => {
+      const p = still ? 1 : clamp((vh - rel(n).top) / Math.min(vh * .6, 460));
+      glide(n, 1 - Math.pow(1 - p, 2), 0, (v) => { n.style.translate = (1 - v) * n.dataset.drift * narrow + 'px 0'; });
+    });
+    // Ao chegar aqui pela primeira vez, a lista de apps sobe sozinha, como no gesto.
+    const drawer = el.querySelector('[data-drawer]');
+    if (drawer && !this.pulled && rel(drawer).top < vh * .4) { this.pulled = true; this.pull = setTimeout(() => this.setState({ drawer: 'apps' }), still ? 0 : 700); }
+    const secs = [...el.querySelectorAll('[data-sec]')].map(rel);
+    const hero = el.querySelector('[data-heroboat]');
+    glide(hero, still ? 0 : clamp(-secs[0].top / (secs[0].height * .75)), -.75, (v) => { hero.style.left = 30 + v * 82 + '%'; });
+    const end = secs[secs.length - 1], boat = el.querySelector('[data-endboat]');
+    glide(boat, still ? 1 : clamp((vh - end.top) / Math.min(end.height, vh)), 0, (v) => { boat.style.left = -14 + v * 59 + '%'; });
+    // Barco do menu: fica entre as paradas conforme a leitura avança.
+    const line = vh * .45, stops = [...el.querySelectorAll('[data-stop]')], n = stops.length;
+    let at = 0;
+    if (secs[0].bottom < vh || secs[0].top < 0) secs.forEach((r, i) => { if (r.top <= line) at = i + (i < n - 1 ? clamp((line - r.top) / r.height) : 0); });
+    if (at < 1) at = clamp(-secs[0].top / Math.max(1, secs[0].height - line));
+    if (vh >= el.offsetHeight * .9) at = 0;
+    const nav = el.querySelector('[data-navboat]');
+    glide(nav, at / n, 0, (v) => {
+      nav.style.left = (v + .5 / n) * 100 + '%';
+      stops.forEach((s, i) => {
+        const dot = s.querySelector('i'), on = i <= v * n + .02;
+        dot.style.background = on ? 'var(--main)' : 'transparent';
+        dot.style.borderColor = on ? 'var(--main)' : 'var(--wave)';
+        if (i === Math.floor(v * n + .02)) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
+      });
+    });
+    jobs.forEach((f) => f());
+    if (moving && !this.raf) this.raf = requestAnimationFrame(this.frame);
+  };
+
+  // ---------- surpresas do cenário ----------
+  // Sons do próprio app: gaivota nas aves, gota na água e sino no barco. O resto usa um toque curto e neutro.
+  // Tocam só depois de um clique, e um novo som interrompe o anterior.
+  find = (id) => { if (!this.state.found[id]) this.setState((s) => ({ found: { ...s.found, [id]: true } })); };
+  // Cada cena tem 8 lugares para efeitos. O nome alterna para a animação recomeçar no mesmo lugar.
+  burst = (scene, items) => {
+    if (this.reduce.matches) return;
+    this.setState((s) => {
+      const list = [...(s.fx[scene] || [])];
+      this.count = this.count || {};
+      items.forEach((it) => { const i = (this.count[scene] = (this.count[scene] ?? -1) + 1) % 8, old = list[i]; list[i] = { wait: '0s', ...it, name: old && old.name === 'fxA' ? 'fxB' : 'fxA', x: it.x + 'px', y: it.y + 'px', [it.kind]: true }; });
+      return { fx: { ...s.fx, [scene]: list } };
+    });
+  };
+  // Posição do toque dentro da cena, mesmo com a página reduzida no quadro.
+  spot = (e) => { const el = e.currentTarget.closest('[data-scene]'), b = el.getBoundingClientRect(), k = b.width / el.offsetWidth || 1; return { scene: el.dataset.scene, el, k, b, x: (e.clientX - b.left) / k, y: (e.clientY - b.top) / k }; };
+  splash = (e) => { const { scene, x, y } = this.spot(e); this.shoal = (this.shoal || 0) + 1; this.burst(scene, [{ kind: 'splash', x, y }, { kind: 'fish', x, y, color: this.shoal % 2 ? 'var(--sail)' : 'var(--light)' }]); this.find('sea'); window.PREMIOS.note('sea'); };
+  gulls = (e) => { const { scene, x, y } = this.spot(e); this.burst(scene, [{ kind: 'gull', x, y }, { kind: 'gull', x: x - 50, y: y + 26 }]); this.find('gull'); R.play('gaivota'); };
+  shoot = (e) => { const { scene, x, y } = this.spot(e); this.burst(scene, [{ kind: 'star', x, y }]); this.find('star'); tick(spark, .125); };
+  bubble = (e) => { const { scene, x, y } = this.spot(e); this.burst(scene, [{ kind: 'bubbles', x, y }]); R.play('gota'); };
+  dart = (e) => {
+    const { scene, x, y } = this.spot(e), n = e.currentTarget; this.find('fish');
+    if (n.getAnimations().length) return;
+    window.PREMIOS.note('fish');
+    if (this.reduce.matches) return;
+    this.burst(scene, [{ kind: 'bubbles', x, y }]);
+    n.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(-14px) scaleX(.86)', opacity: 1, offset: .06 }, { transform: 'translateX(1300px)', opacity: 0, offset: .24 }, { transform: 'none', opacity: 0, offset: .9 }, { transform: 'none', opacity: 1 }], { duration: 4200, easing: 'ease-in' });
+  };
+  // Farol: a luz varre o rio duas vezes enquanto a buzina toca.
+  horn = (e) => {
+    this.find('light'); tick(foghorn, HORN);
+    const beam = e.currentTarget.querySelector('.d-beam'), lamp = e.currentTarget.querySelector('.d-lamp');
+    if (beam.getAnimations().length) return;
+    if (this.reduce.matches) { beam.animate([{ opacity: 1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], 1200); return; }
+    beam.animate([{ opacity: 0, transform: 'scaleX(1)' }, { opacity: 1, transform: 'scaleX(1)', offset: .1 }, { opacity: 1, transform: 'scaleX(-1)', offset: .5 }, { opacity: 1, transform: 'scaleX(1)', offset: .9 }, { opacity: 0, transform: 'scaleX(1)' }], { duration: 2600, easing: 'ease-in-out' });
+    lamp.animate([{ fill: '#FFF6D6' }, { fill: '#FFF6D6' }], 2600);
+  };
+  // A ilha é o dorso de uma baleia: ela sobe, esguicha e volta a fingir.
+  whale = (e) => {
+    const n = e.currentTarget, body = n.querySelector('.d-body'); this.find('whale');
+    if (body.getAnimations().length) return;
+    const song = window.WHALE.sopro; tick(song.play, song.level);
+    const t = { duration: 3200, easing: 'ease-in-out' }, low = 'translateY(63px) rotate(-22deg)';
+    body.animate([{ transform: low }, { transform: 'translateY(-15px) rotate(5deg)', offset: .2 }, { transform: 'translateY(-7px) rotate(-1.5deg)', offset: .32 }, { transform: 'translateY(-11px) rotate(1deg)', offset: .5 }, { transform: 'translateY(-9px) rotate(0deg)', offset: .76 }, { transform: low }], t);
+    n.querySelector('.d-spout').animate([{ opacity: 0, transform: 'scaleY(0)' }, { opacity: 0, transform: 'scaleY(0)', offset: .24 }, { opacity: 1, transform: 'scaleY(1.1)', offset: .34 }, { opacity: 1, transform: 'scaleY(.9)', offset: .5 }, { opacity: 1, transform: 'scaleY(1.05)', offset: .62 }, { opacity: 0, transform: 'scaleY(0)', offset: .74 }, { opacity: 0, transform: 'scaleY(0)' }], t);
+  };
+  // Sol do teste: de dia balança e põe os óculos. De noite leva um susto, abre um olho, procura quem foi e volta a dormir devagar.
+  poke = (e) => {
+    const n = e.currentTarget, dark = R.isDark(this.state.theme || this.props.theme || 'light'), still = this.reduce.matches; window.PREMIOS.note(dark ? 'nap' : 'shades');
+    if (this.sway) this.sway.cancel();
+    if (!still) this.sway = n.animate(dark
+      ? [{ transform: 'none' }, { transform: 'translateY(7px) scale(1.05, .94)', offset: .1 }, { transform: 'translateY(-11px) scale(.97, 1.04) rotate(-5deg)', offset: .26 }, { transform: 'rotate(4deg)', offset: .42 }, { transform: 'rotate(-2.5deg)', offset: .58 }, { transform: 'rotate(1deg)', offset: .76 }, { transform: 'none' }]
+      : [{ transform: 'none' }, { transform: 'translateY(6px) scale(1.05, .95)', offset: .18 }, { transform: 'translateY(-9px) scale(.98, 1.03) rotate(4deg)', offset: .45 }, { transform: 'translateY(2px) scale(1.02, .99) rotate(-2deg)', offset: .72 }, { transform: 'none' }], { duration: dark ? 1000 : 650, easing: 'ease-in-out' });
+    if (!dark) { this.find('shades'); this.setState((s) => ({ shades: !s.shades })); return; }
+    this.find('nap'); clearTimeout(this.nap); this.setState({ poked: true });
+    if (!still) n.querySelector('.d-ball').animate([{ transform: 'none' }, { transform: 'none', offset: .25 }, { transform: 'translateX(-4px)', offset: .36 }, { transform: 'translateX(-4px)', offset: .55 }, { transform: 'translateX(4px)', offset: .68 }, { transform: 'translateX(4px)', offset: .86 }, { transform: 'none' }], { duration: 1900, easing: 'ease-in-out' });
+    this.nap = setTimeout(() => this.setState({ poked: false }), 1950);
+  };
+  // Baú: a tampa abre e fecha, e o ar preso sobe em bolhas.
+  loot = (e) => { const { scene, x, y } = this.spot(e); this.find('chest'); window.PREMIOS.note(this.state.chest ? 'chestShut' : 'chest'); if (!this.state.chest) this.burst(scene, [{ kind: 'bubbles', x, y: y - 20 }]); this.setState((s) => ({ chest: !s.chest })); };
+  hop = (e) => { this.find('boat'); if (e.currentTarget.getAnimations().length) return; R.play('sino'); if (!this.reduce.matches) e.currentTarget.animate([{ transform: 'none' }, { transform: 'translateY(-26px) rotate(-16deg)' }, { transform: 'translateY(0) rotate(8deg)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' }); };
+  // O barco tem três manobras: pulo, volta no ar e virada na água.
+  trick = (e) => {
+    const n = e.currentTarget, { scene, b, k } = this.spot(e); this.find('boat');
+    if (n.getAnimations().length) return;
+    R.play('sino');
+    if (this.reduce.matches) return;
+    const size = n.offsetWidth, turn = (this.turn = ((this.turn ?? -1) + 1) % 3), up = -size * .5;
+    n.style.transformOrigin = '50% 74%';
+    const moves = [
+      [[{ transform: 'none' }, { transform: 'translateY(6px) rotate(3deg)', offset: .12 }, { transform: 'translateY(' + up + 'px) rotate(-16deg)', offset: .5 }, { transform: 'translateY(0) rotate(9deg)', offset: .84 }, { transform: 'none' }], 850, .84],
+      [[{ transform: 'none' }, { transform: 'translateY(6px)', offset: .1 }, { transform: 'translateY(' + up * 1.15 + 'px) rotate(180deg)', offset: .5 }, { transform: 'translateY(0) rotate(360deg)', offset: .88 }, { transform: 'rotate(360deg)' }], 1050, .88],
+      [[{ transform: 'none' }, { transform: 'rotate(26deg)', offset: .14 }, { transform: 'rotate(180deg)', offset: .36 }, { transform: 'translateY(5px) rotate(184deg)', offset: .62 }, { transform: 'rotate(368deg)', offset: .9 }, { transform: 'rotate(360deg)' }], 1900, .3]
+    ][turn];
+    n.animate(moves[0], { duration: moves[1], easing: 'ease-in-out' });
+    setTimeout(() => { if (!n.isConnected) return; const r = n.getBoundingClientRect(), a = n.closest('[data-scene]').getBoundingClientRect(); this.burst(scene, [{ kind: 'splash', x: (r.left + r.width / 2 - a.left) / k, y: (a.height / k) - this.waterline(n, scene) }]); }, moves[1] * moves[2]);
+  };
+  waterline = (n, scene) => (scene === 'demo' ? 90 : scene === 'end' ? parseFloat(getComputedStyle(n.closest('.e-end')).getPropertyValue('--tide')) - 8 : 172);
+  // Dia completo no teste: peixes e gaivotas comemoram.
+  cheer = () => { R.play('gaivota'); const w = this.root.current.querySelector('[data-scene=demo]').offsetWidth; this.burst('demo', [.3, .45, .6].map((p, i) => ({ kind: 'fish', x: w * p, y: 186, wait: i * .16 + 's', color: i % 2 ? 'var(--light)' : 'var(--sail)' })).concat([{ kind: 'gull', x: 150, y: 140, wait: '.2s' }, { kind: 'gull', x: 90, y: 160, wait: '.4s' }])); };
+
+  setAccent = (accent) => this.setState({ accent });
+  setTheme = (theme) => this.setState({ theme });
+  setLang = (lang) => {
+    this.setState({ lang, langOpen: false });
+    try { history.replaceState(history.state, '', HOME + PATHS[lang] + location.search + location.hash); } catch (e) { /* prévia sem endereço próprio */ }
+  };
+  // Idioma e título do documento acompanham o idioma escolhido.
+  label = () => { const lang = this.root.current.lang; document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang; document.title = X[lang].seo.title; };
+  setDrawer = (drawer) => { this.pulled = true; clearTimeout(this.pull); this.setState({ drawer }); };
+
+  // ---------- recompensas ----------
+  tune = [];
+  press = (id) => (e) => {
+    const n = e.currentTarget, now = Date.now(); window.PREMIOS.note(id); n.dataset.key = id;
+    if (!this.playing) { if (this.tune.length && now - this.lastNote > 4000) this.tune = []; this.tune.push([id, this.tune.length ? now - this.lastNote : 0]); this.tune = this.tune.slice(-32); this.lastNote = now; if (this.tune.length < 3) this.forceUpdate(); }
+    this.bounce(n);
+  };
+  bounce = (n) => { if (!n || this.reduce.matches) return; n.getAnimations().forEach((a) => a instanceof CSSAnimation || a.cancel()); n.animate([{ transform: 'none' }, { transform: 'translateY(12px)' }, { transform: 'translateY(-10px) rotate(6deg)' }, { transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
+  replay = () => {
+    if (!this.tune.length || this.playing) return; this.playing = true; let at = 0; const root = this.root.current;
+    this.tune.forEach(([id, gap], i) => { at += i ? Math.min(gap, 1200) : 0; setTimeout(() => { window.PREMIOS.note(id); this.bounce(root.querySelector('[data-note="' + id + '"]')); }, at); });
+    setTimeout(() => { this.playing = false; }, at + 300);
+  };
+  postal = () => window.PREMIOS.image(this.root.current.querySelector('[data-postal]'));
+  // O Instagram não aceita texto por link: copia e abre as mensagens, para a pessoa só colar.
+  toInsta = async () => { let ok = 'image'; try { await navigator.clipboard.writeText(X[this.root.current.lang].port.post + ' ' + SITE); ok = 'copied'; } catch (e) { /* o aviso pede para copiar */ } this.setState({ insta: ok }); window.open(INBOX, '_blank', 'noopener'); };
+  savePostal = async () => window.PREMIOS.save(await this.postal());
+  prize = (x, lang) => ({
+    keys: FINDS.map(([id, a, b], i) => ({ id, a, b: b || R.G.none, name: x.prizes[i], hit: this.press(id), lift: (i % 2) * 14 + 'px', wait: -i * .37 + 's' })),
+    today: new Date().toLocaleDateString({ pt: 'pt-BR', en: 'en-US', es: 'es' }[lang], { day: 'numeric', month: 'long', year: 'numeric' }), savePostal: this.savePostal, replay: this.replay, noTune: !this.tune.length, tuneOn: this.tune.length ? 1 : .45
+  });
+  // Compartilhar: abre o menu do aparelho com a imagem, o texto e o link. Onde ele não existe, abre o painel com as opções de WAYS.
+  look = () => [this.root.current.lang, this.root.current.dataset.accent, this.root.current.dataset.dark].join();
+  // A imagem fica pronta antes do clique, porque alguns navegadores só abrem o menu logo após o toque.
+  ready = () => { clearTimeout(this.shotLater); this.shotLater = setTimeout(async () => { if (!this.state.port || !this.root.current) return; const key = this.look(); this.shot = { key, blob: await this.postal() }; }, 900); };
+  sharePostal = async () => {
+    if (this.state.shareOpen) { this.setState({ shareOpen: false }); return; }
+    try {
+      const blob = this.shot && this.shot.key === this.look() ? this.shot.blob : await this.postal(), text = X[this.root.current.lang].port.post;
+      const data = { files: [new File([blob], 'segredos-do-habit-river.png', { type: 'image/png' })], text: text + ' ' + SITE };
+      if (navigator.canShare && navigator.canShare(data)) { await navigator.share(data); return; }
+    } catch (e) { if (e.name === 'AbortError') return; }
+    this.setState({ shareOpen: true, copied: false, insta: false });
+  };
+  // Copia o código do barco dourado. Se o navegador não deixar, seleciona o texto para a pessoa copiar.
+  copyCode = async (e) => { const t = e.currentTarget.closest('.e-ticket').querySelector('.e-code'); try { await navigator.clipboard.writeText(CODIGO); this.setState({ codeOk: true }); clearTimeout(this.codeT); this.codeT = setTimeout(() => this.setState({ codeOk: false }), 2200); } catch (err) { const q = getSelection(); q.removeAllRanges(); const a = document.createRange(); a.selectNodeContents(t); q.addRange(a); } };
+  copyPost = async () => { try { await navigator.clipboard.writeText(X[this.root.current.lang].port.post + ' ' + SITE); this.setState({ copied: true }); } catch (e) { /* o navegador não deixou copiar */ } };
+  // A garrafa sempre abre a carta com os nomes. Com os 12 segredos, a carta ganha o botão que troca a chegada pelo porto e de volta.
+  openBottle = () => { this.find('bottle'); if (this.state.letter) tick(); else window.PREMIOS.note('bottle'); this.setState((s) => ({ letter: !s.letter, tip: null })); };
+  flipPort = () => {
+    const port = !this.state.port, end = this.root.current.querySelector('#chegada'); this.setState({ port, captain: true, letter: false });
+    if (port) tick(spark, .125); else tick();
+    // A cena do porto é mais alta: mostra ela desde o começo.
+    setTimeout(() => this.goTo(end), 80);
+  };
+  renderVals() {
+    const S = this.state, p = this.props, lang = S.lang || p.lang || 'pt', accent = S.accent || p.accent || 'green', theme = S.theme || p.theme || 'light';
+    const dark = R.isDark(theme), x = X[lang], t = (k, ...a) => R.t(lang, k, ...a);
+    const cols = this.short ? 6 : 4, got = FINDS.filter(([id]) => S.found[id]).length, all = got === FINDS.length;
+    const c = { lang, now: 860, recs: S.recs, open: S.open, extra: TRY_AS, canClear: false, toggle: (id) => this.setState({ open: S.open === id ? null : id }), act: (id, a) => this.setState({ open: null, recs: { ...S.recs, [id]: R.apply(TRY_AS[id] || R.HABITS[id], S.recs[id], a, 860) } }) };
+    const st = R.progress(TRY, S.recs, TRY_AS);
+
+    // "Repete em", com as regras do app: dias fixos ou uma quantidade em qualquer dia.
+    const fill = (text, ...v) => text.replace(/\{(\d)\}/g, (_, i) => v[i]), cap = (v) => v[0].toUpperCase() + v.slice(1), join = (v) => (v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + x.and + v[v.length - 1]);
+    const f = S.freq, year = f === 3, picks = S.picks[f] || [], times = S.times[f] || 1, most = [1, 7, 28, 12][f];
+    const order = [1, 2, 3, 4, 5, 6, 0], full = t('weekL').split(' '), low = (d) => (lang === 'en' ? full[order[d]] : full[order[d]].toLowerCase()), months = x.months.split(' ');
+    const count = (n) => (n === 1 ? fill(x.n1, x.per[f]) : fill(x.nN, n, x.per[f]));
+    const weekText = (short) => {
+      const name = (d) => (short ? low(d).slice(0, 3) : low(d)), runs = picks.filter((d) => !picks.includes((d + 6) % 7));
+      if (picks.length === 7) return t('everyDay');
+      if (picks.length > 2 && runs.length === 1) return cap(name(runs[0]) + x.to + name((runs[0] + picks.length - 1) % 7));
+      if (picks.length > 4) return fill(x.but, join([0, 1, 2, 3, 4, 5, 6].filter((d) => !picks.includes(d)).map(name)));
+      return cap(join(picks.map(name)));
+    };
+    const daysText = (short) => (f === 1 ? weekText(short) : f === 2 ? fill(picks.length > 1 ? x.dayN : x.day1, join(picks.map((d) => d + 1))) : cap(join(picks.map((d) => (short ? months[d].slice(0, 3) : months[d])))));
+    // No campo do formulário o texto encurta, como no app.
+    const brief = () => { const long = daysText(false), short = daysText(true); return long.length <= 12 ? long : short.length <= 15 ? short : picks.length + ' ' + x.per[f]; };
+    const setTimes = (n) => { if (n >= 1 && n <= most) this.setState({ times: { ...S.times, [f]: n } }); };
+    const setPicks = (v) => this.setState({ picks: { ...S.picks, [f]: v } });
+    // Sempre sobra pelo menos um.
+    const flip = (d) => () => { if (!picks.includes(d)) setPicks([...picks, d].sort((p, q) => p - q)); else if (picks.length > 1) setPicks(picks.filter((v) => v !== d)); };
+    const cell = (d, label, name) => { const on = picks.includes(d); return { label, full: name, on, pick: flip(d), bg: on ? 'var(--main)' : 'transparent', fg: on ? 'var(--night)' : 'var(--snow)' }; };
+    const pill = (label, on, pick) => ({ label, on, pick, grow: label.length + 5, bg: on ? 'var(--main)' : 'transparent', fg: on ? 'var(--night)' : 'var(--ink)' });
+    const sets = [[0, 1, 2, 3, 4], [5, 6], [0, 1, 2, 3, 4, 5, 6]];
+    const picker = (labels, on, texts, set) => ({ cols: 'repeat(' + labels.length + ', minmax(0, 1fr))', width: 100 / labels.length + '%', left: (100 * on) / labels.length + '%', text: texts[on], items: labels.map((label, i) => ({ label, on: i === on, fg: i === on ? 'var(--night)' : 'var(--snow)', pick: () => this.setState({ [set]: i }) })) });
+    const mode = (any, label) => ({ label, on: S.any === any, pick: () => this.setState({ any }), bg: S.any === any ? 'var(--main)' : 'transparent', fg: S.any === any ? 'var(--night)' : 'var(--snow)' });
+    const themeBtn = (v, label, icon) => { const on = (v === 'dark') === dark; return { label, icon, on, pick: () => this.setTheme(v), bg: on ? 'var(--main)' : 'transparent', fg: on ? 'var(--night)' : 'var(--snow)' }; };
+    const apps = S.drawer === 'apps', EYE = 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z';
+    const TOOLS = [['M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z', 'M15.5 15.5L20 20'], [EYE, 'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4 20L20 4'], R.I.web, ['M4 4h7v7H4zM13 13h7v7h-7z', 'M13 4h7v7h-7zM4 13h7v7H4z']];
+    const G = R.G, box = { line: '2px solid var(--edge)' };
+    return {
+      ...FIX, root: this.root, ...this.prize(x, lang), short: this.short ? 'yes' : 'no', port: S.port, sharePostal: this.sharePostal, shareOpen: S.shareOpen, shareKey: (e) => { if (e.key === 'Escape') this.setState({ shareOpen: false }); }, shutShare: () => this.setState({ shareOpen: false }), site: SITE, privacyUrl: HOME + 'privacidade/', fundUrl: VAQUINHA, code: CODIGO, copyCode: this.copyCode, codeBt: S.codeOk ? x.port.codeOk : x.port.codeC, insta: !!S.insta, noInsta: !S.insta, instaMsg: S.insta === 'copied' ? x.port.instaA : x.port.instaB, ways: WAYS.map(([label, a, b, url]) => ({ label, a, b, go: url ? () => window.open(url(x.port.post, SITE), '_blank', 'noopener') : this.toInsta })).concat([{ label: S.copied ? x.port.copied : x.port.copyS, a: 'M9 9h11v11H9z', b: 'M5 15H4V4h11v1', go: this.copyPost }, { label: x.port.saveS, a: 'M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4z', b: 'M12 3v11M7.500 9.500L12 14l4.500-4.500', go: this.savePostal }]), portOn: S.port ? 'yes' : 'no', portOn2: S.port ? 'true' : 'false', captain: S.port || S.captain ? 1 : 0, sails: S.port || S.captain ? '#F6C945' : 'var(--sail)', shine: all && !S.captain ? '#F6C945' : 'var(--sail)', x, lang, accent, theme, dark: dark ? 'yes' : 'no', moon: dark ? 1 : 0, yes: true, one: 1, two: 2, w290: 290, w310: 296, w262: 262,
+      flipTheme: () => { this.find('sun'); this.setTheme(dark ? 'light' : 'dark'); window.PREMIOS.note(dark ? 'sun' : 'sunset'); },
+      fx: { hero: S.fx.hero || [], demo: S.fx.demo || [], deep: S.fx.deep || [], log: S.fx.log || [], bell: S.fx.bell || [], end: S.fx.end || [] }, splash: this.splash, gulls: this.gulls, trick: this.trick, hop: this.hop, bubble: this.bubble, dart: this.dart,
+      stars: dark ? (this.narrow ? STARS_NARROW : STARS).map(([x, y, size], i) => ({ x: x + '%', y: y + '%', size, delay: -i * .7 + 's', pick: this.shoot })) : [], school: SCHOOL.map(([y, w, time, delay], i) => ({ x: 20 + i * 27 + '%', y, w, h: w * .583, time, delay })),
+      horn: this.horn, whale: this.whale, loot: this.loot, gold: S.chest ? 1 : 0, glow: S.chest ? 1 : .6, glowT: S.chest ? '.34s' : '0s', goldT: S.chest ? '0s' : '.2s', lid: S.chest ? 'translateY(-13px) rotate(-16deg)' : 'none', poked: S.poked ? 1 : 0,
+      cool: this.poke, awake: dark ? 0 : 1, asleep: S.poked ? 0 : 1, night: dark ? 1 : 0, eye: S.poked ? 1 : 0, lidEye: S.poked ? -1.1 : 1, squint: S.poked ? .55 : 1, browY: S.poked ? '0' : '-9px', mouth: S.poked ? -1.3 : 1, zzz: S.poked ? 'translate(12px, -16px) scale(1.2)' : 'none', napT: S.poked ? '.24s' : '.8s', smile: S.shades ? 0 : 1.15, shades: S.shades ? 1 : 0, shadesY: S.shades ? '0' : '-46px',
+      letter: S.letter, open: this.openBottle, bottleAria: x.bottle[0], allFound: all, flipPort: this.flipPort, lastLabel: S.port ? x.port.leave : S.captain ? x.port.again2 : x.port.enter, lastBg: S.port ? 'transparent' : '#F6C945', letterH: all ? (S.captain ? x.bottle[3] : x.port.almost) : x.bottle[1], letterP: (all ? x.bottle[4] + (S.captain ? '' : ' ' + x.port.left) : x.bottle[2]).replace('{0}', got).replace('{1}', FINDS.length),
+      finds: FINDS.map(([id, a, b], i) => { const on = !!S.found[id]; const wide = !on || id === 'light', shift = !wide ? 0 : (i % cols === 0 ? 65 : i % cols === cols - 1 ? -65 : 0); return { on, show: S.tip === i ? 'on' : '', tap: () => { if (matchMedia('(hover: none)').matches) this.setState({ tip: S.tip === i ? null : i }); }, name: on ? x.prizes[i] : x.hints[i],
+        // A pista é um texto maior: quebra em linhas e se desloca para caber no cartão, com a seta ainda no "?".
+        tipW: wide ? '208px' : 'max-content', tipWrap: wide ? 'normal' : 'nowrap', tipX: shift + 'px', arrow: 'calc(50% - ' + shift + 'px)', off: !on, a, b: b || R.G.none, line: on ? 'solid' : 'dashed', bg: on ? 'var(--main)' : 'transparent' }; }), setAccent: this.setAccent, setTheme: this.setTheme, setLang: this.setLang,
+      stops: x.stops.split('|').map((label, i) => ({ id: IDS[i], label, href: '#' + IDS[i], ready: IDS[i] === 'chegada' && all && !S.port && !S.captain ? 'e-ready' : '' })), langs: R.langs(lang, this.setLang).map((l) => ({ ...l, ink: l.on ? 'var(--night)' : 'var(--ink)', flag: FLAGS[l.id], tick: l.on ? 'var(--night)' : 'transparent' })), flag: FLAGS[lang], langArrow: S.langOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6', langOpen: S.langOpen, langBg: S.langOpen ? 'rgba(236,237,237,.18)' : 'transparent', langAria: x.langs + ': ' + { pt: 'Português', en: 'English', es: 'Español' }[lang],
+      flipLang: () => this.setState({ langOpen: !S.langOpen }), langKey: (e) => { if (e.key === 'Escape') this.setState({ langOpen: false }); },
+      drawer: S.drawer, setDrawer: this.setDrawer, flipDrawer: () => this.setDrawer(apps ? 'home' : 'apps'), drawerAria: apps ? x.shut : x.open, pullIcon: apps ? 'M12 3v30M5 26l7 7 7-7' : 'M12 34V4M5 11l7-7 7 7', pullName: apps ? '' : 'pull', tools: TOOLS.map(([a, b], i) => ({ a, b, label: x.tools[i] })),
+      habits: R.rows(0, TRY, c), status: st.done === st.total ? t('all') : t('logged', st.done, st.total), boat: 'calc(14px + ' + st.done / st.total + ' * (100% - 128px))',
+      dots: TRY.map((_, i) => ({ bg: i < st.done ? 'var(--main)' : 'transparent', line: i < st.done ? 'var(--main)' : 'var(--wave)' })), reset: () => this.setState({ recs: {}, open: null }),
+      choices: [picker([t('build'), t('quit')], S.kind, [x.build, x.quit], 'kind'), picker([t('timed'), t('free')], S.list, [x.timed, x.free], 'list'), picker(t('freqs').split(' '), S.freq, ['', '', '', ''], 'freq')],
+      repeats: f > 0, isWeek: f === 1 && !S.any, isAny: S.any, isCells: f > 1 && !S.any, repeatTop: S.any ? x.repeat : x.repeat + ' · ' + count(picks.length), repeatText: !f ? '' : S.any ? count(times) : daysText(false), anyText: year ? x.anyMonth : x.anyDay,
+      modes: [mode(false, year ? x.monthsFixed : t('fixed')), mode(true, year ? x.monthsAny : t('any'))], fleet: Array.from({ length: Math.min(times, 7) }, (_, i) => ({ i })),
+      minus: () => setTimes(times - 1), plus: () => setTimes(times + 1), minusOn: times > 1 ? 1 : .4, plusOn: times < most ? 1 : .4,
+      week: order.map((d, i) => { const on = picks.includes(i); return { label: cap(low(i).slice(0, 3)), full: full[d], on, show: on ? 1 : 0, hide: on ? 0 : 1, fg: on ? 'var(--main)' : 'var(--snow)', pick: flip(i) }; }),
+      cellCols: 'repeat(' + (year ? 4 : 7) + ', minmax(0, 1fr))', cells: f < 2 ? [] : year ? months.map((m, i) => cell(i, cap(m.slice(0, 3)), m)) : Array.from({ length: 28 }, (_, i) => cell(i, i + 1, fill(x.day1, i + 1))),
+      hasPills: S.any || f === 1, pills: S.any ? [[], [2, 3, 5], [5, 10, 15], [2, 4, 6]][f].map((n) => pill(fill(x.qty, n), n === times, () => setTimes(n))) : f === 1 ? sets.map((v, i) => pill(x.sets[i], v.join() === picks.join(), () => setPicks(v))) : [],
+      form: { name: S.kind ? x.phone : x.habit, kind: S.kind, freq: f, list: S.list, repeats: !f ? t('everyDay') : S.any ? times + ' ' + x.per[f] : brief(), times: [S.kind ? '22:30' : '18:30'] },
+      sounds: R.sounds(lang, S.sound, (sound) => this.setState((s) => ({ sound, rings: s.rings + 1 }))),
+      notices: [{ key: S.rings, top: t('now'), name: R.HABITS.meditar.n[R.L[lang]], time: '07:00', bg: dark ? '#2B2C2F' : '#FFFFFF', fg: dark ? '#E3E3E3' : '#1F1F1F', soft: dark ? '#C4C7C5' : '#5F6368' }],
+      marks: x.marks.map(([name, text], i) => ({ name, text, ...[{ ...box, bg: 'var(--main)', fg: 'var(--night)', icon: G.ok }, { ...box, bg: 'var(--ink)', fg: 'var(--paper)', icon: G.fail }, { ...box, bg: 'var(--ink)', fg: 'var(--paper)', icon: G.skip }, { line: '2px dashed var(--edge)', bg: 'transparent', fg: 'transparent', icon: G.none }][i] })),
+      accents: R.accents(lang, accent, this.setAccent), themes: [themeBtn('light', t('lightT'), SUN), themeBtn('dark', t('darkT'), MOON)]
+    };
+  }
+}
+</script>
+</body>
+</html>
