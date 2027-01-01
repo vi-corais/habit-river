@@ -48,7 +48,7 @@ This repository holds the website, not the app's source code.
 | `river.css`, `river.js` | Colors, texts and logging rules shared by the page and the phone |
 | `sounds.js`, `gota-nova.js` | Notification sounds (CC0 recordings); the second file replaces the water drop |
 | `baleia.js`, `premios.js` | Sounds of the hidden surprises, and the postcard for finding them all |
-| `previa-link.png` | Image shown when the link is shared |
+| `previa-link.png`, `previa-link-en.png`, `previa-link-es.png` | Image shown when the link is shared, one per language |
 | `privacidade/` | Privacy policy |
 | `assets/` | Screenshots for this README |
 | `brand/` | Logo and icon |

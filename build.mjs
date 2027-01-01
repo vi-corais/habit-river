@@ -20,9 +20,9 @@ const swap = (html, name, body) => {
 const alternates = (tag) => [...Object.entries(LANGS).map(([id, [dir]]) => [id, dir]), ['x-default', 'en/']].map(([id, dir]) => tag(id, SITE + dir)).join('\n');
 
 const head = (id) => {
-  const x = X[id], [dir, , locale] = LANGS[id], url = SITE + dir;
+  const x = X[id], [dir, , locale] = LANGS[id], url = SITE + dir, image = `${SITE}previa-link${id === 'pt' ? '' : '-' + id}.png`;
   const app = {
-    '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Habit River', url, description: x.seo.desc, image: SITE + 'previa-link.png',
+    '@context': 'https://schema.org', '@type': 'MobileApplication', name: 'Habit River', url, description: x.seo.desc, image,
     applicationCategory: 'LifestyleApplication', operatingSystem: 'Android 10+', inLanguage: Object.values(LANGS).map((l) => l[1]),
     author: { '@type': 'Person', name: 'Vic Corais', url: 'https://github.com/vi-corais' },
   };
@@ -35,7 +35,7 @@ ${alternates((lang, href) => `<link rel="alternate" hreflang="${lang}" href="${h
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(x.seo.share)}">
 <meta property="og:description" content="${esc(x.seo.shareDesc)}">
-<meta property="og:image" content="${SITE}previa-link.png">
+<meta property="og:image" content="${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(x.seo.alt)}">
